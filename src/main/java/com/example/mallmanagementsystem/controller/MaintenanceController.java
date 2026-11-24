@@ -33,27 +33,47 @@ public class MaintenanceController {
     public String getAllMaintenanceTasks(Model model) {
         List<MaintenanceTask> maintenanceTasks = this.maintenanceService.findAllMaintenanceTask();
         model.addAttribute("maintenanceTasks", maintenanceTasks);
+        model.addAttribute("details", false);
         return "MaintenanceTask/index";
     }
 
     @GetMapping("/maintenanceTasks/new")
     public String newMaintenanceTask(Model model){
         String newId = maintenanceService.getMaintenanceTaskNewId();
-        List<String> maintenanceTaskIds = this.maintenanceService.getMaintenanceTaskAllIds();
         List<String> staffAssignmentsIds = this.maintenanceTaskStaffAssignmentService.getStaffAssignmentAllIds();
         List<String> floorIds = this.electricalAssetFloorService.getAllFloorIds();
-        maintenanceTaskIds.add(0, newId);
-        model.addAttribute("maintenanceTask", new MaintenanceTask("", "", "", MaintenanceTaskStatus.ACTIVE, ""));
-        model.addAttribute("maintenanceTaskIds", maintenanceTaskIds);
+        model.addAttribute("maintenanceTask", new MaintenanceTask(newId, "", "", MaintenanceTaskStatus.ACTIVE, ""));
+        model.addAttribute("isEdit", false);
         model.addAttribute("staffAssignmentsIds", staffAssignmentsIds);
         model.addAttribute("floorIds", floorIds);
         return "MaintenanceTask/form";
     }
 
     @PostMapping("/maintenanceTasks")
-    public String createMaintenanceTask(@ModelAttribute MaintenanceTask maintenanceTask){
+    public String createMaintenanceTask(@ModelAttribute MaintenanceTask maintenanceTask) {
         floorMaintenanceTaskService.saveMaintenanceTask(maintenanceTask);
         return "redirect:/maintenance/maintenanceTasks";
+    }
+
+    @PostMapping("/maintenanceTasks/{id}/details")
+    public String detailsMaintenanceTask(@PathVariable String id, Model model) {
+        MaintenanceTask maintenanceTask = maintenanceService.findMaintenanceTaskById(id);
+        model.addAttribute("maintenanceTask", maintenanceTask);
+        model.addAttribute("staffAssignment", maintenanceTaskStaffAssignmentService.getStaffAssignmentById(maintenanceTask.getAssignmentId()));
+        model.addAttribute("floor", floorMaintenanceTaskService.getFloorById(maintenanceTask.getFloorId()));
+        model.addAttribute("details", true);
+        return "MaintenanceTask/index";
+    }
+
+    @PostMapping("/maintenanceTasks/{id}/update")
+    public String updateMaintenanceTask(@PathVariable String id, Model model){
+        List<String> staffAssignmentsIds = this.maintenanceTaskStaffAssignmentService.getStaffAssignmentAllIds();
+        List<String> floorIds = this.electricalAssetFloorService.getAllFloorIds();
+        model.addAttribute("maintenanceTask", maintenanceService.findMaintenanceTaskById(id));
+        model.addAttribute("isEdit", true);
+        model.addAttribute("staffAssignmentsIds", staffAssignmentsIds);
+        model.addAttribute("floorIds", floorIds);
+        return "MaintenanceTask/form";
     }
 
     @PostMapping("/maintenanceTasks/{id}/delete")
@@ -61,6 +81,7 @@ public class MaintenanceController {
         floorMaintenanceTaskService.deleteMaintenanceTask(id);
         return "redirect:/maintenance/maintenanceTasks";
     }
+
 
     @GetMapping("/electricalAssets")
     public String getAllElectricalAssets(Model model) {

@@ -16,7 +16,11 @@ public class MaintenanceTaskStaffAssignmentService {
         this.maintenanceService = maintenanceService;
         this.staffService = staffService;
     }
-    
+
+    public StaffAssignment getStaffAssignmentById(String id){
+        return staffService.findStaffAssignmentById(id);
+    }
+
     public void deleteStaffAssignment(String id) {
         StaffAssignment staffAssignment =staffService.findStaffAssignmentById(id);
         if(isStaffAssignmentUsed(id)){

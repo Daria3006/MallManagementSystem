@@ -1,5 +1,6 @@
 package com.example.mallmanagementsystem.service;
 
+import com.example.mallmanagementsystem.model.Floor;
 import com.example.mallmanagementsystem.model.MaintenanceTask;
 import org.springframework.stereotype.Service;
 
@@ -13,6 +14,10 @@ public class FloorMaintenanceTaskService {
     public FloorMaintenanceTaskService(StructureService structureService, MaintenanceService maintenanceService) {
         this.structureService = structureService;
         this.maintenanceService = maintenanceService;
+    }
+
+    public Floor getFloorById(String id){
+        return structureService.getFloorById(id);
     }
 
     public void saveMaintenanceTask(MaintenanceTask maintenanceTask) {
