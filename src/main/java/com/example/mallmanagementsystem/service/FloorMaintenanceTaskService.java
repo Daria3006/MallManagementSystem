@@ -1,9 +1,9 @@
 package com.example.mallmanagementsystem.service;
 
-import com.example.mallmanagementsystem.model.Floor;
-import com.example.mallmanagementsystem.model.MaintenanceTask;
+import com.example.mallmanagementsystem.model.*;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -33,5 +33,30 @@ public class FloorMaintenanceTaskService {
 
     public List<String> getAllFloorIds() {
         return structureService.getFloorAllIds();
+    }
+
+
+    public List<String> getFloorShopsIds(Floor floor) {
+        List<String> shops = new ArrayList<>();
+        for (Shop shop : floor.getShops()) {
+            shops.add(shop.getId());
+        }
+        return shops;
+    }
+
+    public List<String> getFloorMaintenanceTasksAllIds(Floor floor) {
+        List<String> maintenanceTasks = new ArrayList<>();
+        for (MaintenanceTask maintenanceTask : floor.getTasks()) {
+            maintenanceTasks.add(maintenanceTask.getId());
+        }
+        return maintenanceTasks;
+    }
+
+    public List<String> getFloorElectricalAssetsAllIds(Floor floor) {
+        List<String> electricalAssets = new ArrayList<>();
+        for (ElectricalAsset electricalAsset : floor.getElectricals()) {
+            electricalAssets.add(electricalAsset.getId());
+        }
+        return electricalAssets;
     }
 }

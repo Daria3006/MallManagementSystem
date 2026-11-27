@@ -24,6 +24,25 @@ public abstract class InFileBaseRepository<T> implements BaseRepository<T> {
     public T save(T entity) {
         List<T> entities = findAll();
 
+        entities.add(entity);
+
+        try {
+            objectMapper.writerFor(
+                            getEntityTypeReference()
+                    )
+                    .withDefaultPrettyPrinter()
+                    .writeValue(file, entities);
+        } catch (IOException e) {
+            throw new RuntimeException("Could not save to file", e);
+        }
+
+        return entity;
+    }
+
+//    @Override
+    public T update (T entity) {
+        List<T> entities = findAll();
+
         entities.removeIf(item -> Objects.equals(extractId(item), extractId(entity)));
 
         entities.add(entity);
