@@ -51,6 +51,16 @@ public class StructureService {
         mallRepository.delete(id);
     }
 
+    public Mall updateMall(Mall mall) {
+        Mall existingMall = this.getMallById(mall.getId());
+        if (existingMall.getFloors() != null) {
+            mall.setFloors(existingMall.getFloors());
+        } else {
+            mall.setFloors(new ArrayList<>());
+        }
+        return mallRepository.update(mall);
+    }
+
     public boolean isMallUsed(String id) {
         Mall mall = mallRepository.findById(id);
         if (mall != null && mall.getFloors() != null) {

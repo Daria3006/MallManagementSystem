@@ -2,44 +2,42 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Create New Mall</title>
+    <title th:text="${isEdit} ? 'Edit Mall' : 'Create New Mall'">Mall Form</title>
     <style>
+        body { font-family: sans-serif; margin: 20px; }
         .form-group { margin-bottom: 15px; }
         label { display: block; margin-bottom: 5px; font-weight: bold; }
-        input[type="text"], input[type="number"] { width: 300px; padding: 5px; }
+        input[type="text"], input[type="number"] { width: 300px; padding: 6px; }
     </style>
 </head>
 <body>
-<h1>Create New Mall</h1>
+<h1 th:text="${isEdit} ? 'Edit Mall' : 'Create New Mall'">Mall Form</h1>
 
-<form th:action="@{/structure/malls}" th:object="${mall}" method="post">
+<form th:action="${isEdit} ? @{'/structure/malls/' + ${mall.id} + '/edit'} : @{/structure/malls}"
+      th:object="${mall}" method="post">
 
     <div class="form-group">
         <label for="id">Mall ID:</label>
         <input type="text" id="id" th:field="*{id}" readonly style="background-color: #e9ecef; color: #6c757d; cursor: not-allowed;" />
     </div>
-
     <div class="form-group">
         <label for="name">Name:</label>
         <input type="text" id="name" th:field="*{name}" required />
     </div>
-
     <div class="form-group">
         <label for="city">City:</label>
         <input type="text" id="city" th:field="*{city}" required />
     </div>
-
     <div class="form-group">
         <label for="street">Street:</label>
         <input type="text" id="street" th:field="*{street}" required />
     </div>
-
     <div class="form-group">
-        <label for="number">Number:</label>
+        <label for="number">Street Number:</label>
         <input type="number" id="number" th:field="*{number}" required />
     </div>
 
-    <button type="submit">Save Mall</button>
+    <button type="submit" th:text="${isEdit} ? 'Update Mall' : 'Save Mall'">Save Mall</button>
     <a th:href="@{/structure/malls}">Cancel</a>
 </form>
 </body>

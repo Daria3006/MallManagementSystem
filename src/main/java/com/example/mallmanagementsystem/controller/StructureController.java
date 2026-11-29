@@ -27,13 +27,22 @@ public class StructureController {
         return "Mall/index";
     }
 
+    @GetMapping("/malls/{id}/details")
+    public String detailsMall(@PathVariable String id, Model model) {
+        Mall mall = structureService.getMallById(id);
+        model.addAttribute("mall", mall);
+        return "Mall/details";
+    }
+
     @GetMapping("/malls/new")
     public String newMall(Model model) {
         List<Mall> malls = structureService.getAllMalls();
         if (malls.isEmpty()) {
             model.addAttribute("mall", new Mall("2", "", "", new ArrayList<>(), "", 0));
+            model.addAttribute("isEdit", false);
         } else {
             model.addAttribute("mall", malls.get(0));
+            model.addAttribute("isEdit", true);
         }
         return "Mall/form";
     }
@@ -41,6 +50,21 @@ public class StructureController {
     @PostMapping("/malls")
     public String createMall(@ModelAttribute Mall mall) {
         structureService.saveMall(mall);
+        return "redirect:/structure/malls";
+    }
+
+    @GetMapping("/malls/{id}/edit")
+    public String editMall(@PathVariable String id, Model model) {
+        Mall mall = structureService.getMallById(id);
+        model.addAttribute("mall", mall);
+        model.addAttribute("isEdit", true);
+        return "Mall/form";
+    }
+
+    @PostMapping("/malls/{id}/edit")
+    public String updateMall(@PathVariable String id, @ModelAttribute Mall mall) {
+        mall.setId(id);
+        structureService.updateMall(mall);
         return "redirect:/structure/malls";
     }
 

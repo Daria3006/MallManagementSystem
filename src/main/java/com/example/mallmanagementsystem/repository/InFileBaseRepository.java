@@ -39,7 +39,7 @@ public abstract class InFileBaseRepository<T> implements BaseRepository<T> {
         return entity;
     }
 
-//    @Override
+    @Override
     public T update (T entity) {
         List<T> entities = findAll();
 

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mall Details</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; }
+        .card { border: 1px solid #ddd; padding: 16px; border-radius: 6px; max-width: 500px; background: #f9f9f9; }
+        .card h2 { margin-top: 0; font-size: 18px; border-bottom: 1px solid #ddd; padding-bottom: 8px; }
+        .card p { margin: 8px 0; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; margin-bottom: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; vertical-align: top; }
+        th { background-color: #f2f2f2; }
+        .compact-list { margin: 0; padding-left: 18px; }
+        .actions { display: flex; gap: 10px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+<h1>Mall Details</h1>
+
+<div class="card">
+    <h2>Mall Information</h2>
+    <p><strong>ID:</strong> <span th:text="${mall.id}"></span></p>
+    <p><strong>Name:</strong> <span th:text="${mall.name}"></span></p>
+    <p><strong>City:</strong> <span th:text="${mall.city}"></span></p>
+    <p><strong>Street:</strong> <span th:text="${mall.street}"></span></p>
+    <p><strong>Number:</strong> <span th:text="${mall.number}"></span></p>
+</div>
+
+<h2>Floors in this Mall</h2>
+<table>
+    <thead>
+    <tr>
+        <th>Floor ID</th>
+        <th>Floor Number</th>
+        <th>Shops</th>
+        <th>Maintenance Tasks</th>
+        <th>Electrical Assets</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="floor : ${mall.floors}">
+        <td th:text="${floor.id}"></td>
+        <td th:text="${floor.number}"></td>
+        <td>
+            <span th:if="${#lists.isEmpty(floor.shops)}">None</span>
+            <ul th:if="${!#lists.isEmpty(floor.shops)}" class="compact-list">
+                <li th:each="shop : ${floor.shops}" th:text="|${shop.name} (ID: ${shop.id})|"></li>
+            </ul>
+        </td>
+        <td>
+            <span th:if="${#lists.isEmpty(floor.tasks)}">None</span>
+            <ul th:if="${!#lists.isEmpty(floor.tasks)}" class="compact-list">
+                <li th:each="task : ${floor.tasks}" th:text="|${task.description} [${task.status}] (ID: ${task.id})|"></li>
+            </ul>
+        </td>
+        <td>
+            <span th:if="${#lists.isEmpty(floor.electricals)}">None</span>
+            <ul th:if="${!#lists.isEmpty(floor.electricals)}" class="compact-list">
+                <li th:each="asset : ${floor.electricals}" th:text="|${asset.type} [${asset.status}] (ID: ${asset.id})|"></li>
+            </ul>
+        </td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(mall.floors)}">
+        <td colspan="5" style="text-align: center;">No floors assigned to this mall.</td>
+    </tr>
+    </tbody>
+</table>
+
+<div class="actions">
+    <a th:href="@{'/structure/malls/' + ${mall.id} + '/edit'}">
+        <button type="button">Edit</button>
+    </a>
+    <form th:action="@{'/structure/malls/' + ${mall.id} + '/delete'}" method="post" style="margin: 0;">
+        <button type="submit">Delete</button>
+    </form>
+    <a th:href="@{/structure/malls}">
+        <button type="button">Back to List</button>
+    </a>
+</div>
+</body>
+</html>
