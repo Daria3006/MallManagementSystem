@@ -32,6 +32,16 @@ public class SalesService {
         return shopRepository.save(shop);
     }
 
+    public Shop updateShop(Shop shop) {
+        Shop existingShop = this.findShopById(shop.getId());
+        if (existingShop.getPurchases() != null) {
+            shop.setPurchases(existingShop.getPurchases());
+        } else {
+            shop.setPurchases(new ArrayList<>());
+        }
+        return shopRepository.update(shop);
+    }
+
     public List<Shop> findAllShops(){
         return shopRepository.findAll();
     }

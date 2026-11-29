@@ -17,6 +17,11 @@ public class FloorShopService {
         this.structureService = structureService;
     }
 
+    public void updateShop(Shop shop) {
+        Shop updatedShop = salesService.updateShop(shop);
+        structureService.addShopToFloor(updatedShop);
+    }
+
     public void saveShop(Shop shop) {
         Shop savedShop = salesService.saveShop(shop);
         structureService.addShopToFloor(savedShop);
@@ -27,7 +32,7 @@ public class FloorShopService {
         if(salesService.isShopUsed(id)){
             throw new RuntimeException("Cannot delete: Customer with ID " + id + " is used.");
         }
-        structureService.deleteShopFromFloor(id,shop.getId());
+        structureService.deleteShopFromFloor(id,shop.getFloorId());
         salesService.deleteShop(id);
     }
 

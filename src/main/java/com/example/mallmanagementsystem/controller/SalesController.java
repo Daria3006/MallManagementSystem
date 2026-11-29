@@ -32,21 +32,43 @@ public class SalesController {
         return "Shop/index";
     }
 
+    @GetMapping("/shops/{id}/details")
+    public String detailsShop(@PathVariable String id, Model model) {
+        Shop shop = salesService.findShopById(id);
+        model.addAttribute("shop", shop);
+        return "Shop/details";
+    }
+
     @GetMapping("/shops/new")
     public String newShop(Model model) {
         String newId=salesService.getShopNewId();
-        List<String> shopIds=salesService.getShopAllIds();
         List<String> floorIds=floorShopService.getAllFloorIds();
-        shopIds.add(0,newId);
-        model.addAttribute("shop",new Shop("",new ArrayList<>(),0,"","",""));
-        model.addAttribute("shopIds",shopIds);
+        model.addAttribute("shop",new Shop(newId,new ArrayList<>(),0,"","",""));
         model.addAttribute("floorIds",floorIds);
+        model.addAttribute("isEdit",false);
         return "Shop/form";
     }
 
     @PostMapping("/shops")
     public String createShop(@ModelAttribute Shop shop) {
         floorShopService.saveShop(shop);
+        return "redirect:/sales/shops";
+    }
+
+    @GetMapping("/shops/{id}/edit")
+    public String editShop(@PathVariable String id, Model model) {
+        Shop shop = salesService.findShopById(id);
+        List<String> floorIds = floorShopService.getAllFloorIds();
+        model.addAttribute("shop", shop);
+        model.addAttribute("floorIds", floorIds);
+        model.addAttribute("isEdit", true);
+        return "Shop/form";
+    }
+
+    @PostMapping("/shops/{id}/edit")
+    public String updateShop(@PathVariable String id, @ModelAttribute Shop shop) {
+        shop.setId(id);
+        floorShopService.updateShop(shop);
         return "redirect:/sales/shops";
     }
 
