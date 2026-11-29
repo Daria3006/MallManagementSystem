@@ -87,6 +87,28 @@ public class StructureService {
         return savedFloor;
     }
 
+    public Floor updateFloor(Floor floor) {
+        Floor existingFloor = this.getFloorById(floor.getId());
+        if (existingFloor.getShops() != null) {
+            floor.setShops(existingFloor.getShops());
+        } else {
+            floor.setShops(new ArrayList<>());
+        }
+        if (existingFloor.getTasks() != null) {
+            floor.setTasks(existingFloor.getTasks());
+        } else {
+            floor.setTasks(new ArrayList<>());
+        }
+        if (existingFloor.getElectricals() != null) {
+            floor.setElectricals(existingFloor.getElectricals());
+        } else {
+            floor.setElectricals(new ArrayList<>());
+        }
+        Floor updatedFloor = floorRepository.update(floor);
+        this.addFloorToMall(updatedFloor);
+        return updatedFloor;
+    }
+
     public List<Floor> getAllFloors() {
         return floorRepository.findAll();
     }

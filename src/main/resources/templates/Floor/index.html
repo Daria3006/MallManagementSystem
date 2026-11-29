@@ -2,41 +2,41 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Floor List</title>
+    <title>Floors</title>
     <style>
+        body { margin: 20px; }
         table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; vertical-align: top; }
         th { background-color: #f2f2f2; }
-        .actions{display: flex;gap: 10px}
+        .actions { display: flex; gap: 10px; }
         .compact-list { margin: 0; padding-left: 18px; }
-        .compact-list li { margin: 2px 0; font-size: 14px; color: #334155; }
         .error-message {
             color: #D8000C;
             background-color: #FFBABA;
             border: 1px solid #D8000C;
             padding: 10px;
-            margin-top: 15px;
-            margin-bottom: 15px;
+            margin: 15px 0;
             border-radius: 4px;
         }
     </style>
 </head>
 <body>
 <h1>Floors</h1>
-
 <a th:href="@{/structure/floors/new}">
-    <button>Create New Floor</button>
+    <button type="button">Create New Floor</button>
 </a>
+
 <div th:if="${errorMessage != null}" class="error-message">
     <span th:text="${errorMessage}"></span>
 </div>
+
 <table>
     <thead>
     <tr>
         <th>ID</th>
         <th>Floor Number</th>
         <th>Shops</th>
-        <th>Tasks</th>
+        <th>Maintenance Tasks</th>
         <th>Electrical Assets</th>
         <th>Actions</th>
     </tr>
@@ -46,21 +46,30 @@
         <td th:text="${floor.id}">ID</td>
         <td th:text="${floor.number}">Number</td>
         <td>
-            <ul class="compact-list">
-                <li th:each="shop : ${floor.shops}" th:text="${shop.id}"></li>
+            <span th:if="${#lists.isEmpty(floor.shops)}">None</span>
+            <ul th:if="${!#lists.isEmpty(floor.shops)}" class="compact-list">
+                <li th:each="shop : ${floor.shops}" th:text="|${shop.name} (ID: ${shop.id})|"></li>
             </ul>
         </td>
         <td>
-            <ul class="compact-list">
-                <li th:each="task : ${floor.tasks}" th:text="${task.id}"></li>
+            <span th:if="${#lists.isEmpty(floor.tasks)}">None</span>
+            <ul th:if="${!#lists.isEmpty(floor.tasks)}" class="compact-list">
+                <li th:each="task : ${floor.tasks}" th:text="|${task.description} [${task.status}]|"></li>
             </ul>
         </td>
         <td>
-            <ul class="compact-list">
-                <li th:each="electrical : ${floor.electricals}" th:text="${electrical.id}"></li>
+            <span th:if="${#lists.isEmpty(floor.electricals)}">None</span>
+            <ul th:if="${!#lists.isEmpty(floor.electricals)}" class="compact-list">
+                <li th:each="asset : ${floor.electricals}" th:text="|${asset.type} [${asset.status}]|"></li>
             </ul>
         </td>
-        <td>
+        <td class="actions">
+            <a th:href="@{'/structure/floors/' + ${floor.id} + '/details'}">
+                <button type="button">Details</button>
+            </a>
+            <a th:href="@{'/structure/floors/' + ${floor.id} + '/edit'}">
+                <button type="button">Edit</button>
+            </a>
             <form th:action="@{'/structure/floors/' + ${floor.id} + '/delete'}" method="post" style="margin: 0;">
                 <button type="submit">Delete</button>
             </form>

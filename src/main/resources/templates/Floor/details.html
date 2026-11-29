@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Floor Details</title>
+    <style>
+        body { margin: 20px; }
+        .card { border: 1px solid #ddd; padding: 16px; border-radius: 6px; max-width: 600px; background: #f9f9f9; }
+        .card p { margin: 8px 0; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; margin-bottom: 25px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .actions { display: flex; gap: 10px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+<h1>Floor Details</h1>
+
+<div class="card">
+    <p><strong>ID:</strong> <span th:text="${floor.id}">1</span></p>
+    <p><strong>Floor Number:</strong> <span th:text="${floor.number}">1</span></p>
+</div>
+
+<h2>Shops on this Floor</h2>
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Owner</th>
+        <th>Area (sqm)</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="shop : ${floor.shops}">
+        <td th:text="${shop.id}"></td>
+        <td th:text="${shop.name}"></td>
+        <td th:text="${shop.ownerName}"></td>
+        <td th:text="${shop.areaSqm}"></td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(floor.shops)}">
+        <td colspan="4" style="text-align: center;">No shops on this floor.</td>
+    </tr>
+    </tbody>
+</table>
+
+<h2>Maintenance Tasks on this Floor</h2>
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Description</th>
+        <th>Status</th>
+        <th>Assignment ID</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="task : ${floor.tasks}">
+        <td th:text="${task.id}"></td>
+        <td th:text="${task.description}"></td>
+        <td th:text="${task.status}"></td>
+        <td th:text="${task.assignmentId}"></td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(floor.tasks)}">
+        <td colspan="4" style="text-align: center;">No maintenance tasks on this floor.</td>
+    </tr>
+    </tbody>
+</table>
+
+<h2>Electrical Assets on this Floor</h2>
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Type</th>
+        <th>Status</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="asset : ${floor.electricals}">
+        <td th:text="${asset.id}"></td>
+        <td th:text="${asset.type}"></td>
+        <td th:text="${asset.status}"></td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(floor.electricals)}">
+        <td colspan="3" style="text-align: center;">No electrical assets on this floor.</td>
+    </tr>
+    </tbody>
+</table>
+
+<div class="actions">
+    <a th:href="@{'/structure/floors/' + ${floor.id} + '/edit'}">
+        <button type="button">Edit</button>
+    </a>
+    <a th:href="@{/structure/floors}">
+        <button type="button">Back to List</button>
+    </a>
+</div>
+</body>
+</html>

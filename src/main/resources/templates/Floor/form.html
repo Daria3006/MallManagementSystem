@@ -2,23 +2,26 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Create New Floor</title>
+    <title th:text="${isEdit} ? 'Edit Floor' : 'Create New Floor'">Floor Form</title>
     <style>
+        body {  margin: 20px; }
         .form-group { margin-bottom: 15px; }
         label { display: block; margin-bottom: 5px; font-weight: bold; }
-        input[type="text"], input[type="number"] { width: 300px; padding: 5px; }
+        input[type="text"], input[type="number"] { width: 300px; padding: 6px; }
     </style>
 </head>
 <body>
-<h1>Create New Floor</h1>
+<h1 th:text="${isEdit} ? 'Edit Floor' : 'Create New Floor'">Floor Form</h1>
 
-<form th:action="@{/structure/floors}" th:object="${floor}" method="post">
+<form th:action="${isEdit} ? @{'/structure/floors/' + ${floor.id} + '/edit'} : @{/structure/floors}"
+      th:object="${floor}" method="post">
 
     <div class="form-group">
         <label for="id">Floor ID:</label>
-        <select id="id" th:field="*{id}" required>
-            <option th:each="floorId:${floorIds}" th:value="${floorId}" th:text="${floorId}"></option>
-        </select>
+        <input type="text" id="id" th:field="*{id}"
+               th:readonly="${isEdit}"
+               th:style="${isEdit} ? 'background-color: #e9ecef; cursor: not-allowed;' : ''"
+               required />
     </div>
 
     <div class="form-group">
@@ -26,7 +29,7 @@
         <input type="number" id="number" th:field="*{number}" required />
     </div>
 
-    <button type="submit">Save Floor</button>
+    <button type="submit" th:text="${isEdit} ? 'Update Floor' : 'Save Floor'">Save Floor</button>
     <a th:href="@{/structure/floors}">Cancel</a>
 </form>
 </body>

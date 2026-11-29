@@ -85,19 +85,39 @@ public class StructureController {
         return "Floor/index";
     }
 
+    @GetMapping("/floors/{id}/details")
+    public String detailsFloor(@PathVariable String id, Model model) {
+        Floor floor = structureService.getFloorById(id);
+        model.addAttribute("floor", floor);
+        return "Floor/details";
+    }
+
     @GetMapping("/floors/new")
     public String newFloor(Model model) {
         String newId= structureService.getFloorNewId();
-        List<String> floorIds=structureService.getFloorAllIds();
-        floorIds.add(0,newId);
-        model.addAttribute("floor", new Floor("", 0, new ArrayList<>(), new ArrayList<>(), new ArrayList<>()));
-        model.addAttribute("floorIds",floorIds);
+        model.addAttribute("floor", new Floor(newId, 0, new ArrayList<>(), new ArrayList<>(), new ArrayList<>()));
+        model.addAttribute("isEdit", false);
         return "Floor/form";
     }
 
     @PostMapping("/floors")
     public String createFloor(@ModelAttribute Floor floor) {
         structureService.saveFloor(floor);
+        return "redirect:/structure/floors";
+    }
+
+    @GetMapping("/floors/{id}/edit")
+    public String editFloor(@PathVariable String id, Model model) {
+        Floor floor = structureService.getFloorById(id);
+        model.addAttribute("floor", floor);
+        model.addAttribute("isEdit", true);
+        return "Floor/form";
+    }
+
+    @PostMapping("/floors/{id}/edit")
+    public String updateFloor(@PathVariable String id, @ModelAttribute Floor floor) {
+        floor.setId(id);
+        structureService.updateFloor(floor);
         return "redirect:/structure/floors";
     }
 
