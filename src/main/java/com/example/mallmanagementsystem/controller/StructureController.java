@@ -66,7 +66,7 @@ public class StructureController {
         String newId= structureService.getFloorNewId();
         List<String> floorIds=structureService.getFloorAllIds();
         floorIds.add(0,newId);
-        model.addAttribute("floor", new Floor("", 0, new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), new ArrayList<>()));
+        model.addAttribute("floor", new Floor("", 0, new ArrayList<>(), new ArrayList<>(), new ArrayList<>()));
         model.addAttribute("floorIds",floorIds);
         return "Floor/form";
     }

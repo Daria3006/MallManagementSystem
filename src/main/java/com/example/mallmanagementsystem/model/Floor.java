@@ -9,12 +9,11 @@ public class Floor {
     private List<Shop> shops = new ArrayList<>();
     private List<MaintenanceTask> tasks = new ArrayList<>();
     private List<ElectricalAsset> electricals = new ArrayList<>();
-    private List<StaffAssignment> assignments;
 
     public Floor() {
     }
 
-    public Floor(String id, int number, List<Shop> shops, List<MaintenanceTask> tasks, List<ElectricalAsset> electricals, List<StaffAssignment> assignments) {
+    public Floor(String id, int number, List<Shop> shops, List<MaintenanceTask> tasks, List<ElectricalAsset> electricals) {
         this.id = id;
         this.number = number;
         if (shops != null) {
@@ -26,7 +25,6 @@ public class Floor {
         if (electricals != null) {
             this.electricals = electricals;
         }
-        this.assignments = assignments;
     }
 
     public String getId() {
@@ -75,14 +73,6 @@ public class Floor {
         }
     }
 
-    public List<StaffAssignment> getAssignments() {
-        return assignments;
-    }
-
-    public void setAssignments(List<StaffAssignment> assignments) {
-        this.assignments = assignments;
-    }
-
     @Override
     public String toString() {
         return "Floor{" +
@@ -91,7 +81,6 @@ public class Floor {
                 ", shops=" + shops +
                 ", tasks=" + tasks +
                 ", electricals=" + electricals +
-                ", assignments=" + assignments +
                 '}';
     }
 }
