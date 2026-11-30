@@ -1,6 +1,7 @@
 package com.example.mallmanagementsystem.repository;
 
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -10,6 +11,12 @@ public abstract class InMemoryBaseRepository<T> implements BaseRepository<T> {
 
     @Override
     public T save(T entity) {
+        storage.add(entity);
+        return entity;
+    }
+
+    @Override
+    public T update (T entity) {
         String id = extractId(entity);
         storage.removeIf(item -> Objects.equals(extractId(item), id));
         storage.add(entity);
