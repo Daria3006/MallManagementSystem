@@ -2,40 +2,44 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Create New Customer</title>
+    <title th:text="${isEdit} ? 'Edit Customer' : 'Create New Customer'">Customer Form</title>
     <style>
+        body { margin: 20px; }
         .form-group { margin-bottom: 15px; }
         label { display: block; margin-bottom: 5px; font-weight: bold; }
-        input[type="text"], input[type="number"] { width: 300px; padding: 5px; }
+        input[type="text"], input[type="email"] { width: 300px; padding: 6px; }
     </style>
 </head>
 <body>
-<h1>Create New Customer</h1>
+<h1 th:text="${isEdit} ? 'Edit Customer' : 'Create New Customer'">Customer Form</h1>
 
-<form th:action="@{/sales/customers}" th:object="${customer}" method="post">
+<form th:action="${isEdit} ? @{'/sales/customers/' + ${customer.id} + '/edit'} : @{/sales/customers}"
+      th:object="${customer}" method="post">
+
     <div class="form-group">
         <label for="id">Customer ID:</label>
-        <select id="id" th:field="*{id}" required>
-            <option th:each="customerId: ${customerIds}" th:value="${customerId}" th:text="${customerId}"></option>
-        </select>
+        <input type="text" id="id" th:field="*{id}"
+               readonly
+               style="background-color: #e9ecef; cursor: not-allowed;"
+               required />
     </div>
 
     <div class="form-group">
         <label for="name">Name:</label>
-        <input type="text" id="name" th:field="*{name}" required/>
+        <input type="text" id="name" th:field="*{name}" required />
     </div>
 
     <div class="form-group">
         <label for="currency">Currency:</label>
-        <input type="text" id="currency" th:field="*{currency}" required/>
+        <input type="text" id="currency" th:field="*{currency}" required />
     </div>
 
     <div class="form-group">
         <label for="email">Email:</label>
-        <input type="text" id="email" th:field="*{email}" required/>
+        <input type="email" id="email" th:field="*{email}" required />
     </div>
 
-    <button type="submit">Submit</button>
+    <button type="submit" th:text="${isEdit} ? 'Update Customer' : 'Save Customer'">Save Customer</button>
     <a th:href="@{/sales/customers}">Cancel</a>
 </form>
 </body>

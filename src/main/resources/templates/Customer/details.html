@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Details</title>
+    <style>
+        body { margin: 20px; }
+        .card { border: 1px solid #ddd; padding: 16px; border-radius: 6px; max-width: 500px; background: #f9f9f9; }
+        .card h2 { margin-top: 0; font-size: 18px; border-bottom: 1px solid #ddd; padding-bottom: 8px; }
+        .card p { margin: 8px 0; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; margin-bottom: 25px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .actions { display: flex; gap: 10px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+<h1>Customer Details</h1>
+
+<div class="card">
+    <h2>Customer Information</h2>
+    <p><strong>ID:</strong> <span th:text="${customer.id}"></span></p>
+    <p><strong>Name:</strong> <span th:text="${customer.name}"></span></p>
+    <p><strong>Currency:</strong> <span th:text="${customer.currency}"></span></p>
+    <p><strong>Email:</strong> <span th:text="${customer.email}"></span></p>
+</div>
+
+<h2>Purchases by this Customer</h2>
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Shop ID</th>
+        <th>Amount</th>
+        <th>Payment Method</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="purchase : ${customer.purchases}">
+        <td th:text="${purchase.id}"></td>
+        <td th:text="${purchase.shopId}"></td>
+        <td th:text="${purchase.amount}"></td>
+        <td th:text="${purchase.paymentMethod}"></td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(customer.purchases)}">
+        <td colspan="4" style="text-align: center;">No purchases recorded for this customer.</td>
+    </tr>
+    </tbody>
+</table>
+
+<div class="actions">
+    <a th:href="@{'/sales/customers/' + ${customer.id} + '/edit'}">
+        <button type="button">Edit</button>
+    </a>
+    <form th:action="@{'/sales/customers/' + ${customer.id} + '/delete'}" method="post" style="margin: 0;">
+        <button type="submit">Delete</button>
+    </form>
+    <a th:href="@{/sales/customers}">
+        <button type="button">Back to List</button>
+    </a>
+</div>
+</body>
+</html>

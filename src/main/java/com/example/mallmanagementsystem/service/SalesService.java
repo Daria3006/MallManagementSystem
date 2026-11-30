@@ -125,6 +125,16 @@ public class SalesService {
         return customerRepository.save(customer);
     }
 
+    public Customer updateCustomer(Customer customer) {
+        Customer existingCustomer = this.findCustomerById(customer.getId());
+        if (existingCustomer.getPurchases() != null) {
+            customer.setPurchases(existingCustomer.getPurchases());
+        } else {
+            customer.setPurchases(new ArrayList<>());
+        }
+        return customerRepository.update(customer);
+    }
+
     public List<Customer> findAllCustomers(){
         return customerRepository.findAll();
     }

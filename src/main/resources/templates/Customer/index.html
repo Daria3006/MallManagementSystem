@@ -4,27 +4,25 @@
     <meta charset="UTF-8">
     <title>Customers</title>
     <style>
-        table{width: 100%; border-collapse: collapse; margin-top: 20px;}
-        th,td{border:1px solid #ddd;padding: 8px;text-align: left;}
-        th{background-color: #f2f2f2;}
-        .actions{display: flex;gap: 10px}
-        .compact-list { margin: 0; padding-left: 18px; }
-        .compact-list li { margin: 2px 0; font-size: 14px; color: #334155; }
+        body { margin: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; vertical-align: top; }
+        th { background-color: #f2f2f2; }
+        .actions { display: flex; gap: 10px; }
         .error-message {
             color: #D8000C;
             background-color: #FFBABA;
             border: 1px solid #D8000C;
             padding: 10px;
-            margin-top: 15px;
-            margin-bottom: 15px;
+            margin: 15px 0;
             border-radius: 4px;
         }
     </style>
 </head>
 <body>
-<h1>Customer</h1>
+<h1>Customers</h1>
 <a th:href="@{/sales/customers/new}">
-    <button>Create new Customers</button>
+    <button type="button">Create New Customer</button>
 </a>
 
 <div th:if="${errorMessage != null}" class="error-message">
@@ -38,7 +36,6 @@
         <th>Name</th>
         <th>Currency</th>
         <th>Email</th>
-        <th>Purchases</th>
         <th>Actions</th>
     </tr>
     </thead>
@@ -48,19 +45,20 @@
         <td th:text="${customer.name}">Name</td>
         <td th:text="${customer.currency}">Currency</td>
         <td th:text="${customer.email}">Email</td>
-        <td>
-            <ul class="compact-list">
-                <li th:each="purchase : ${customer.purchases}" th:text="${purchase.id}"></li>
-            </ul>
-        </td>
-        <td>
-            <form th:action="@{'/sales/customers/'+${customer.id}+'/delete'}" method="post" style="margin: 0;">
+        <td class="actions">
+            <a th:href="@{'/sales/customers/' + ${customer.id} + '/details'}">
+                <button type="button">Details</button>
+            </a>
+            <a th:href="@{'/sales/customers/' + ${customer.id} + '/edit'}">
+                <button type="button">Edit</button>
+            </a>
+            <form th:action="@{'/sales/customers/' + ${customer.id} + '/delete'}" method="post" style="margin: 0;">
                 <button type="submit">Delete</button>
             </form>
         </td>
     </tr>
     <tr th:if="${#lists.isEmpty(customers)}">
-        <td colspan="6" style="text-align: center;">No Customers found.</td>
+        <td colspan="5" style="text-align: center;">No Customers found.</td>
     </tr>
     </tbody>
 </table>

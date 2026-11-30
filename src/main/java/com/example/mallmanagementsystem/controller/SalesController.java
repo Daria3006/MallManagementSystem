@@ -145,19 +145,39 @@ public class SalesController {
         return "Customer/index";
     }
 
+    @GetMapping("/customers/{id}/details")
+    public String detailsCustomer(@PathVariable String id, Model model) {
+        Customer customer = salesService.findCustomerById(id);
+        model.addAttribute("customer", customer);
+        return "Customer/details";
+    }
+
     @GetMapping("/customers/new")
     public String newCustomer(Model model){
         String newId=salesService.getCustomerNewId();
-        List<String> customerIds=this.salesService.getCustomerAllIds();
-        customerIds.add(0,newId);
-        model.addAttribute("customer",new Customer("",new ArrayList<>(),"","",""));
-        model.addAttribute("customerIds",customerIds);
+        model.addAttribute("customer",new Customer(newId,new ArrayList<>(),"","",""));
+        model.addAttribute("isEdit",false);
         return "Customer/form";
     }
 
     @PostMapping("/customers")
     public String createCustomer(@ModelAttribute Customer customer) {
         salesService.saveCustomer(customer);
+        return "redirect:/sales/customers";
+    }
+
+    @GetMapping("/customers/{id}/edit")
+    public String editCustomer(@PathVariable String id, Model model) {
+        Customer customer = salesService.findCustomerById(id);
+        model.addAttribute("customer", customer);
+        model.addAttribute("isEdit", true);
+        return "Customer/form";
+    }
+
+    @PostMapping("/customers/{id}/edit")
+    public String updateCustomer(@PathVariable String id, @ModelAttribute Customer customer) {
+        customer.setId(id);
+        salesService.updateCustomer(customer);
         return "redirect:/sales/customers";
     }
 
