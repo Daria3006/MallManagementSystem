@@ -78,6 +78,19 @@ public class SalesService {
         return saved;
     }
 
+    public Purchase updatePurchase(Purchase purchase) {
+        Purchase existingPurchase = this.findPurchaseById(purchase.getId());
+        this.findCustomerById(purchase.getCustomerId());
+        this.findShopById(purchase.getShopId());
+
+        deletePurchaseFromCustomer(existingPurchase);
+        deletePurchaseFromShop(existingPurchase);
+        Purchase updated = purchaseRepository.update(purchase);
+        addPurchaseToCustomer(updated);
+        addPurchaseToShop(updated);
+        return updated;
+    }
+
     public List<Purchase> findAllPurchases(){
         return purchaseRepository.findAll();
     }
@@ -174,34 +187,30 @@ public class SalesService {
     }
     
     public void addPurchaseToCustomer(Purchase purchase){
-        Customer customer = customerRepository.findById(purchase.getCustomerId());
-        if (customer != null) {
-            if(customer.getPurchases()==null){
-                customer.setPurchases(new ArrayList<>());
-            }
-            customer.getPurchases().removeIf(p->p.getId().equals(purchase.getId()));
-            customer.getPurchases().add(purchase);
-            customerRepository.save(customer);
+        Customer customer = this.findCustomerById(purchase.getCustomerId());
+        if (customer.getPurchases() == null) {
+            customer.setPurchases(new ArrayList<>());
         }
+        customer.getPurchases().removeIf(p -> p.getId().equals(purchase.getId()));
+        customer.getPurchases().add(purchase);
+        customerRepository.update(customer);
     }
 
     public void addPurchaseToShop(Purchase purchase){
-        Shop shop = shopRepository.findById(purchase.getShopId());
-        if (shop != null) {
-            if(shop.getPurchases()==null){
-                shop.setPurchases(new ArrayList<>());
-            }
-            shop.getPurchases().removeIf(p->p.getId().equals(purchase.getId()));
-            shop.getPurchases().add(purchase);
-            shopRepository.save(shop);
+        Shop shop = this.findShopById(purchase.getShopId());
+        if (shop.getPurchases() == null) {
+            shop.setPurchases(new ArrayList<>());
         }
+        shop.getPurchases().removeIf(p -> p.getId().equals(purchase.getId()));
+        shop.getPurchases().add(purchase);
+        shopRepository.update(shop);
     }
 
     public void deletePurchaseFromCustomer(Purchase purchase){
         Customer customer = customerRepository.findById(purchase.getCustomerId());
         if (customer != null && customer.getPurchases() != null) {
             customer.getPurchases().removeIf(p -> p.getId().equals(purchase.getId()));
-            customerRepository.save(customer);
+            customerRepository.update(customer);
         }
     }
 
@@ -209,7 +218,7 @@ public class SalesService {
         Shop shop = shopRepository.findById(purchase.getShopId());
         if (shop != null && shop.getPurchases() != null) {
             shop.getPurchases().removeIf(p -> p.getId().equals(purchase.getId()));
-            shopRepository.save(shop);
+            shopRepository.update(shop);
         }}
 
 

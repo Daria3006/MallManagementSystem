@@ -89,23 +89,47 @@ public class SalesController {
         return "Purchase/index";
     }
 
+    @GetMapping("/purchases/{id}/details")
+    public String detailsPurchase(@PathVariable String id, Model model) {
+        Purchase purchase = salesService.findPurchaseById(id);
+        model.addAttribute("purchase", purchase);
+        return "Purchase/details";
+    }
+
     @GetMapping("/purchases/new")
     public String newPurchase(Model model){
         String newId=salesService.getPurchaseNewId();
-        List<String> purchaseIds=this.salesService.getPurchaseAllIds();
         List<String> customerIds=this.salesService.getCustomerAllIds();
         List<String> shopIds=this.salesService.getShopAllIds();
-        purchaseIds.add(0,newId);
-        model.addAttribute("purchase",new Purchase("","","",0, PaymentMethod.CASH));
-        model.addAttribute("purchaseIds",purchaseIds);
+        model.addAttribute("purchase",new Purchase(newId,"","",0, PaymentMethod.CASH));
         model.addAttribute("customerIds",customerIds);
         model.addAttribute("shopIds",shopIds);
+        model.addAttribute("isEdit",false);
         return "Purchase/form";
     }
 
     @PostMapping("/purchases")
     public String createPurchase(@ModelAttribute Purchase purchase) {
         floorShopService.savePurchase(purchase);
+        return "redirect:/sales/purchases";
+    }
+
+    @GetMapping("/purchases/{id}/edit")
+    public String editPurchase(@PathVariable String id, Model model) {
+        Purchase purchase = salesService.findPurchaseById(id);
+        List<String> customerIds = this.salesService.getCustomerAllIds();
+        List<String> shopIds = this.salesService.getShopAllIds();
+        model.addAttribute("purchase", purchase);
+        model.addAttribute("customerIds", customerIds);
+        model.addAttribute("shopIds", shopIds);
+        model.addAttribute("isEdit", true);
+        return "Purchase/form";
+    }
+
+    @PostMapping("/purchases/{id}/edit")
+    public String updatePurchase(@PathVariable String id, @ModelAttribute Purchase purchase) {
+        purchase.setId(id);
+        floorShopService.updatePurchase(purchase);
         return "redirect:/sales/purchases";
     }
 
