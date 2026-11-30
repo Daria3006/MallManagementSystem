@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Maintenance Task Details</title>
+    <style>
+        body { margin: 20px; }
+        .card { border: 1px solid #ddd; padding: 16px; border-radius: 6px; max-width: 500px; background: #f9f9f9; }
+        .card h2 { margin-top: 0; font-size: 18px; border-bottom: 1px solid #ddd; padding-bottom: 8px; }
+        .card p { margin: 8px 0; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; margin-bottom: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; vertical-align: top; }
+        th { background-color: #f2f2f2; }
+        .compact-list { margin: 0; padding-left: 18px; }
+        .actions { display: flex; gap: 10px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+<h1>Maintenance Task Details</h1>
+
+<div class="card">
+    <h2>Maintenance Task Information</h2>
+    <p><strong>ID:</strong> <span th:text="${maintenanceTask.id}"></span></p>
+    <p><strong>Description:</strong> <span th:text="${maintenanceTask.description}"></span></p>
+    <p><strong>Floor ID:</strong> <span th:text="${maintenanceTask.floorId}"></span></p>
+    <p><strong>Status:</strong> <span th:text="${maintenanceTask.status}"></span></p>
+    <p><strong>Assignment ID:</strong> <span th:text="${maintenanceTask.assignmentId}"></span></p>
+</div>
+
+<div class="actions">
+    <a th:href="@{'/maintenance/maintenanceTasks/' + ${maintenanceTask.id} + '/edit'}">
+        <button type="button">Edit</button>
+    </a>
+    <form th:action="@{'/maintenance/maintenanceTasks/' + ${maintenanceTask.id} + '/delete'}" method="post" style="margin: 0;">
+        <button type="submit">Delete</button>
+    </form>
+    <a th:href="@{/maintenance/maintenanceTasks}">
+        <button type="button">Back to List</button>
+    </a>
+</div>
+</body>
+</html>

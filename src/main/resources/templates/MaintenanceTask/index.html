@@ -11,9 +11,9 @@
     </style>
 </head>
 <body>
-<h1 th:text="${details} ? |MaintenanceTask ${maintenanceTask.id}| : MaintenanceTasks"></h1>
+<h1>Maintenance Tasks</h1>
 
-<a th:unless="${details}" th:href="@{/maintenance/maintenanceTasks/new}">
+<a th:href="@{/maintenance/maintenanceTasks/new}">
     <button>Create New MaintenanceTask</button>
 </a>
 
@@ -23,13 +23,13 @@
         <th>ID</th>
         <th>Description</th>
         <th>Status</th>
-        <th>AssignmentID</th>
-        <th>Floor ID</th>
+        <th>Assignment</th>
+        <th>Floor</th>
         <th>Actions</th>
     </tr>
     </thead>
     <tbody>
-    <tr th:unless="${details}" th:each="maintenanceTask : ${maintenanceTasks}">
+    <tr th:each="maintenanceTask : ${maintenanceTasks}">
         <td th:text="${maintenanceTask.id}">ID</td>
         <td th:text="${maintenanceTask.description}">Description</td>
         <td th:text="${maintenanceTask.status}">Status</td>
@@ -39,37 +39,18 @@
             <form th:action="@{'/maintenance/maintenanceTasks/' + ${maintenanceTask.id} + '/details'}" method="post" style="margin: 0;">
                 <button type="submit">Details</button>
             </form>
-            <form th:action="@{'/maintenance/maintenanceTasks/' + ${maintenanceTask.id} + '/update'}" method="post" style="margin: 0;">
-                <button type="submit">Update</button>
+            <form th:action="@{'/maintenance/maintenanceTasks/' + ${maintenanceTask.id} + '/edit'}" method="get" style="margin: 0;">
+                <button type="submit">Edit</button>
             </form>
             <form th:action="@{'/maintenance/maintenanceTasks/' + ${maintenanceTask.id} + '/delete'}" method="post" style="margin: 0;">
                 <button type="submit">Delete</button>
             </form>
         </td>
     </tr>
-    <tr th:unless="${details}" th:if="${#lists.isEmpty(maintenanceTasks)}">
+    <tr th:if="${#lists.isEmpty(maintenanceTasks)}">
         <td colspan="6" style="text-align: center;">No MaintenanceTasks found.</td>
     </tr>
 
-    <tr th:if="${details}">
-        <td th:text="${maintenanceTask.id}">ID</td>
-        <td th:text="${maintenanceTask.description}">Description</td>
-        <td th:text="${maintenanceTask.status}">Status</td>
-        <td th:utext="|ID : ${staffAssignment.id} <br> Staff ID : ${staffAssignment.staffId} <br> Shift : ${staffAssignment.shift}|">AssignmentID</td>
-        <td>
-            <span th:utext="|ID : ${floor.id}<br/>Number : ${floor.number}<br/>|"></span>
-            <strong>Shop IDs:</strong>
-            <span th:text="${#lists.isEmpty(shopsIds)} ? 'None' : ${#strings.listJoin(shopsIds, ', ')}"></span><br/>
-            <strong>Maintenance Task IDs:</strong>
-            <span th:text="${#lists.isEmpty(maintenanceTasksIds)} ? 'None' : ${#strings.listJoin(maintenanceTasksIds, ', ')}"></span><br/>
-            <strong>Electrical Asset IDs:</strong>
-            <span th:text="${#lists.isEmpty(electricalAssetsIds)} ? 'None' : ${#strings.listJoin(electricalAssetsIds, ', ')}"></span><br/>
-        </td>        <td>
-            <form th:action="@{'/maintenance/maintenanceTasks'}" method="get" style="margin: 0;">
-                <button type="submit">Back</button>
-            </form>
-        </td>
-    </tr>
     </tbody>
 </table>
 </body>
