@@ -6,7 +6,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name="maintenanceStaff")
 public class MaintenanceStaff extends Staff{
     @OneToMany(fetch = FetchType.EAGER)
     @JoinColumn(name = "maintenanceStaff_id", insertable = false, updatable = false)
