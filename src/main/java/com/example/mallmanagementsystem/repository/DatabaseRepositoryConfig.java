@@ -21,5 +21,10 @@ public class DatabaseRepositoryConfig {
     @Bean public BaseRepository<Shop> shopRepository() { return new InDatabaseRepository<>(Shop.class, Shop::getId, em); }
     @Bean public BaseRepository<Purchase> purchaseRepository() { return new InDatabaseRepository<>(Purchase.class, Purchase::getId, em); }
     @Bean public BaseRepository<Customer> customerRepository() { return new InDatabaseRepository<>(Customer.class, Customer::getId, em); }
+    @Bean public BaseRepository<MaintenanceTask> maintenanceTaskRepository() { return new InDatabaseRepository<>(MaintenanceTask.class, MaintenanceTask::getId, em); }
+    @Bean public BaseRepository<ElectricalAsset> electricalAssetRepository() { return new InDatabaseRepository<>(ElectricalAsset.class, ElectricalAsset::getId, em); }
+    @Bean public BaseRepository<StaffAssignment> staffAssignmentRepository() { return new InDatabaseRepository<>(StaffAssignment.class, StaffAssignment::getId, em); }
+    @Bean public BaseRepository<MaintenanceStaff> maintenanceStaffRepository() { return new InDatabaseRepository<>(MaintenanceStaff.class, MaintenanceStaff::getId, em); }
+    @Bean public BaseRepository<SecurityStaff> securityStaffRepository() { return new InDatabaseRepository<>(SecurityStaff.class, SecurityStaff::getId, em); }
 
 }
