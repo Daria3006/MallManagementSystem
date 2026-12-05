@@ -33,7 +33,6 @@ public class MaintenanceController {
     public String getAllMaintenanceTasks(Model model) {
         List<MaintenanceTask> maintenanceTasks = this.maintenanceService.findAllMaintenanceTask();
         model.addAttribute("maintenanceTasks", maintenanceTasks);
-        model.addAttribute("details", false);
         return "MaintenanceTask/index";
     }
 
@@ -97,14 +96,36 @@ public class MaintenanceController {
         String newId = maintenanceService.getElectricalAssetNewId();
         List<String> floorIds = this.electricalAssetFloorService.getAllFloorIds();
         model.addAttribute("electricalAsset", new ElectricalAsset(newId, "", ElectricalAssetType.AC, ElectricalAssetStatus.WORKING));
+        model.addAttribute("isEdit", false);
         model.addAttribute("floorIds", floorIds);
         return "ElectricalAsset/form";
     }
 
     @PostMapping("/electricalAssets")
-    public String createElectricalAsset(@ModelAttribute ElectricalAsset electricalAsset){
-        electricalAssetFloorService.saveElectricalAsset(electricalAsset);
+    public String createElectricalAsset(@ModelAttribute ElectricalAsset electricalAsset, @RequestParam(defaultValue = "false") boolean edit) {
+        if(!edit) {
+            maintenanceService.saveElectricalAsset(electricalAsset);
+        }
+        else{
+            maintenanceService.updateElectricalAsset(electricalAsset);
+        }
         return "redirect:/maintenance/electricalAssets";
+    }
+
+    @PostMapping("/electricalAssets/{id}/details")
+    public String detailsElectricalAsset(@PathVariable String id, Model model) {
+        ElectricalAsset electricalAsset = maintenanceService.findElectricalAssetById(id);
+        model.addAttribute("electricalAsset", electricalAsset);
+        return "ElectricalAsset/details";
+    }
+
+    @GetMapping("/electricalAssets/{id}/edit")
+    public String updateElectricalAsset(@PathVariable String id, Model model){
+        List<String> floorIds = this.electricalAssetFloorService.getAllFloorIds();
+        model.addAttribute("electricalAsset", maintenanceService.findElectricalAssetById(id));
+        model.addAttribute("isEdit", true);
+        model.addAttribute("floorIds", floorIds);
+        return "ElectricalAsset/form";
     }
 
     @PostMapping("/electricalAssets/{id}/delete")

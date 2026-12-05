@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Create New ElectricalAsset</title>
+    <title th:text="${isEdit} ? 'Update ElectricalAsset' : 'Create ElectricalAsset'"></title>
     <style>
         .form-group { margin-bottom: 15px; }
         label { display: block; margin-bottom: 5px; font-weight: bold; }
@@ -10,9 +10,9 @@
     </style>
 </head>
 <body>
-<h1>Create New ElectricalAsset</h1>
+<h1 th:text="${isEdit} ? 'Update ElectricalAsset' : 'Create ElectricalAsset'"></h1>
 
-<form th:action="@{/maintenance/electricalAssets}" th:object="${electricalAsset}" method="post">
+<form th:action="@{/maintenance/electricalAssets(source='webForm', edit=${isEdit})}" th:object="${electricalAsset}" method="post">
 
     <div class="form-group">
         <label for="id">ElectricalAsset ID:</label>
@@ -24,6 +24,10 @@
         <select id="floorId" th:field="*{floorId}" required>
             <option th:unless="${#lists.isEmpty(floorIds)}" th:each="floorId : ${floorIds}" th:value="${floorId}" th:text="${floorId}"></option>
         </select>
+    </div>
+
+    <div th:if="${#lists.isEmpty(floorIds)}" class="text-danger">
+        No Floor available. You cannot create this object.
     </div>
 
     <div class="form-group">
@@ -44,7 +48,7 @@
         </select>
     </div>
 
-    <button type="submit">Save ElectricalAssets</button>
+    <button type="submit" th:disabled="${#lists.isEmpty(floorIds)}">Submit</button>
     <a th:href="@{/maintenance/electricalAssets}">Cancel</a>
 </form>
 </body>

@@ -59,6 +59,11 @@ public class MaintenanceService {
         return electricalAssetRepository.save(electricalAsset);
     }
 
+    public ElectricalAsset updateElectricalAsset(ElectricalAsset electricalAsset) {
+        return electricalAssetRepository.update(electricalAsset);
+    }
+
+
     public List<ElectricalAsset> findAllElectricalAsset() {
         return electricalAssetRepository.findAll();
     }
