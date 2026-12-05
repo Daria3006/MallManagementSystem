@@ -70,6 +70,9 @@ public class SalesService {
     }
 
     public Purchase savePurchase(Purchase purchase){
+        this.findCustomerById(purchase.getCustomerId());
+        this.findShopById(purchase.getShopId());
+
         Purchase saved = purchaseRepository.save(purchase);
 
         addPurchaseToCustomer(saved);
@@ -116,6 +119,7 @@ public class SalesService {
     }
 
     public Customer saveCustomer(Customer customer){
+        validateCustomerEmailUnique(customer);
         Customer existingCustomer = customerRepository.findById(customer.getId());
         if(existingCustomer != null){
             customer.setPurchases(existingCustomer.getPurchases());
@@ -126,6 +130,7 @@ public class SalesService {
     }
 
     public Customer updateCustomer(Customer customer) {
+        validateCustomerEmailUnique(customer);
         Customer existingCustomer = this.findCustomerById(customer.getId());
         if (existingCustomer.getPurchases() != null) {
             customer.setPurchases(existingCustomer.getPurchases());
@@ -164,6 +169,16 @@ public class SalesService {
 
     public String getPurchaseNewId(){
         return  purchaseRepository.getNewId();
+    }
+
+    private void validateCustomerEmailUnique(Customer customer) {
+        boolean exists = customerRepository.findAll().stream()
+                .anyMatch(c -> !c.getId().equals(customer.getId())
+                        && c.getEmail() != null
+                        && c.getEmail().equalsIgnoreCase(customer.getEmail()));
+        if (exists) {
+            throw new RuntimeException("A customer with email '" + customer.getEmail() + "' already exists.");
+        }
     }
 
     public List<String> getPurchaseAllIds(){

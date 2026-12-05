@@ -1,6 +1,7 @@
 package com.example.mallmanagementsystem.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -8,13 +9,19 @@ import java.util.List;
 @Table(name = "customers")
 public class Customer {
     @Id
+    @NotBlank(message = "Customer ID is required")
     private String id;
+    @NotBlank(message = "Name is required")
+    @Size(min = 2, max = 100, message = "Name must be between 2 and 100 characters")
     private String name;
+    @NotBlank(message = "Currency is required")
+    @Pattern(regexp = "^[A-Z]{3}$", message = "Currency must be a 3-letter uppercase code")
     private String currency;
     @OneToMany(fetch = FetchType.EAGER)
     @JoinColumn(name = "customer_id", insertable = false, updatable = false)
     private List<Purchase> purchases=new ArrayList<>();
-
+    @NotBlank(message = "Email is required")
+    @Email(message = "Please enter a valid email address")
     private String email;
 
     public Customer() {
