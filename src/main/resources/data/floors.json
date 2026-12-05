@@ -4,16 +4,14 @@
     "number": 6,
     "shops": [],
     "tasks": [],
-    "electricals": [],
-    "assignments": null
+    "electricals": []
   },
   {
     "id": "9",
     "number": 9,
     "shops": [],
     "tasks": [],
-    "electricals": [],
-    "assignments": null
+    "electricals": []
   },
   {
     "id": "1",
@@ -120,8 +118,7 @@
         "type": "LIGHT",
         "status": "WORKING"
       }
-    ],
-    "assignments": null
+    ]
   },
   {
     "id": "2",
@@ -196,8 +193,7 @@
         "type": "AC",
         "status": "DOWN"
       }
-    ],
-    "assignments": null
+    ]
   },
   {
     "id": "3",
@@ -252,8 +248,7 @@
         "type": "LIFT",
         "status": "WORKING"
       }
-    ],
-    "assignments": null
+    ]
   },
   {
     "id": "4",
@@ -306,8 +301,7 @@
         "type": "LIGHT",
         "status": "DOWN"
       }
-    ],
-    "assignments": null
+    ]
   },
   {
     "id": "7",
@@ -329,8 +323,7 @@
         "type": "ESCALATOR",
         "status": "WORKING"
       }
-    ],
-    "assignments": null
+    ]
   },
   {
     "id": "5",
@@ -344,8 +337,7 @@
         "type": "AC",
         "status": "WORKING"
       }
-    ],
-    "assignments": null
+    ]
   },
   {
     "id": "8",
@@ -359,9 +351,7 @@
         "type": "AC",
         "status": "DOWN"
       }
-    ],
-    "assignments": null
-  },
+    ]},
   {
     "id": "10",
     "number": 10,
@@ -382,7 +372,6 @@
         "type": "LIGHT",
         "status": "WORKING"
       }
-    ],
-    "assignments": null
+    ]
   }
 ]

@@ -95,11 +95,8 @@ public class MaintenanceController {
     @GetMapping("/electricalAssets/new")
     public String newElectricalAsset(Model model){
         String newId = maintenanceService.getElectricalAssetNewId();
-        List<String> electricalAssetsIds = this.maintenanceService.getElectricalAssetAllIds();
         List<String> floorIds = this.electricalAssetFloorService.getAllFloorIds();
-        electricalAssetsIds.add(0, newId);
-        model.addAttribute("electricalAsset", new ElectricalAsset("", "", ElectricalAssetType.AC, ElectricalAssetStatus.WORKING));
-        model.addAttribute("electricalAssetsIds", electricalAssetsIds);
+        model.addAttribute("electricalAsset", new ElectricalAsset(newId, "", ElectricalAssetType.AC, ElectricalAssetStatus.WORKING));
         model.addAttribute("floorIds", floorIds);
         return "ElectricalAsset/form";
     }
