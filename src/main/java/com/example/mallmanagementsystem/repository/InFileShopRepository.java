@@ -10,7 +10,6 @@ import java.util.List;
 
 
 @Repository
-@Primary
 public class InFileShopRepository extends InFileBaseRepository<Shop> {
     public InFileShopRepository(@Value("${repository.shops.file}") String filePath) {
         super(filePath);
