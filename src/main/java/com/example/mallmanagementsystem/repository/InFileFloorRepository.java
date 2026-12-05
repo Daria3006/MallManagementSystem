@@ -10,7 +10,6 @@ import java.util.List;
 
 
 @Repository
-@Primary
 public class InFileFloorRepository extends InFileBaseRepository<Floor> {
     public InFileFloorRepository(@Value("${repository.floors.file}") String filePath) {
         super(filePath);

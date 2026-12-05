@@ -1,13 +1,23 @@
 package com.example.mallmanagementsystem.model;
 
+import jakarta.persistence.*;
+
 import java.util.ArrayList;
 import java.util.List;
-
+@Entity
+@Table(name = "floors")
 public class Floor {
+    @Id
     private String id;
     private int number;
+    @OneToMany(fetch = FetchType.EAGER)
+    @JoinColumn(name = "floor_id", insertable = false, updatable = false)
     private List<Shop> shops = new ArrayList<>();
+    @OneToMany(fetch = FetchType.EAGER)
+    @JoinColumn(name = "floor_id", insertable = false, updatable = false)
     private List<MaintenanceTask> tasks = new ArrayList<>();
+    @OneToMany(fetch = FetchType.EAGER)
+    @JoinColumn(name = "floor_id", insertable = false, updatable = false)
     private List<ElectricalAsset> electricals = new ArrayList<>();
 
     public Floor() {
