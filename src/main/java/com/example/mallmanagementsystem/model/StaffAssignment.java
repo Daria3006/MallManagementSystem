@@ -10,6 +10,8 @@ public class StaffAssignment {
     @Column(name = "maintenance_staff_id")
     private String staffId;
     private StaffAssignmentShift shift;
+
+
     public StaffAssignment() {
     }
 

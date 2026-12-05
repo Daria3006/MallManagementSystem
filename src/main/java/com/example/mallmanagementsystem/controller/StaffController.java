@@ -96,21 +96,42 @@ public class StaffController {
     @GetMapping("/staffAssignments/new")
     public String newStaffAssignment(Model model){
         String newId = staffService.getStaffAssignmentNewId();
-        List<String> staffAssignmentIds = staffService.getStaffAssignmentAllIds();
         List<String> maintenanceStaffIds = staffService.getAllMaintenanceStaffIds();
-        staffAssignmentIds.add(0, newId);
 
-        model.addAttribute("staffAssignment", new StaffAssignment("", "", StaffAssignmentShift.MORNING));
-        model.addAttribute("staffAssignmentsIds", staffAssignmentIds);
+        model.addAttribute("staffAssignment", new StaffAssignment(newId, "", StaffAssignmentShift.MORNING));
+        model.addAttribute("isEdit", false);
         model.addAttribute("maintenanceStaffIds", maintenanceStaffIds);
 
         return "StaffAssignment/form";
     }
 
     @PostMapping("/staffAssignments")
-    public String createStaffAssignment(@ModelAttribute StaffAssignment staffAssignment) {
-        staffService.saveStaffAssignment(staffAssignment);
+    public String createStaffAssignment(@ModelAttribute StaffAssignment staffAssignment, @RequestParam(defaultValue = "false") boolean edit) {
+        if(!edit) {
+            staffService.saveStaffAssignment(staffAssignment);
+        }
+        else{
+            staffService.updateStaffAssignment(staffAssignment);
+        }
         return "redirect:/staff/staffAssignments";
+    }
+
+    @PostMapping("/staffAssignments/{id}/details")
+    public String detailsStaffAssignments(@PathVariable String id, Model model) {
+        StaffAssignment staffAssignment = staffService.findStaffAssignmentById(id);
+        model.addAttribute("staffAssignment", staffAssignment);
+        return "StaffAssignment/details";
+    }
+
+    @GetMapping("/staffAssignments/{id}/edit")
+    public String updateStaffAssignment(@PathVariable String id, Model model){
+        List<String> maintenanceStaffIds = staffService.getAllMaintenanceStaffIds();
+
+        model.addAttribute("staffAssignment", staffService.findStaffAssignmentById(id));
+        model.addAttribute("isEdit", true);
+        model.addAttribute("maintenanceStaffIds", maintenanceStaffIds);
+
+        return "StaffAssignment/form";
     }
 
     @PostMapping("/staffAssignments/{id}/delete")

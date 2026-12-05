@@ -41,10 +41,12 @@ public class MaintenanceController {
         String newId = maintenanceService.getMaintenanceTaskNewId();
         List<String> staffAssignmentsIds = this.maintenanceTaskStaffAssignmentService.getStaffAssignmentAllIds();
         List<String> floorIds = this.electricalAssetFloorService.getAllFloorIds();
+
         model.addAttribute("maintenanceTask", new MaintenanceTask(newId, "", "", MaintenanceTaskStatus.ACTIVE, ""));
         model.addAttribute("isEdit", false);
         model.addAttribute("staffAssignmentsIds", staffAssignmentsIds);
         model.addAttribute("floorIds", floorIds);
+
         return "MaintenanceTask/form";
     }
 

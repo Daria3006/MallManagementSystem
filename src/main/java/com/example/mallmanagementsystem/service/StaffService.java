@@ -23,6 +23,10 @@ public class StaffService {
         return securityStaffRepository.save(securityStaff);
     }
 
+    public SecurityStaff updateSecurityStaff(SecurityStaff securityStaff) {
+        return securityStaffRepository.update(securityStaff);
+    }
+
     public List<SecurityStaff> findAllSecurityStaff() {
         return securityStaffRepository.findAll();
     }
@@ -53,6 +57,10 @@ public class StaffService {
 
     public MaintenanceStaff saveMaintenanceStaff(MaintenanceStaff maintenanceStaff) {
         return maintenanceStaffRepository.save(maintenanceStaff);
+    }
+
+    public MaintenanceStaff updateMaintenanceStaff(MaintenanceStaff maintenanceStaff) {
+        return maintenanceStaffRepository.update(maintenanceStaff);
     }
 
     public List<MaintenanceStaff> findAllMaintenanceStaff() {
@@ -108,6 +116,10 @@ public class StaffService {
         }
         this.addStaffAssignmentToMaintenanceStaff(staffAssignment);
         return staffAssignmentRepository.save(staffAssignment);
+    }
+
+    public StaffAssignment updateStaffAssignment(StaffAssignment staffAssignment) {
+        return staffAssignmentRepository.update(staffAssignment);
     }
 
     public List<StaffAssignment> findAllStaffAssignment() {
