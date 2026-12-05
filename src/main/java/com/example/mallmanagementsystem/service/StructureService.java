@@ -18,11 +18,10 @@ public class StructureService {
     }
 
     public Mall saveMall(Mall mall) {
-        Mall existingMall = mallRepository.findById(mall.getId());
-        if (existingMall != null) {
-            mall.setFloors(existingMall.getFloors());
-            mallRepository.delete(mall.getId());
-        } else if (mall.getFloors() == null) {
+        if (mallRepository.findById(mall.getId()) != null) {
+            throw new RuntimeException("Mall with ID " + mall.getId() + " already exists.");
+        }
+        if (mall.getFloors() == null) {
             mall.setFloors(new ArrayList<>());
         }
         return mallRepository.save(mall);
@@ -70,18 +69,12 @@ public class StructureService {
     }
 
     public Floor saveFloor(Floor floor) {
-        Floor existingFloor = floorRepository.findById(floor.getId());
-        if (existingFloor != null) {
-            floor.setShops(existingFloor.getShops());
-            floor.setTasks(existingFloor.getTasks());
-            floor.setElectricals(existingFloor.getElectricals());
-            floorRepository.delete(floor.getId());
-        } else {
-            if (floor.getShops() == null) floor.setShops(new ArrayList<>());
-            if (floor.getTasks() == null) floor.setTasks(new ArrayList<>());
-            if (floor.getElectricals() == null) floor.setElectricals(new ArrayList<>());
+        if (floorRepository.findById(floor.getId()) != null) {
+            throw new RuntimeException("Floor with ID " + floor.getId() + " already exists.");
         }
-
+        if (floor.getShops() == null) floor.setShops(new ArrayList<>());
+        if (floor.getTasks() == null) floor.setTasks(new ArrayList<>());
+        if (floor.getElectricals() == null) floor.setElectricals(new ArrayList<>());
         Floor savedFloor = floorRepository.save(floor);
         this.addFloorToMall(savedFloor);
         return savedFloor;
@@ -134,8 +127,7 @@ public class StructureService {
             Mall theMall = allMalls.get(0);
             if (theMall.getFloors() != null) {
                 theMall.getFloors().removeIf(f -> f.getId().equals(id));
-                mallRepository.delete(theMall.getId());
-                mallRepository.save(theMall);
+                mallRepository.update(theMall);
             }
         }
         floorRepository.delete(id);
@@ -158,8 +150,7 @@ public class StructureService {
             }
             theMall.getFloors().removeIf(f -> f.getId().equals(floor.getId()));
             theMall.getFloors().add(floor);
-            mallRepository.delete(theMall.getId());
-            mallRepository.save(theMall);
+            mallRepository.update(theMall);
         }
     }
 
@@ -169,8 +160,7 @@ public class StructureService {
         // 1. Scrub this shop ID from ALL floors first (handles floor reassignments)
         for (Floor f : floorRepository.findAll()) {
             if (f.getShops() != null && f.getShops().removeIf(s -> s.getId().equals(shop.getId()))) {
-                floorRepository.delete(f.getId());
-                floorRepository.save(f);
+                floorRepository.update(f);
                 this.addFloorToMall(f);
             }
         }
@@ -186,8 +176,7 @@ public class StructureService {
             }
             floor.getShops().removeIf(s -> s.getId().equals(shop.getId()));
             floor.getShops().add(shop);
-            floorRepository.delete(floor.getId());
-            floorRepository.save(floor);
+            floorRepository.update(floor);
             this.addFloorToMall(floor);
         }
     }
@@ -197,8 +186,7 @@ public class StructureService {
         Floor floor = floorRepository.findById(floorId);
         if (floor != null && floor.getShops() != null) {
             floor.getShops().removeIf(s -> s.getId().equals(shopId));
-            floorRepository.delete(floor.getId());
-            floorRepository.save(floor);
+            floorRepository.update(floor);
             this.addFloorToMall(floor);
         }
     }
@@ -209,8 +197,7 @@ public class StructureService {
         // 1. Scrub this task ID from ALL floors first
         for (Floor f : floorRepository.findAll()) {
             if (f.getTasks() != null && f.getTasks().removeIf(t -> t.getId().equals(task.getId()))) {
-                floorRepository.delete(f.getId());
-                floorRepository.save(f);
+                floorRepository.update(f);
                 this.addFloorToMall(f);
             }
         }
@@ -222,8 +209,7 @@ public class StructureService {
             if (floor.getTasks() == null) floor.setTasks(new ArrayList<>());
             floor.getTasks().removeIf(t -> t.getId().equals(task.getId()));
             floor.getTasks().add(task);
-            floorRepository.delete(floor.getId());
-            floorRepository.save(floor);
+            floorRepository.update(floor);
             this.addFloorToMall(floor);
         }
     }
@@ -233,8 +219,7 @@ public class StructureService {
         Floor floor = floorRepository.findById(floorId);
         if (floor != null && floor.getTasks() != null) {
             floor.getTasks().removeIf(t -> t.getId().equals(taskId));
-            floorRepository.delete(floor.getId());
-            floorRepository.save(floor);
+            floorRepository.update(floor);
             this.addFloorToMall(floor);
         }
     }
@@ -245,8 +230,7 @@ public class StructureService {
         // 1. Scrub this asset ID from ALL floors first
         for (Floor f : floorRepository.findAll()) {
             if (f.getElectricals() != null && f.getElectricals().removeIf(e -> e.getId().equals(electricalAsset.getId()))) {
-                floorRepository.delete(f.getId());
-                floorRepository.save(f);
+                floorRepository.update(f);
                 this.addFloorToMall(f);
             }
         }
@@ -258,8 +242,7 @@ public class StructureService {
             if (floor.getElectricals() == null) floor.setElectricals(new ArrayList<>());
             floor.getElectricals().removeIf(e -> e.getId().equals(electricalAsset.getId()));
             floor.getElectricals().add(electricalAsset);
-            floorRepository.delete(floor.getId());
-            floorRepository.save(floor);
+            floorRepository.update(floor);
             this.addFloorToMall(floor);
         }
     }
@@ -269,8 +252,7 @@ public class StructureService {
         Floor floor = floorRepository.findById(floorId);
         if (floor != null && floor.getElectricals() != null) {
             floor.getElectricals().removeIf(e -> e.getId().equals(electricalAssetId));
-            floorRepository.delete(floor.getId());
-            floorRepository.save(floor);
+            floorRepository.update(floor);
             this.addFloorToMall(floor);
         }
     }
