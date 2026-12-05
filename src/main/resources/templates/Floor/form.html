@@ -8,13 +8,27 @@
         .form-group { margin-bottom: 15px; }
         label { display: block; margin-bottom: 5px; font-weight: bold; }
         input[type="text"], input[type="number"] { width: 300px; padding: 6px; }
+        .field-error { color: #D8000C; font-size: 0.9em; display: block; margin-top: 4px; }
+        .error-message {
+            color: #D8000C;
+            background-color: #FFBABA;
+            border: 1px solid #D8000C;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            max-width: 320px;
+        }
     </style>
 </head>
 <body>
 <h1 th:text="${isEdit} ? 'Edit Floor' : 'Create New Floor'">Floor Form</h1>
 
 <form th:action="${isEdit} ? @{'/structure/floors/' + ${floor.id} + '/edit'} : @{/structure/floors}"
-      th:object="${floor}" method="post">
+      th:object="${floor}" method="post" novalidate>
+
+    <div th:if="${#fields.hasGlobalErrors()}" class="error-message">
+        <p th:each="err : ${#fields.globalErrors()}" th:text="${err}" style="margin: 0;"></p>
+    </div>
 
     <div class="form-group">
         <label for="id">Floor ID:</label>
@@ -22,11 +36,13 @@
                th:readonly="${isEdit}"
                th:style="${isEdit} ? 'background-color: #e9ecef; cursor: not-allowed;' : ''"
                required />
+        <span class="field-error" th:if="${#fields.hasErrors('id')}" th:errors="*{id}"></span>
     </div>
 
     <div class="form-group">
         <label for="number">Floor Number:</label>
         <input type="number" id="number" th:field="*{number}" required />
+        <span class="field-error" th:if="${#fields.hasErrors('number')}" th:errors="*{number}"></span>
     </div>
 
     <button type="submit" th:text="${isEdit} ? 'Update Floor' : 'Save Floor'">Save Floor</button>

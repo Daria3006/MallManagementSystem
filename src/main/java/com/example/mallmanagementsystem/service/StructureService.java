@@ -69,6 +69,7 @@ public class StructureService {
     }
 
     public Floor saveFloor(Floor floor) {
+        validateFloorNumberUnique(floor);
         if (floorRepository.findById(floor.getId()) != null) {
             throw new RuntimeException("Floor with ID " + floor.getId() + " already exists.");
         }
@@ -81,6 +82,7 @@ public class StructureService {
     }
 
     public Floor updateFloor(Floor floor) {
+        validateFloorNumberUnique(floor);
         Floor existingFloor = this.getFloorById(floor.getId());
         if (existingFloor.getShops() != null) {
             floor.setShops(existingFloor.getShops());
@@ -139,6 +141,14 @@ public class StructureService {
 
     public List<String> getFloorAllIds() {
         return floorRepository.getAllIds();
+    }
+
+    private void validateFloorNumberUnique(Floor floor) {
+        boolean exists = floorRepository.findAll().stream()
+                .anyMatch(f -> !f.getId().equals(floor.getId()) && f.getNumber() == floor.getNumber());
+        if (exists) {
+            throw new RuntimeException("Floor number " + floor.getNumber() + " already exists.");
+        }
     }
 
     private void addFloorToMall(Floor floor) {

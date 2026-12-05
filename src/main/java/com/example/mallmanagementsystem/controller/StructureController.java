@@ -3,8 +3,11 @@ package com.example.mallmanagementsystem.controller;
 import com.example.mallmanagementsystem.model.Floor;
 import com.example.mallmanagementsystem.model.Mall;
 import com.example.mallmanagementsystem.service.StructureService;
+import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
@@ -48,8 +51,18 @@ public class StructureController {
     }
 
     @PostMapping("/malls")
-    public String createMall(@ModelAttribute Mall mall) {
-        structureService.saveMall(mall);
+    public String createMall(@Valid @ModelAttribute Mall mall, BindingResult result, Model model) {
+        if(result.hasErrors()) {
+            model.addAttribute("isEdit", false);
+            return "Mall/form";
+        }
+        try{
+            structureService.saveMall(mall);
+        }catch(RuntimeException e){
+            result.reject("businessError",e.getMessage());
+            model.addAttribute("isEdit", false);
+            return "Mall/form";
+        }
         return "redirect:/structure/malls";
     }
 
@@ -62,9 +75,19 @@ public class StructureController {
     }
 
     @PostMapping("/malls/{id}/edit")
-    public String updateMall(@PathVariable String id, @ModelAttribute Mall mall) {
+    public String updateMall(@PathVariable String id, @Valid @ModelAttribute Mall mall, BindingResult result, Model model) {
         mall.setId(id);
-        structureService.updateMall(mall);
+        if (result.hasErrors()) {
+            model.addAttribute("isEdit", true);
+            return "Mall/form";
+        }
+        try {
+            structureService.updateMall(mall);
+        } catch (RuntimeException e) {
+            result.reject("businessError", e.getMessage());
+            model.addAttribute("isEdit", true);
+            return "Mall/form";
+        }
         return "redirect:/structure/malls";
     }
 
@@ -101,13 +124,23 @@ public class StructureController {
     }
 
     @PostMapping("/floors")
-    public String createFloor(@ModelAttribute Floor floor) {
+    public String createFloor(@Valid @ModelAttribute Floor floor, BindingResult result, Model model) {
+        if (result.hasErrors()) {
+            model.addAttribute("isEdit", false);
+            return "Floor/form";
+        }
+        try{
         structureService.saveFloor(floor);
+        } catch(RuntimeException e){
+            result.reject("businessError", e.getMessage());
+            model.addAttribute("isEdit", false);
+            return "Floor/form";
+        }
         return "redirect:/structure/floors";
     }
 
     @GetMapping("/floors/{id}/edit")
-    public String editFloor(@PathVariable String id, Model model) {
+    public String editFloor( @PathVariable String id, Model model) {
         Floor floor = structureService.getFloorById(id);
         model.addAttribute("floor", floor);
         model.addAttribute("isEdit", true);
@@ -115,9 +148,19 @@ public class StructureController {
     }
 
     @PostMapping("/floors/{id}/edit")
-    public String updateFloor(@PathVariable String id, @ModelAttribute Floor floor) {
+    public String updateFloor(@PathVariable String id, @Valid @ModelAttribute Floor floor, BindingResult result, Model model) {
         floor.setId(id);
-        structureService.updateFloor(floor);
+        if (result.hasErrors()) {
+            model.addAttribute("isEdit", true);
+            return "Floor/form";
+        }
+        try {
+            structureService.updateFloor(floor);
+        } catch (RuntimeException e) {
+            result.reject("businessError", e.getMessage());
+            model.addAttribute("isEdit", true);
+            return "Floor/form";
+        }
         return "redirect:/structure/floors";
     }
 
