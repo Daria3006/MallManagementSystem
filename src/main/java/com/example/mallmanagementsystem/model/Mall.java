@@ -1,6 +1,7 @@
 package com.example.mallmanagementsystem.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -8,14 +9,22 @@ import java.util.List;
 @Table(name="malls")
 public class Mall {
     @Id
+    @NotBlank(message = "Mall ID is required")
     private String id;
+    @NotBlank(message = "Mall name is required")
+    @Size(min = 2, max = 100, message = "Name must be between 2 and 100 characters")
     private String name;
+    @NotBlank(message = "City is required")
+    @Size(min = 2, max = 100, message = "City must be between 2 and 100 characters")
     private String city;
     @OneToMany(fetch = FetchType.EAGER)
     @JoinColumn(name = "mall_id")
     private List<Floor> floors = new ArrayList<>();
 
+    @NotBlank(message = "Street is required")
+    @Size(min = 2, max = 100, message = "Street must be between 2 and 100 characters")
     private String street;
+    @Positive(message = "Street number must be greater than 0")
     private int number;
 
     public Mall() {

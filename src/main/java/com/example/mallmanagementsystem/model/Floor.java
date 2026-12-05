@@ -1,6 +1,7 @@
 package com.example.mallmanagementsystem.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -8,7 +9,9 @@ import java.util.List;
 @Table(name = "floors")
 public class Floor {
     @Id
+    @NotBlank(message = "Floor ID is required")
     private String id;
+    @PositiveOrZero(message = "Floor number must be 0 or greater")
     private int number;
     @OneToMany(fetch = FetchType.EAGER)
     @JoinColumn(name = "floor_id", insertable = false, updatable = false)

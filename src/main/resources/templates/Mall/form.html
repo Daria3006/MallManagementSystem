@@ -8,33 +8,56 @@
         .form-group { margin-bottom: 15px; }
         label { display: block; margin-bottom: 5px; font-weight: bold; }
         input[type="text"], input[type="number"] { width: 300px; padding: 6px; }
+        .field-error { color: #D8000C; font-size: 0.9em; display: block; margin-top: 4px; }
+        .error-message {
+            color: #D8000C;
+            background-color: #FFBABA;
+            border: 1px solid #D8000C;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            max-width: 320px;
+        }
     </style>
 </head>
 <body>
 <h1 th:text="${isEdit} ? 'Edit Mall' : 'Create New Mall'">Mall Form</h1>
 
 <form th:action="${isEdit} ? @{'/structure/malls/' + ${mall.id} + '/edit'} : @{/structure/malls}"
-      th:object="${mall}" method="post">
+      th:object="${mall}" method="post" novalidate>
+
+    <div th:if="${#fields.hasGlobalErrors()}" class="error-message">
+        <p th:each="err : ${#fields.globalErrors()}" th:text="${err}" style="margin: 0;"></p>
+    </div>
 
     <div class="form-group">
         <label for="id">Mall ID:</label>
         <input type="text" id="id" th:field="*{id}" readonly style="background-color: #e9ecef; color: #6c757d; cursor: not-allowed;" />
+        <span class="field-error" th:if="${#fields.hasErrors('id')}" th:errors="*{id}"></span>
     </div>
+
     <div class="form-group">
         <label for="name">Name:</label>
-        <input type="text" id="name" th:field="*{name}" required />
+        <input type="text" id="name" th:field="*{name}" />
+        <span class="field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
     </div>
+
     <div class="form-group">
         <label for="city">City:</label>
-        <input type="text" id="city" th:field="*{city}" required />
+        <input type="text" id="city" th:field="*{city}" />
+        <span class="field-error" th:if="${#fields.hasErrors('city')}" th:errors="*{city}"></span>
     </div>
+
     <div class="form-group">
         <label for="street">Street:</label>
-        <input type="text" id="street" th:field="*{street}" required />
+        <input type="text" id="street" th:field="*{street}" />
+        <span class="field-error" th:if="${#fields.hasErrors('street')}" th:errors="*{street}"></span>
     </div>
+
     <div class="form-group">
         <label for="number">Street Number:</label>
-        <input type="number" id="number" th:field="*{number}" required />
+        <input type="number" id="number" th:field="*{number}" />
+        <span class="field-error" th:if="${#fields.hasErrors('number')}" th:errors="*{number}"></span>
     </div>
 
     <button type="submit" th:text="${isEdit} ? 'Update Mall' : 'Save Mall'">Save Mall</button>
