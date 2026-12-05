@@ -4,17 +4,16 @@ import com.example.mallmanagementsystem.model.ElectricalAsset;
 import com.example.mallmanagementsystem.model.MaintenanceTask;
 import com.example.mallmanagementsystem.repository.BaseRepository;
 
-import com.example.mallmanagementsystem.repository.InFileBaseRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
 public class MaintenanceService {
-    private final InFileBaseRepository<MaintenanceTask> maintenanceTaskRepository;
+    private final BaseRepository<MaintenanceTask> maintenanceTaskRepository;
     private final BaseRepository<ElectricalAsset> electricalAssetRepository;
 
-    public MaintenanceService(InFileBaseRepository<MaintenanceTask> maintenanceTaskRepository, BaseRepository<ElectricalAsset> electricalAssetRepository) {
+    public MaintenanceService(BaseRepository<MaintenanceTask> maintenanceTaskRepository, BaseRepository<ElectricalAsset> electricalAssetRepository) {
         this.maintenanceTaskRepository = maintenanceTaskRepository;
         this.electricalAssetRepository = electricalAssetRepository;
     }

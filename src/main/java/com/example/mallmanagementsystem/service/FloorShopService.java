@@ -2,7 +2,6 @@ package com.example.mallmanagementsystem.service;
 
 import com.example.mallmanagementsystem.model.Purchase;
 import com.example.mallmanagementsystem.model.Shop;
-import com.example.mallmanagementsystem.repository.InFileShopRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
