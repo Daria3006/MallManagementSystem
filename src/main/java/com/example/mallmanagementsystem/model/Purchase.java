@@ -1,11 +1,18 @@
 package com.example.mallmanagementsystem.model;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "purchases")
 public class Purchase {
+    @Id
     private String id;
+    @Column(name = "customer_id")
     private String customerId;
+    @Column(name = "shop_id")
     private String shopId;
     private double amount;
-
+    @Enumerated(EnumType.STRING)
     private PaymentMethod paymentMethod;
 
     public Purchase(){}
