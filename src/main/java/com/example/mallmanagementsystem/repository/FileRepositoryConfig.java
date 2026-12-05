@@ -36,4 +36,29 @@ public class FileRepositoryConfig {
     public BaseRepository<StaffAssignment> staffAssignmentRepository(@Value("${repository.staffAssignment.file}") String path) {
         return new InFileRepository<>(StaffAssignment.class, StaffAssignment::getId, path);
     }
+
+    @Bean
+    public BaseRepository<Mall> mallRepository(@Value("${repository.malls.file}") String path) {
+        return new InFileRepository<>(Mall.class, Mall::getId, path);
+    }
+
+    @Bean
+    public BaseRepository<Floor> floorRepository(@Value("${repository.floors.file}") String path) {
+        return new InFileRepository<>(Floor.class, Floor::getId, path);
+    }
+
+    @Bean
+    public BaseRepository<Shop> shopRepository(@Value("${repository.shops.file}") String path) {
+        return new InFileRepository<>(Shop.class, Shop::getId, path);
+    }
+
+    @Bean
+    public BaseRepository<Purchase> purchaseRepository(@Value("${repository.purchases.file}") String path) {
+        return new InFileRepository<>(Purchase.class, Purchase::getId, path);
+    }
+
+    @Bean
+    public BaseRepository<Customer> customerRepository(@Value("${repository.customers.file}") String path) {
+        return new InFileRepository<>(Customer.class, Customer::getId, path);
+    }
 }
