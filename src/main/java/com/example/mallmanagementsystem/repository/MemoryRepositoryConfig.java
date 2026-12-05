@@ -16,4 +16,9 @@ public class MemoryRepositoryConfig {
     @Bean public BaseRepository<MaintenanceStaff> maintenanceStaffRepository() { return new InMemoryRepository<>(MaintenanceStaff::getId); }
     @Bean public BaseRepository<SecurityStaff> securityStaffRepository() { return new InMemoryRepository<>(SecurityStaff::getId); }
     @Bean public BaseRepository<StaffAssignment> staffAssignmentRepository() { return new InMemoryRepository<>(StaffAssignment::getId); }
+    @Bean public BaseRepository<Mall> mallRepository() { return new InMemoryRepository<>(Mall::getId); }
+    @Bean public BaseRepository<Floor> floorRepository() { return new InMemoryRepository<>(Floor::getId); }
+    @Bean public BaseRepository<Shop> shopRepository() { return new InMemoryRepository<>(Shop::getId); }
+    @Bean public BaseRepository<Purchase> purchaseRepository() { return new InMemoryRepository<>(Purchase::getId); }
+    @Bean public BaseRepository<Customer> customerRepository() { return new InMemoryRepository<>(Customer::getId); }
 }
