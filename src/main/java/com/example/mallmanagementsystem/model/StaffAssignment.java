@@ -1,7 +1,14 @@
 package com.example.mallmanagementsystem.model;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name="staffAssignments")
 public class StaffAssignment {
+    @Id
     private String id;
+    @OneToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "staffAssinment_id", insertable = false, updatable = false)
     private String staffId;
     private StaffAssignmentShift shift;
 

@@ -1,10 +1,18 @@
 package com.example.mallmanagementsystem.model;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name="maintenanceTasks")
 public class MaintenanceTask {
+    @Id
     private String id;
     private String description;
+    @Column(name = "floor_id")
     private String floorId;
     private MaintenanceTaskStatus status;
+    @OneToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "maintenanceTask_id", insertable = false, updatable = false)
     private String assignmentId;
 
     public MaintenanceTask() {
