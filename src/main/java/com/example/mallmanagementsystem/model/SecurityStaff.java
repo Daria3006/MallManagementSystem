@@ -4,7 +4,6 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name="securityStaff")
 public class SecurityStaff extends Staff{
     private String badgeNo;
 
