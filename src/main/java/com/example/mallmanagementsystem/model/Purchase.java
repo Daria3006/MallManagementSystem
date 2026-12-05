@@ -1,18 +1,24 @@
 package com.example.mallmanagementsystem.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 
 @Entity
 @Table(name = "purchases")
 public class Purchase {
     @Id
+    @NotBlank(message = "Purchase ID is required")
     private String id;
     @Column(name = "customer_id")
+    @NotBlank(message = "Customer is required")
     private String customerId;
     @Column(name = "shop_id")
+    @NotBlank(message = "Shop is required")
     private String shopId;
+    @Positive(message = "Amount must be greater than 0")
     private double amount;
     @Enumerated(EnumType.STRING)
+    @NotNull(message = "Payment method is required")
     private PaymentMethod paymentMethod;
 
     public Purchase(){}

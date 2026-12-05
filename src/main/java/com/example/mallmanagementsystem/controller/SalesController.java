@@ -6,8 +6,10 @@ import com.example.mallmanagementsystem.model.Purchase;
 import com.example.mallmanagementsystem.model.Shop;
 import com.example.mallmanagementsystem.service.FloorShopService;
 import com.example.mallmanagementsystem.service.SalesService;
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
@@ -50,8 +52,20 @@ public class SalesController {
     }
 
     @PostMapping("/shops")
-    public String createShop(@ModelAttribute Shop shop) {
-        floorShopService.saveShop(shop);
+    public String createShop(@Valid @ModelAttribute Shop shop, BindingResult result, Model model) {
+        if (result.hasErrors()) {
+            model.addAttribute("floorIds", floorShopService.getAllFloorIds());
+            model.addAttribute("isEdit", false);
+            return "Shop/form";
+        }
+        try {
+            floorShopService.saveShop(shop);
+        } catch (RuntimeException e) {
+            result.reject("businessError", e.getMessage());
+            model.addAttribute("floorIds", floorShopService.getAllFloorIds());
+            model.addAttribute("isEdit", false);
+            return "Shop/form";
+        }
         return "redirect:/sales/shops";
     }
 
@@ -66,9 +80,21 @@ public class SalesController {
     }
 
     @PostMapping("/shops/{id}/edit")
-    public String updateShop(@PathVariable String id, @ModelAttribute Shop shop) {
+    public String updateShop(@PathVariable String id, @Valid @ModelAttribute Shop shop, BindingResult result, Model model) {
         shop.setId(id);
-        floorShopService.updateShop(shop);
+        if (result.hasErrors()) {
+            model.addAttribute("floorIds", floorShopService.getAllFloorIds());
+            model.addAttribute("isEdit", true);
+            return "Shop/form";
+        }
+        try {
+            floorShopService.updateShop(shop);
+        } catch (RuntimeException e) {
+            result.reject("businessError", e.getMessage());
+            model.addAttribute("floorIds", floorShopService.getAllFloorIds());
+            model.addAttribute("isEdit", true);
+            return "Shop/form";
+        }
         return "redirect:/sales/shops";
     }
 
@@ -109,8 +135,22 @@ public class SalesController {
     }
 
     @PostMapping("/purchases")
-    public String createPurchase(@ModelAttribute Purchase purchase) {
-        floorShopService.savePurchase(purchase);
+    public String createPurchase(@Valid @ModelAttribute Purchase purchase, BindingResult result, Model model) {
+        if (result.hasErrors()) {
+            model.addAttribute("customerIds", salesService.getCustomerAllIds());
+            model.addAttribute("shopIds", salesService.getShopAllIds());
+            model.addAttribute("isEdit", false);
+            return "Purchase/form";
+        }
+        try {
+            floorShopService.savePurchase(purchase);
+        } catch (RuntimeException e) {
+            result.reject("businessError", e.getMessage());
+            model.addAttribute("customerIds", salesService.getCustomerAllIds());
+            model.addAttribute("shopIds", salesService.getShopAllIds());
+            model.addAttribute("isEdit", false);
+            return "Purchase/form";
+        }
         return "redirect:/sales/purchases";
     }
 
@@ -127,9 +167,23 @@ public class SalesController {
     }
 
     @PostMapping("/purchases/{id}/edit")
-    public String updatePurchase(@PathVariable String id, @ModelAttribute Purchase purchase) {
+    public String updatePurchase(@PathVariable String id, @Valid @ModelAttribute Purchase purchase, BindingResult result, Model model) {
         purchase.setId(id);
-        floorShopService.updatePurchase(purchase);
+        if (result.hasErrors()) {
+            model.addAttribute("customerIds", salesService.getCustomerAllIds());
+            model.addAttribute("shopIds", salesService.getShopAllIds());
+            model.addAttribute("isEdit", true);
+            return "Purchase/form";
+        }
+        try {
+            floorShopService.updatePurchase(purchase);
+        } catch (RuntimeException e) {
+            result.reject("businessError", e.getMessage());
+            model.addAttribute("customerIds", salesService.getCustomerAllIds());
+            model.addAttribute("shopIds", salesService.getShopAllIds());
+            model.addAttribute("isEdit", true);
+            return "Purchase/form";
+        }
         return "redirect:/sales/purchases";
     }
 
@@ -161,8 +215,18 @@ public class SalesController {
     }
 
     @PostMapping("/customers")
-    public String createCustomer(@ModelAttribute Customer customer) {
-        salesService.saveCustomer(customer);
+    public String createCustomer(@Valid @ModelAttribute Customer customer, BindingResult result, Model model) {
+        if(result.hasErrors()) {
+            model.addAttribute("isEdit",false);
+            return "Customer/form";
+        }
+        try {
+            salesService.saveCustomer(customer);
+        }catch (RuntimeException e) {
+            result.reject("businessError", e.getMessage());
+            model.addAttribute("isEdit",false);
+            return "Customer/form";
+        }
         return "redirect:/sales/customers";
     }
 
@@ -175,9 +239,19 @@ public class SalesController {
     }
 
     @PostMapping("/customers/{id}/edit")
-    public String updateCustomer(@PathVariable String id, @ModelAttribute Customer customer) {
+    public String updateCustomer(@PathVariable String id, @Valid @ModelAttribute Customer customer,BindingResult result, Model model) {
         customer.setId(id);
-        salesService.updateCustomer(customer);
+        if(result.hasErrors()) {
+            model.addAttribute("isEdit",true);
+            return "Customer/form";
+        }
+        try{
+            salesService.saveCustomer(customer);
+        }catch (RuntimeException e) {
+            result.reject("businessError", e.getMessage());
+            model.addAttribute("isEdit",true);
+            return "Customer/form";
+        }
         return "redirect:/sales/customers";
     }
 

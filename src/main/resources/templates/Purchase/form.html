@@ -8,48 +8,66 @@
         .form-group { margin-bottom: 15px; }
         label { display: block; margin-bottom: 5px; font-weight: bold; }
         input[type="text"], input[type="number"], select { width: 300px; padding: 6px; }
+        .field-error { color: #D8000C; font-size: 0.9em; display: block; margin-top: 4px; }
+        .error-message {
+            color: #D8000C;
+            background-color: #FFBABA;
+            border: 1px solid #D8000C;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            max-width: 320px;
+        }
     </style>
 </head>
 <body>
 <h1 th:text="${isEdit} ? 'Edit Purchase' : 'Create New Purchase'">Purchase Form</h1>
 
 <form th:action="${isEdit} ? @{'/sales/purchases/' + ${purchase.id} + '/edit'} : @{/sales/purchases}"
-      th:object="${purchase}" method="post">
+      th:object="${purchase}" method="post" novalidate>
+
+    <div th:if="${#fields.hasGlobalErrors()}" class="error-message">
+        <p th:each="err : ${#fields.globalErrors()}" th:text="${err}" style="margin: 0;"></p>
+    </div>
 
     <div class="form-group">
         <label for="id">Purchase ID:</label>
         <input type="text" id="id" th:field="*{id}"
                readonly
-               style="background-color: #e9ecef; cursor: not-allowed;"
-               required />
+               style="background-color: #e9ecef; cursor: not-allowed;" />
+        <span class="field-error" th:if="${#fields.hasErrors('id')}" th:errors="*{id}"></span>
     </div>
 
     <div class="form-group">
         <label for="customerId">Customer ID:</label>
-        <select id="customerId" th:field="*{customerId}" required>
+        <select id="customerId" th:field="*{customerId}">
             <option th:each="cId : ${customerIds}" th:value="${cId}" th:text="${cId}"></option>
         </select>
+        <span class="field-error" th:if="${#fields.hasErrors('customerId')}" th:errors="*{customerId}"></span>
     </div>
 
     <div class="form-group">
         <label for="shopId">Shop ID:</label>
-        <select id="shopId" th:field="*{shopId}" required>
+        <select id="shopId" th:field="*{shopId}">
             <option th:each="sId : ${shopIds}" th:value="${sId}" th:text="${sId}"></option>
         </select>
+        <span class="field-error" th:if="${#fields.hasErrors('shopId')}" th:errors="*{shopId}"></span>
     </div>
 
     <div class="form-group">
         <label for="amount">Amount:</label>
-        <input type="number" step="0.01" id="amount" th:field="*{amount}" required />
+        <input type="number" step="0.01" id="amount" th:field="*{amount}" />
+        <span class="field-error" th:if="${#fields.hasErrors('amount')}" th:errors="*{amount}"></span>
     </div>
 
     <div class="form-group">
         <label for="paymentMethod">Payment Method:</label>
-        <select id="paymentMethod" th:field="*{paymentMethod}" required>
+        <select id="paymentMethod" th:field="*{paymentMethod}">
             <option value="CASH">CASH</option>
             <option value="CARD">CARD</option>
             <option value="COUPON">COUPON</option>
         </select>
+        <span class="field-error" th:if="${#fields.hasErrors('paymentMethod')}" th:errors="*{paymentMethod}"></span>
     </div>
 
     <button type="submit" th:text="${isEdit} ? 'Update Purchase' : 'Save Purchase'">Save Purchase</button>

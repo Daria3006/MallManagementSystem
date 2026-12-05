@@ -17,14 +17,16 @@ public class FloorShopService {
         this.structureService = structureService;
     }
 
-    public void updateShop(Shop shop) {
-        Shop updatedShop = salesService.updateShop(shop);
-        structureService.addShopToFloor(updatedShop);
-    }
-
     public void saveShop(Shop shop) {
+        structureService.getFloorById(shop.getFloorId());
         Shop savedShop = salesService.saveShop(shop);
         structureService.addShopToFloor(savedShop);
+    }
+
+    public void updateShop(Shop shop) {
+        structureService.getFloorById(shop.getFloorId());
+        Shop updatedShop = salesService.updateShop(shop);
+        structureService.addShopToFloor(updatedShop);
     }
 
     public void deleteShop(String id) {
