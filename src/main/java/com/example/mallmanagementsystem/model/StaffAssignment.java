@@ -7,10 +7,9 @@ import jakarta.persistence.*;
 public class StaffAssignment {
     @Id
     private String id;
-    @Column(name = "staffAssignment_id", insertable = false, updatable = false)
+    @Column(name = "maintenance_staff_id")
     private String staffId;
     private StaffAssignmentShift shift;
-
     public StaffAssignment() {
     }
 

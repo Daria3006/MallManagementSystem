@@ -10,6 +10,7 @@ public class MaintenanceTask {
     private String description;
     @Column(name = "floor_id")
     private String floorId;
+    @Enumerated(EnumType.STRING)
     private MaintenanceTaskStatus status;
     @Column(name = "maintenanceTask_id", insertable = false, updatable = false)
     private String assignmentId;

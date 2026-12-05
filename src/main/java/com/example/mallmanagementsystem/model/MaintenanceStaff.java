@@ -8,8 +8,8 @@ import java.util.List;
 @Entity
 public class MaintenanceStaff extends Staff{
     @OneToMany(fetch = FetchType.EAGER)
-    @JoinColumn(name = "maintenanceStaff_id", insertable = false, updatable = false)
-    private List<StaffAssignment> assignments = new ArrayList<>();
+    @JoinColumn(name = "maintenance_staff_id")    private List<StaffAssignment> assignments = new ArrayList<>();
+    @Enumerated(EnumType.STRING)
     private MaintenanceStaffType type;
 
     public MaintenanceStaff() {

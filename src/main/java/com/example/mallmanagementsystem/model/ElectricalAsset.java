@@ -1,9 +1,6 @@
 package com.example.mallmanagementsystem.model;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 @Entity
 @Table(name="electricalAssets")
@@ -12,7 +9,9 @@ public class ElectricalAsset {
     private String id;
     @Column(name="floor_id")
     private String floorId;
+    @Enumerated(EnumType.STRING)
     private ElectricalAssetType type;
+    @Enumerated(EnumType.STRING)
     private ElectricalAssetStatus status;
 
     public ElectricalAsset() {
