@@ -53,13 +53,14 @@ public class MaintenanceController {
     }
 
     @PostMapping("/maintenanceTasks")
-    public String createMaintenanceTask(@ModelAttribute MaintenanceTask maintenanceTask, @RequestParam(defaultValue = "false") boolean edit) {
-        if(!edit) {
-            maintenanceService.saveMaintenanceTask(maintenanceTask);
+    public String createMaintenanceTask(@Valid @ModelAttribute MaintenanceTask maintenanceTask, BindingResult result, Model model) {
+        if (result.hasErrors()) {
+            model.addAttribute("isEdit", false);
+            model.addAttribute("staffAssignmentsIds", maintenanceTaskStaffAssignmentService.getStaffAssignmentAllIds());
+            model.addAttribute("floorIds", electricalAssetFloorService.getAllFloorIds());
+            return  "MaintenanceTask/form";
         }
-        else{
-            maintenanceService.updateMaintenanceTask(maintenanceTask);
-        }
+        maintenanceService.saveMaintenanceTask(maintenanceTask);
         return "redirect:/maintenance/maintenanceTasks";
     }
 
@@ -89,6 +90,19 @@ public class MaintenanceController {
         model.addAttribute("staffAssignmentsIds", staffAssignmentsIds);
         model.addAttribute("floorIds", floorIds);
         return "MaintenanceTask/form";
+    }
+
+    @PostMapping("/maintenanceTasks/{id}/edit")
+    public String updateMaintenanceTask(@PathVariable String id, @Valid @ModelAttribute MaintenanceTask maintenanceTask, BindingResult result, Model model) {
+        maintenanceTask.setId(id);
+        if (result.hasErrors()) {
+            model.addAttribute("isEdit", true);
+            model.addAttribute("staffAssignmentsIds", maintenanceTaskStaffAssignmentService.getStaffAssignmentAllIds());
+            model.addAttribute("floorIds", electricalAssetFloorService.getAllFloorIds());
+            return "MaintenanceTask/form";
+        }
+        maintenanceService.updateMaintenanceTask(maintenanceTask);
+        return "redirect:/maintenance/maintenanceTasks";
     }
 
     @PostMapping("/maintenanceTasks/{id}/delete")
@@ -150,12 +164,13 @@ public class MaintenanceController {
     }
 
     @PostMapping("/electricalAssets/{id}/edit")
-    public String updateMall(@PathVariable String id, @Valid @ModelAttribute ElectricalAsset electricalAsset, BindingResult result, Model model) {
+    public String updateElectricalAsset(@PathVariable String id, @Valid @ModelAttribute ElectricalAsset electricalAsset, BindingResult result, Model model) {
         electricalAsset.setId(id);
         if (result.hasErrors()) {
             model.addAttribute("isEdit", true);
             return "ElectricalAsset/form";
         }
+        maintenanceService.updateElectricalAsset(electricalAsset);
         return "redirect:/maintenance/electricalAssets";
     }
 
