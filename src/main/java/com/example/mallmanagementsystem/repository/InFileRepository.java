@@ -85,10 +85,7 @@ public class InFileRepository<T> implements BaseRepository<T> {
     @Override
     public T findById(String id) {
         if (id == null) return null;
-        return findAll().stream()
-                .filter(entity -> Objects.equals(idExtractor.apply(entity), id))
-                .findFirst()
-                .orElse(null);
+        return findAll().stream().filter(entity -> Objects.equals(idExtractor.apply(entity), id)).findFirst().orElse(null);
     }
 
     @Override
@@ -119,9 +116,7 @@ public class InFileRepository<T> implements BaseRepository<T> {
 
     private void writeToFile(List<T> entities) {
         try {
-            objectMapper.writerFor(listType)
-                    .withDefaultPrettyPrinter()
-                    .writeValue(file, entities);
+            objectMapper.writerFor(listType).withDefaultPrettyPrinter().writeValue(file, entities);
         } catch (IOException e) {
             throw new RuntimeException("Could not save to file", e);
         }

@@ -52,14 +52,14 @@ public class StructureController {
 
     @PostMapping("/malls")
     public String createMall(@Valid @ModelAttribute Mall mall, BindingResult result, Model model) {
-        if(result.hasErrors()) {
+        if (result.hasErrors()) {
             model.addAttribute("isEdit", false);
             return "Mall/form";
         }
-        try{
+        try {
             structureService.saveMall(mall);
-        }catch(RuntimeException e){
-            result.reject("businessError",e.getMessage());
+        } catch (RuntimeException e) {
+            result.reject("businessError", e.getMessage());
             model.addAttribute("isEdit", false);
             return "Mall/form";
         }
@@ -117,7 +117,7 @@ public class StructureController {
 
     @GetMapping("/floors/new")
     public String newFloor(Model model) {
-        String newId= structureService.getFloorNewId();
+        String newId = structureService.getFloorNewId();
         model.addAttribute("floor", new Floor(newId, 0, new ArrayList<>(), new ArrayList<>(), new ArrayList<>()));
         model.addAttribute("isEdit", false);
         return "Floor/form";
@@ -129,9 +129,9 @@ public class StructureController {
             model.addAttribute("isEdit", false);
             return "Floor/form";
         }
-        try{
-        structureService.saveFloor(floor);
-        } catch(RuntimeException e){
+        try {
+            structureService.saveFloor(floor);
+        } catch (RuntimeException e) {
             result.reject("businessError", e.getMessage());
             model.addAttribute("isEdit", false);
             return "Floor/form";
@@ -140,7 +140,7 @@ public class StructureController {
     }
 
     @GetMapping("/floors/{id}/edit")
-    public String editFloor( @PathVariable String id, Model model) {
+    public String editFloor(@PathVariable String id, Model model) {
         Floor floor = structureService.getFloorById(id);
         model.addAttribute("floor", floor);
         model.addAttribute("isEdit", true);
@@ -168,7 +168,7 @@ public class StructureController {
     public String deleteFloor(@PathVariable String id, RedirectAttributes redirectAttributes) {
         try {
             structureService.deleteFloor(id);
-        }catch (RuntimeException e){
+        } catch (RuntimeException e) {
             redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
             return "redirect:/structure/floors";
         }

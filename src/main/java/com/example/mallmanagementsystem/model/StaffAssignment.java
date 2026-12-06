@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 
 @Entity
-@Table(name="staffAssignments")
+@Table(name = "staffAssignments")
 public class StaffAssignment {
     @NotNull(message = "ID is requiredd")
     @Id

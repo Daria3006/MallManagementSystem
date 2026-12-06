@@ -144,8 +144,7 @@ public class StructureService {
     }
 
     private void validateFloorNumberUnique(Floor floor) {
-        boolean exists = floorRepository.findAll().stream()
-                .anyMatch(f -> !f.getId().equals(floor.getId()) && f.getNumber() == floor.getNumber());
+        boolean exists = floorRepository.findAll().stream().anyMatch(f -> !f.getId().equals(floor.getId()) && f.getNumber() == floor.getNumber());
         if (exists) {
             throw new RuntimeException("Floor number " + floor.getNumber() + " already exists.");
         }

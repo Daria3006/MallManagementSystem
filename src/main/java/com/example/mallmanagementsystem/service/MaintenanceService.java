@@ -47,11 +47,11 @@ public class MaintenanceService {
         maintenanceTaskRepository.delete(id);
     }
 
-    public String getMaintenanceTaskNewId(){
+    public String getMaintenanceTaskNewId() {
         return maintenanceTaskRepository.getNewId();
     }
 
-    public List<String> getMaintenanceTaskAllIds(){
+    public List<String> getMaintenanceTaskAllIds() {
         return maintenanceTaskRepository.getAllIds();
     }
 
@@ -84,11 +84,11 @@ public class MaintenanceService {
         electricalAssetRepository.delete(id);
     }
 
-    public String getElectricalAssetNewId(){
+    public String getElectricalAssetNewId() {
         return electricalAssetRepository.getNewId();
     }
 
-    public List<String> getElectricalAssetAllIds(){
+    public List<String> getElectricalAssetAllIds() {
         return electricalAssetRepository.getAllIds();
     }
 }

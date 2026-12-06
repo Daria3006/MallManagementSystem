@@ -36,8 +36,7 @@ public class InDatabaseRepository<T> implements BaseRepository<T> {
     @Override
     @Transactional(readOnly = true)
     public List<T> findAll() {
-        return entityManager.createQuery("SELECT e FROM " + entityClass.getSimpleName() + " e", entityClass)
-                .getResultList();
+        return entityManager.createQuery("SELECT e FROM " + entityClass.getSimpleName() + " e", entityClass).getResultList();
     }
 
     @Override

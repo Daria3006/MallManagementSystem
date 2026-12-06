@@ -33,9 +33,7 @@ public class MallManagementSystemApplication {
         String normalizedProfile = profile.trim();
         System.setProperty("spring.profiles.active", normalizedProfile);
 
-        ConfigurableApplicationContext context = new SpringApplicationBuilder(MallManagementSystemApplication.class)
-                .profiles(normalizedProfile)
-                .run(args);
+        ConfigurableApplicationContext context = new SpringApplicationBuilder(MallManagementSystemApplication.class).profiles(normalizedProfile).run(args);
 
     }
 

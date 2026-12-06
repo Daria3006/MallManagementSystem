@@ -17,19 +17,19 @@ public class MaintenanceTaskStaffAssignmentService {
         this.staffService = staffService;
     }
 
-    public StaffAssignment getStaffAssignmentById(String id){
+    public StaffAssignment getStaffAssignmentById(String id) {
         return staffService.findStaffAssignmentById(id);
     }
 
     public void deleteStaffAssignment(String id) {
-        StaffAssignment staffAssignment =staffService.findStaffAssignmentById(id);
-        if(isStaffAssignmentUsed(id)){
+        StaffAssignment staffAssignment = staffService.findStaffAssignmentById(id);
+        if (isStaffAssignmentUsed(id)) {
             throw new RuntimeException("Cannot delete: StaffAssignment with ID " + id + " is used.");
         }
         staffService.deleteStaffAssignment(staffAssignment.getId());
     }
 
-    public List<String> getStaffAssignmentAllIds(){
+    public List<String> getStaffAssignmentAllIds() {
         return staffService.getStaffAssignmentAllIds();
     }
 

@@ -39,7 +39,7 @@ public class MaintenanceController {
     }
 
     @GetMapping("/maintenanceTasks/new")
-    public String newMaintenanceTask(Model model){
+    public String newMaintenanceTask(Model model) {
         String newId = maintenanceService.getMaintenanceTaskNewId();
         List<String> staffAssignmentsIds = this.maintenanceTaskStaffAssignmentService.getStaffAssignmentAllIds();
         List<String> floorIds = this.electricalAssetFloorService.getAllFloorIds();
@@ -58,7 +58,7 @@ public class MaintenanceController {
             model.addAttribute("isEdit", false);
             model.addAttribute("staffAssignmentsIds", maintenanceTaskStaffAssignmentService.getStaffAssignmentAllIds());
             model.addAttribute("floorIds", electricalAssetFloorService.getAllFloorIds());
-            return  "MaintenanceTask/form";
+            return "MaintenanceTask/form";
         }
         maintenanceService.saveMaintenanceTask(maintenanceTask);
         return "redirect:/maintenance/maintenanceTasks";
@@ -82,7 +82,7 @@ public class MaintenanceController {
     }
 
     @GetMapping("/maintenanceTasks/{id}/edit")
-    public String updateMaintenanceTask(@PathVariable String id, Model model){
+    public String updateMaintenanceTask(@PathVariable String id, Model model) {
         List<String> staffAssignmentsIds = this.maintenanceTaskStaffAssignmentService.getStaffAssignmentAllIds();
         List<String> floorIds = this.electricalAssetFloorService.getAllFloorIds();
         model.addAttribute("maintenanceTask", maintenanceService.findMaintenanceTaskById(id));
@@ -106,7 +106,7 @@ public class MaintenanceController {
     }
 
     @PostMapping("/maintenanceTasks/{id}/delete")
-    public String deleteMaintenanceTask(@PathVariable String id){
+    public String deleteMaintenanceTask(@PathVariable String id) {
         floorMaintenanceTaskService.deleteMaintenanceTask(id);
         return "redirect:/maintenance/maintenanceTasks";
     }
@@ -120,7 +120,7 @@ public class MaintenanceController {
     }
 
     @GetMapping("/electricalAssets/new")
-    public String newElectricalAsset(Model model){
+    public String newElectricalAsset(Model model) {
         String newId = maintenanceService.getElectricalAssetNewId();
         List<String> floorIds = this.electricalAssetFloorService.getAllFloorIds();
         model.addAttribute("electricalAsset", new ElectricalAsset(newId, "", ElectricalAssetType.AC, ElectricalAssetStatus.WORKING));
@@ -134,7 +134,7 @@ public class MaintenanceController {
         if (result.hasErrors()) {
             model.addAttribute("isEdit", false);
             model.addAttribute("floorIds", electricalAssetFloorService.getAllFloorIds());
-            return  "ElectricalAsset/form";
+            return "ElectricalAsset/form";
         }
         electricalAssetFloorService.saveElectricalAsset(electricalAsset);
         return "redirect:/maintenance/electricalAssets";
@@ -156,7 +156,7 @@ public class MaintenanceController {
     }
 
     @GetMapping("/electricalAssets/{id}/edit")
-    public String updateElectricalAsset(@PathVariable String id, Model model){
+    public String updateElectricalAsset(@PathVariable String id, Model model) {
         List<String> floorIds = this.electricalAssetFloorService.getAllFloorIds();
         model.addAttribute("electricalAsset", maintenanceService.findElectricalAssetById(id));
         model.addAttribute("isEdit", true);
@@ -177,10 +177,10 @@ public class MaintenanceController {
     }
 
     @PostMapping("/electricalAssets/{id}/delete")
-    public String deleteElectricalAsset(@PathVariable String id, RedirectAttributes redirectAttributes){
-        try{
+    public String deleteElectricalAsset(@PathVariable String id, RedirectAttributes redirectAttributes) {
+        try {
             electricalAssetFloorService.deleteElectricalAsset(id);
-        } catch(RuntimeException e){
+        } catch (RuntimeException e) {
             redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
         }
         return "redirect:/maintenance/electricalAssets";

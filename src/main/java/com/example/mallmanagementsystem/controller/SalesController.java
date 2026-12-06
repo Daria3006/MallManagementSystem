@@ -29,8 +29,8 @@ public class SalesController {
 
     @GetMapping("/shops")
     public String getAllShops(Model model) {
-        List<Shop> shops=this.salesService.findAllShops();
-        model.addAttribute("shops",shops);
+        List<Shop> shops = this.salesService.findAllShops();
+        model.addAttribute("shops", shops);
         return "Shop/index";
     }
 
@@ -43,11 +43,11 @@ public class SalesController {
 
     @GetMapping("/shops/new")
     public String newShop(Model model) {
-        String newId=salesService.getShopNewId();
-        List<String> floorIds=floorShopService.getAllFloorIds();
-        model.addAttribute("shop",new Shop(newId,new ArrayList<>(),0,"","",""));
-        model.addAttribute("floorIds",floorIds);
-        model.addAttribute("isEdit",false);
+        String newId = salesService.getShopNewId();
+        List<String> floorIds = floorShopService.getAllFloorIds();
+        model.addAttribute("shop", new Shop(newId, new ArrayList<>(), 0, "", "", ""));
+        model.addAttribute("floorIds", floorIds);
+        model.addAttribute("isEdit", false);
         return "Shop/form";
     }
 
@@ -100,18 +100,18 @@ public class SalesController {
 
     @PostMapping("/shops/{id}/delete")
     public String deleteShop(@PathVariable String id, RedirectAttributes redirectAttributes) {
-        try{
-        floorShopService.deleteShop(id);
-        }catch(RuntimeException e){
-            redirectAttributes.addFlashAttribute("errorMessage",e.getMessage());
+        try {
+            floorShopService.deleteShop(id);
+        } catch (RuntimeException e) {
+            redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
             return "redirect:/sales/shops";
         }
         return "redirect:/sales/shops";
     }
 
     @GetMapping("/purchases")
-    public String getAllPurchases(Model model){
-        model.addAttribute("purchases",this.salesService.findAllPurchases());
+    public String getAllPurchases(Model model) {
+        model.addAttribute("purchases", this.salesService.findAllPurchases());
         return "Purchase/index";
     }
 
@@ -123,14 +123,14 @@ public class SalesController {
     }
 
     @GetMapping("/purchases/new")
-    public String newPurchase(Model model){
-        String newId=salesService.getPurchaseNewId();
-        List<String> customerIds=this.salesService.getCustomerAllIds();
-        List<String> shopIds=this.salesService.getShopAllIds();
-        model.addAttribute("purchase",new Purchase(newId,"","",0, PaymentMethod.CASH));
-        model.addAttribute("customerIds",customerIds);
-        model.addAttribute("shopIds",shopIds);
-        model.addAttribute("isEdit",false);
+    public String newPurchase(Model model) {
+        String newId = salesService.getPurchaseNewId();
+        List<String> customerIds = this.salesService.getCustomerAllIds();
+        List<String> shopIds = this.salesService.getShopAllIds();
+        model.addAttribute("purchase", new Purchase(newId, "", "", 0, PaymentMethod.CASH));
+        model.addAttribute("customerIds", customerIds);
+        model.addAttribute("shopIds", shopIds);
+        model.addAttribute("isEdit", false);
         return "Purchase/form";
     }
 
@@ -198,8 +198,8 @@ public class SalesController {
     }
 
     @GetMapping("/customers")
-    public String getAllCustomers(Model model){
-        model.addAttribute("customers",this.salesService.findAllCustomers());
+    public String getAllCustomers(Model model) {
+        model.addAttribute("customers", this.salesService.findAllCustomers());
         return "Customer/index";
     }
 
@@ -211,10 +211,10 @@ public class SalesController {
     }
 
     @GetMapping("/customers/new")
-    public String newCustomer(Model model){
-        String newId=salesService.getCustomerNewId();
-        model.addAttribute("customer",new Customer(newId,new ArrayList<>(),"","",""));
-        model.addAttribute("isEdit",false);
+    public String newCustomer(Model model) {
+        String newId = salesService.getCustomerNewId();
+        model.addAttribute("customer", new Customer(newId, new ArrayList<>(), "", "", ""));
+        model.addAttribute("isEdit", false);
         return "Customer/form";
     }
 
@@ -261,10 +261,10 @@ public class SalesController {
 
     @PostMapping("/customers/{id}/delete")
     public String deleteCustomer(@PathVariable String id, RedirectAttributes redirectAttributes) {
-        try{
-        salesService.deleteCustomer(id);
-        }catch(RuntimeException e){
-            redirectAttributes.addFlashAttribute("errorMessage",e.getMessage());
+        try {
+            salesService.deleteCustomer(id);
+        } catch (RuntimeException e) {
+            redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
             return "redirect:/sales/customers";
         }
         return "redirect:/sales/customers";

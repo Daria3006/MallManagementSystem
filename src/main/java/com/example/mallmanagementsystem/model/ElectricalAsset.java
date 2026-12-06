@@ -4,13 +4,13 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 
 @Entity
-@Table(name="electricalAssets")
+@Table(name = "electricalAssets")
 public class ElectricalAsset {
     @Id
     @NotNull(message = "ElectricalAsset ID is required")
     private String id;
     @NotNull(message = "Floor ID is required")
-    @Column(name="floor_id")
+    @Column(name = "floor_id")
     private String floorId;
     @NotNull(message = "ElectricalAsset Type is required")
     @Enumerated(EnumType.STRING)

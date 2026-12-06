@@ -23,14 +23,14 @@ public class ElectricalAssetFloorService {
 
     public void deleteElectricalAsset(String id) {
         ElectricalAsset electricalAsset = maintenanceService.findElectricalAssetById(id);
-        if(isElectricalAssetUsed(id)){
+        if (isElectricalAssetUsed(id)) {
             throw new RuntimeException("Cannot delete: ElectricalAsset with ID " + id + " is used.");
         }
         structureService.deleteElectricalAssetFromFloor(id, electricalAsset.getId());
         maintenanceService.deleteElectricalAsset(id);
     }
 
-    public String getElectricalAssetNewId(){
+    public String getElectricalAssetNewId() {
         return maintenanceService.getElectricalAssetNewId();
     }
 
@@ -42,9 +42,9 @@ public class ElectricalAssetFloorService {
         return structureService.getFloorAllIds();
     }
 
-    public boolean isElectricalAssetUsed(String id){
-        for(Floor floor : structureService.getAllFloors()){
-            if (floor.getElectricals().contains(id)){
+    public boolean isElectricalAssetUsed(String id) {
+        for (Floor floor : structureService.getAllFloors()) {
+            if (floor.getElectricals().contains(id)) {
                 return true;
             }
         }

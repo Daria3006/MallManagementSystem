@@ -33,7 +33,7 @@ public class StaffController {
     }
 
     @GetMapping("/securityStaff/new")
-    public String newSecurityStaff(Model model){
+    public String newSecurityStaff(Model model) {
         String newId = staffService.getNewSecurityStaffId();
         model.addAttribute("securityStaff", new SecurityStaff(newId, "", ""));
         model.addAttribute("isEdit", false);
@@ -44,7 +44,7 @@ public class StaffController {
     public String createSecurityStaff(@Valid @ModelAttribute SecurityStaff securityStaff, BindingResult result, Model model) {
         if (result.hasErrors()) {
             model.addAttribute("isEdit", false);
-            return  "SecurityStaff/form";
+            return "SecurityStaff/form";
         }
         try {
             staffService.saveSecurityStaff(securityStaff);
@@ -64,7 +64,7 @@ public class StaffController {
     }
 
     @GetMapping("/securityStaff/{id}/edit")
-    public String updateSecurityStaff(@PathVariable String id, Model model){
+    public String updateSecurityStaff(@PathVariable String id, Model model) {
         model.addAttribute("securityStaff", staffService.findSecurityStaffById(id));
         model.addAttribute("isEdit", true);
         return "SecurityStaff/form";
@@ -88,7 +88,7 @@ public class StaffController {
     }
 
     @PostMapping("/securityStaff/{id}/delete")
-    public String deleteSecurityStaff(@PathVariable String id){
+    public String deleteSecurityStaff(@PathVariable String id) {
         staffService.deleteSecurityStaff(id);
         return "redirect:/staff/securityStaff";
     }
@@ -101,9 +101,9 @@ public class StaffController {
     }
 
     @GetMapping("/maintenanceStaff/new")
-    public String newMaintenanceStaff(Model model){
+    public String newMaintenanceStaff(Model model) {
         String newId = staffService.getNewId();
-        model.addAttribute("maintenanceStaff", new MaintenanceStaff(newId, "", new ArrayList<>(),  MaintenanceStaffType.CLEANING));
+        model.addAttribute("maintenanceStaff", new MaintenanceStaff(newId, "", new ArrayList<>(), MaintenanceStaffType.CLEANING));
         model.addAttribute("isEdit", false);
         return "MaintenanceStaff/form";
     }
@@ -112,7 +112,7 @@ public class StaffController {
     public String createMaintenanceTask(@Valid @ModelAttribute MaintenanceStaff maintenanceStaff, BindingResult result, Model model) {
         if (result.hasErrors()) {
             model.addAttribute("isEdit", false);
-            return  "MaintenanceStaff/form";
+            return "MaintenanceStaff/form";
         }
         staffService.saveMaintenanceStaff(maintenanceStaff);
         return "redirect:/staff/maintenanceStaff";
@@ -126,7 +126,7 @@ public class StaffController {
     }
 
     @GetMapping("/maintenanceStaff/{id}/edit")
-    public String updateMaintenanceStaff(@PathVariable String id, Model model){
+    public String updateMaintenanceStaff(@PathVariable String id, Model model) {
         model.addAttribute("maintenanceStaff", staffService.findMaintenanceStaffById(id));
         model.addAttribute("isEdit", true);
         return "MaintenanceStaff/form";
@@ -145,10 +145,9 @@ public class StaffController {
 
     @PostMapping("/maintenanceStaff/{id}/delete")
     public String deleteMaintenanceStaff(@PathVariable String id, RedirectAttributes redirectAttributes) {
-        try{
+        try {
             staffService.deleteMaintenanceStaff(id);
-        }
-        catch(RuntimeException e){
+        } catch (RuntimeException e) {
             redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
         }
         return "redirect:/staff/maintenanceStaff";
@@ -162,7 +161,7 @@ public class StaffController {
     }
 
     @GetMapping("/staffAssignments/new")
-    public String newStaffAssignment(Model model){
+    public String newStaffAssignment(Model model) {
         String newId = staffService.getStaffAssignmentNewId();
         List<String> maintenanceStaffIds = staffService.getAllMaintenanceStaffIds();
 
@@ -178,7 +177,7 @@ public class StaffController {
         if (result.hasErrors()) {
             model.addAttribute("isEdit", false);
             model.addAttribute("maintenanceStaffIds", staffService.getAllMaintenanceStaffIds());
-            return  "StaffAssignment/form";
+            return "StaffAssignment/form";
         }
         staffService.saveStaffAssignment(staffAssignment);
         return "redirect:/staff/staffAssignments";
@@ -194,7 +193,7 @@ public class StaffController {
     }
 
     @GetMapping("/staffAssignments/{id}/edit")
-    public String updateStaffAssignment(@PathVariable String id, Model model){
+    public String updateStaffAssignment(@PathVariable String id, Model model) {
         List<String> maintenanceStaffIds = staffService.getAllMaintenanceStaffIds();
 
         model.addAttribute("staffAssignment", staffService.findStaffAssignmentById(id));
@@ -217,11 +216,10 @@ public class StaffController {
     }
 
     @PostMapping("/staffAssignments/{id}/delete")
-    public String deleteStaffAssignment(@PathVariable String id, RedirectAttributes redirectAttributes){
+    public String deleteStaffAssignment(@PathVariable String id, RedirectAttributes redirectAttributes) {
         try {
             maintenanceTaskStaffAssignmentService.deleteStaffAssignment(id);
-        }
-        catch (RuntimeException e) {
+        } catch (RuntimeException e) {
             redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
         }
         return "redirect:/staff/staffAssignments";

@@ -5,8 +5,9 @@ import jakarta.validation.constraints.*;
 
 import java.util.ArrayList;
 import java.util.List;
+
 @Entity
-@Table(name="malls")
+@Table(name = "malls")
 public class Mall {
     @Id
     @NotBlank(message = "Mall ID is required")

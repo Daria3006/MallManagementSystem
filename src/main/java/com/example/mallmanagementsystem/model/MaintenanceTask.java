@@ -6,7 +6,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 @Entity
-@Table(name="maintenanceTasks")
+@Table(name = "maintenanceTasks")
 public class MaintenanceTask {
     @Id
     @NotBlank(message = "MaintenanceTask ID is required")

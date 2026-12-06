@@ -21,12 +21,11 @@ public class SalesService {
         this.customerRepository = customerRepository;
     }
 
-    public Shop saveShop(Shop shop){
-        Shop existingShop=shopRepository.findById(shop.getId());
-        if(existingShop!=null){
+    public Shop saveShop(Shop shop) {
+        Shop existingShop = shopRepository.findById(shop.getId());
+        if (existingShop != null) {
             shop.setPurchases(existingShop.getPurchases());
-        }
-        else if(shop.getPurchases()==null){
+        } else if (shop.getPurchases() == null) {
             shop.setPurchases(new ArrayList<>());
         }
         return shopRepository.save(shop);
@@ -42,11 +41,11 @@ public class SalesService {
         return shopRepository.update(shop);
     }
 
-    public List<Shop> findAllShops(){
+    public List<Shop> findAllShops() {
         return shopRepository.findAll();
     }
 
-    public Shop findShopById(String id){
+    public Shop findShopById(String id) {
         Shop shop = shopRepository.findById(id);
         if (shop == null) {
             throw new RuntimeException("Shop with ID " + id + " not found.");
@@ -54,8 +53,8 @@ public class SalesService {
         return shop;
     }
 
-    public void deleteShop(String id){
-        if(isShopUsed(id)){
+    public void deleteShop(String id) {
+        if (isShopUsed(id)) {
             throw new RuntimeException("Shop with ID " + id + " is already used.");
         }
         Shop shop = shopRepository.findById(id);
@@ -65,11 +64,11 @@ public class SalesService {
         shopRepository.delete(id);
     }
 
-    public String getShopNewId(){
+    public String getShopNewId() {
         return shopRepository.getNewId();
     }
 
-    public Purchase savePurchase(Purchase purchase){
+    public Purchase savePurchase(Purchase purchase) {
         this.findCustomerById(purchase.getCustomerId());
         this.findShopById(purchase.getShopId());
 
@@ -94,11 +93,11 @@ public class SalesService {
         return updated;
     }
 
-    public List<Purchase> findAllPurchases(){
+    public List<Purchase> findAllPurchases() {
         return purchaseRepository.findAll();
     }
 
-    public Purchase findPurchaseById(String id){
+    public Purchase findPurchaseById(String id) {
         Purchase purchase = purchaseRepository.findById(id);
         if (purchase == null) {
             throw new RuntimeException("Purchase with ID " + id + " not found.");
@@ -106,7 +105,7 @@ public class SalesService {
         return purchase;
     }
 
-    public void deletePurchase(String id){
+    public void deletePurchase(String id) {
         Purchase purchase = purchaseRepository.findById(id);
         if (purchase == null) {
             throw new RuntimeException("Cannot delete: Purchase with ID " + id + " not found.");
@@ -118,12 +117,12 @@ public class SalesService {
         purchaseRepository.delete(id);
     }
 
-    public Customer saveCustomer(Customer customer){
+    public Customer saveCustomer(Customer customer) {
         validateCustomerEmailUnique(customer);
         Customer existingCustomer = customerRepository.findById(customer.getId());
-        if(existingCustomer != null){
+        if (existingCustomer != null) {
             customer.setPurchases(existingCustomer.getPurchases());
-        }else if(customer.getPurchases()==null){
+        } else if (customer.getPurchases() == null) {
             customer.setPurchases(new ArrayList<>());
         }
         return customerRepository.save(customer);
@@ -140,11 +139,11 @@ public class SalesService {
         return customerRepository.update(customer);
     }
 
-    public List<Customer> findAllCustomers(){
+    public List<Customer> findAllCustomers() {
         return customerRepository.findAll();
     }
 
-    public Customer findCustomerById(String id){
+    public Customer findCustomerById(String id) {
         Customer customer = customerRepository.findById(id);
         if (customer == null) {
             throw new RuntimeException("Customer with ID " + id + " not found.");
@@ -152,8 +151,8 @@ public class SalesService {
         return customer;
     }
 
-    public void deleteCustomer(String id){
-        if(this.isCustomerUsed(id)){
+    public void deleteCustomer(String id) {
+        if (this.isCustomerUsed(id)) {
             throw new RuntimeException("Cannot delete: Customer with ID " + id + " is used.");
         }
         Customer customer = customerRepository.findById(id);
@@ -163,12 +162,12 @@ public class SalesService {
         customerRepository.delete(id);
     }
 
-    public String getCustomerNewId(){
+    public String getCustomerNewId() {
         return customerRepository.getNewId();
     }
 
-    public String getPurchaseNewId(){
-        return  purchaseRepository.getNewId();
+    public String getPurchaseNewId() {
+        return purchaseRepository.getNewId();
     }
 
     private void validateCustomerEmailUnique(Customer customer) {
@@ -181,37 +180,37 @@ public class SalesService {
         }
     }
 
-    public List<String> getPurchaseAllIds(){
+    public List<String> getPurchaseAllIds() {
         return purchaseRepository.getAllIds();
     }
 
-    public List<String> getShopAllIds(){
+    public List<String> getShopAllIds() {
         return shopRepository.getAllIds();
     }
 
-    public List<String> getCustomerAllIds(){
+    public List<String> getCustomerAllIds() {
         return customerRepository.getAllIds();
     }
 
-    public boolean isCustomerUsed(String id){
-        for(Purchase purchase : purchaseRepository.findAll()){
-            if(purchase.getCustomerId()!=null && purchase.getCustomerId().equals(id)){
+    public boolean isCustomerUsed(String id) {
+        for (Purchase purchase : purchaseRepository.findAll()) {
+            if (purchase.getCustomerId() != null && purchase.getCustomerId().equals(id)) {
                 return true;
             }
         }
         return false;
     }
 
-    public boolean isShopUsed(String id){
-        for(Purchase purchase : purchaseRepository.findAll()){
-            if(purchase.getShopId()!=null && purchase.getShopId().equals(id)){
+    public boolean isShopUsed(String id) {
+        for (Purchase purchase : purchaseRepository.findAll()) {
+            if (purchase.getShopId() != null && purchase.getShopId().equals(id)) {
                 return true;
             }
         }
         return false;
     }
-    
-    public void addPurchaseToCustomer(Purchase purchase){
+
+    public void addPurchaseToCustomer(Purchase purchase) {
         Customer customer = this.findCustomerById(purchase.getCustomerId());
         if (customer.getPurchases() == null) {
             customer.setPurchases(new ArrayList<>());
@@ -221,7 +220,7 @@ public class SalesService {
         customerRepository.update(customer);
     }
 
-    public void addPurchaseToShop(Purchase purchase){
+    public void addPurchaseToShop(Purchase purchase) {
         Shop shop = this.findShopById(purchase.getShopId());
         if (shop.getPurchases() == null) {
             shop.setPurchases(new ArrayList<>());
@@ -231,7 +230,7 @@ public class SalesService {
         shopRepository.update(shop);
     }
 
-    public void deletePurchaseFromCustomer(Purchase purchase){
+    public void deletePurchaseFromCustomer(Purchase purchase) {
         Customer customer = customerRepository.findById(purchase.getCustomerId());
         if (customer != null && customer.getPurchases() != null) {
             customer.getPurchases().removeIf(p -> p.getId().equals(purchase.getId()));
@@ -239,12 +238,13 @@ public class SalesService {
         }
     }
 
-    public void deletePurchaseFromShop(Purchase purchase){
+    public void deletePurchaseFromShop(Purchase purchase) {
         Shop shop = shopRepository.findById(purchase.getShopId());
         if (shop != null && shop.getPurchases() != null) {
             shop.getPurchases().removeIf(p -> p.getId().equals(purchase.getId()));
             shopRepository.update(shop);
-        }}
+        }
+    }
 
 
 }

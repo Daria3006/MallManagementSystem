@@ -5,6 +5,7 @@ import jakarta.validation.constraints.*;
 
 import java.util.ArrayList;
 import java.util.List;
+
 @Entity
 @Table(name = "customers")
 public class Customer {
@@ -19,7 +20,7 @@ public class Customer {
     private String currency;
     @OneToMany(fetch = FetchType.EAGER)
     @JoinColumn(name = "customer_id", insertable = false, updatable = false)
-    private List<Purchase> purchases=new ArrayList<>();
+    private List<Purchase> purchases = new ArrayList<>();
     @NotBlank(message = "Email is required")
     @Email(message = "Please enter a valid email address")
     private String email;
@@ -29,7 +30,7 @@ public class Customer {
 
     public Customer(String id, List<Purchase> purchases, String currency, String name, String email) {
         this.id = id;
-        if(purchases!=null){
+        if (purchases != null) {
             this.purchases = purchases;
         }
         this.currency = currency;
@@ -50,8 +51,9 @@ public class Customer {
     }
 
     public void setPurchases(List<Purchase> purchases) {
-        if(purchases!=null){
-        this.purchases = purchases;}
+        if (purchases != null) {
+            this.purchases = purchases;
+        }
     }
 
     public String getCurrency() {
@@ -80,12 +82,6 @@ public class Customer {
 
     @Override
     public String toString() {
-        return "Customer{" +
-                "id='" + id + '\'' +
-                ", name='" + name + '\'' +
-                ", currency='" + currency + '\'' +
-                ", purchases=" + purchases +
-                ", email='" + email + '\'' +
-                '}';
+        return "Customer{" + "id='" + id + '\'' + ", name='" + name + '\'' + ", currency='" + currency + '\'' + ", purchases=" + purchases + ", email='" + email + '\'' + '}';
     }
 }

@@ -30,11 +30,11 @@ public class FloorShopService {
     }
 
     public void deleteShop(String id) {
-        Shop shop =salesService.findShopById(id);
-        if(salesService.isShopUsed(id)){
+        Shop shop = salesService.findShopById(id);
+        if (salesService.isShopUsed(id)) {
             throw new RuntimeException("Cannot delete: Shop with ID " + id + " is used.");
         }
-        structureService.deleteShopFromFloor(id,shop.getFloorId());
+        structureService.deleteShopFromFloor(id, shop.getFloorId());
         salesService.deleteShop(id);
     }
 
@@ -42,7 +42,7 @@ public class FloorShopService {
         return structureService.getFloorAllIds();
     }
 
-    public void savePurchase(Purchase purchase){
+    public void savePurchase(Purchase purchase) {
         salesService.savePurchase(purchase);
         Shop updatedShop = salesService.findShopById(purchase.getShopId());
         structureService.addShopToFloor(updatedShop);

@@ -44,9 +44,6 @@ public abstract class Staff {
 
     @Override
     public String toString() {
-        return "Staff{" +
-                "id='" + id + '\'' +
-                ", name='" + name + '\'' +
-                '}';
+        return "Staff{" + "id='" + id + '\'' + ", name='" + name + '\'' + '}';
     }
 }

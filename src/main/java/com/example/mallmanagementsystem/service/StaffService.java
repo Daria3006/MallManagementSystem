@@ -90,13 +90,13 @@ public class StaffService {
         if (maintenanceStaff == null) {
             throw new RuntimeException("Cannot delete: MaintenanceStaff with ID" + id + "not found");
         }
-        if (isMaintenanceStaffUsed(id)){
+        if (isMaintenanceStaffUsed(id)) {
             throw new RuntimeException("Cannot delete: MaintenanceStaff with ID " + id + " is used.");
         }
         maintenanceStaffRepository.delete(id);
     }
 
-    public String getNewId(){
+    public String getNewId() {
         return maintenanceStaffRepository.getNewId();
     }
 
@@ -144,16 +144,16 @@ public class StaffService {
         return staffAssignment;
     }
 
-    public void deleteStaffAssignment(String id){
+    public void deleteStaffAssignment(String id) {
         deleteStaffAssignmentFromMaintenanceStaff(findStaffAssignmentById(id));
         staffAssignmentRepository.delete(id);
     }
 
-    public String getStaffAssignmentNewId(){
+    public String getStaffAssignmentNewId() {
         return staffAssignmentRepository.getNewId();
     }
 
-    public List<String> getStaffAssignmentAllIds(){
+    public List<String> getStaffAssignmentAllIds() {
         return staffAssignmentRepository.getAllIds();
     }
 
@@ -171,7 +171,7 @@ public class StaffService {
         }
     }
 
-    public void deleteStaffAssignmentFromMaintenanceStaff(StaffAssignment staffAssignment){
+    public void deleteStaffAssignmentFromMaintenanceStaff(StaffAssignment staffAssignment) {
         MaintenanceStaff maintenanceStaff = maintenanceStaffRepository.findById(staffAssignment.getStaffId());
         if (maintenanceStaff != null && maintenanceStaff.getAssignments() != null) {
             maintenanceStaff.getAssignments().removeIf(p -> p.getId().equals(staffAssignment.getId()));

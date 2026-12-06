@@ -16,7 +16,7 @@ public class FloorMaintenanceTaskService {
         this.maintenanceService = maintenanceService;
     }
 
-    public Floor getFloorById(String id){
+    public Floor getFloorById(String id) {
         return structureService.getFloorById(id);
     }
 

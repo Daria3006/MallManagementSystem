@@ -5,6 +5,7 @@ import jakarta.validation.constraints.*;
 
 import java.util.ArrayList;
 import java.util.List;
+
 @Entity
 @Table(name = "floors")
 public class Floor {
