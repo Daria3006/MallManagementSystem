@@ -49,12 +49,7 @@
         <td th:text="${mall.city}">City</td>
         <td th:text="${mall.street}">Street</td>
         <td th:text="${mall.number}">Number</td>
-        <td>
-            <span th:if="${#lists.isEmpty(mall.floors)}">None</span>
-            <ul th:if="${!#lists.isEmpty(mall.floors)}" class="compact-list">
-                <li th:each="floor : ${mall.floors}" th:text="|Floor ${floor.number} (ID: ${floor.id})|"></li>
-            </ul>
-        </td>
+        <td th:text="${mall.floors != null ? #lists.size(mall.floors) : 0}">0</td>
         <td class="actions">
             <a th:href="@{'/structure/malls/' + ${mall.id} + '/details'}">
                 <button type="button">Details</button>

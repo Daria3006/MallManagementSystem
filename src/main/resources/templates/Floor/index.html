@@ -35,9 +35,6 @@
     <tr>
         <th>ID</th>
         <th>Floor Number</th>
-        <th>Shops</th>
-        <th>Maintenance Tasks</th>
-        <th>Electrical Assets</th>
         <th>Actions</th>
     </tr>
     </thead>
@@ -45,24 +42,6 @@
     <tr th:each="floor : ${floors}">
         <td th:text="${floor.id}">ID</td>
         <td th:text="${floor.number}">Number</td>
-        <td>
-            <span th:if="${#lists.isEmpty(floor.shops)}">None</span>
-            <ul th:if="${!#lists.isEmpty(floor.shops)}" class="compact-list">
-                <li th:each="shop : ${floor.shops}" th:text="|${shop.name} (ID: ${shop.id})|"></li>
-            </ul>
-        </td>
-        <td>
-            <span th:if="${#lists.isEmpty(floor.tasks)}">None</span>
-            <ul th:if="${!#lists.isEmpty(floor.tasks)}" class="compact-list">
-                <li th:each="task : ${floor.tasks}" th:text="|${task.description} [${task.status}]|"></li>
-            </ul>
-        </td>
-        <td>
-            <span th:if="${#lists.isEmpty(floor.electricals)}">None</span>
-            <ul th:if="${!#lists.isEmpty(floor.electricals)}" class="compact-list">
-                <li th:each="asset : ${floor.electricals}" th:text="|${asset.type} [${asset.status}]|"></li>
-            </ul>
-        </td>
         <td class="actions">
             <a th:href="@{'/structure/floors/' + ${floor.id} + '/details'}">
                 <button type="button">Details</button>
@@ -76,7 +55,7 @@
         </td>
     </tr>
     <tr th:if="${#lists.isEmpty(floors)}">
-        <td colspan="6" style="text-align: center;">No Floors found.</td>
+        <td colspan="3" style="text-align: center;">No Floors found.</td>
     </tr>
     </tbody>
 </table>
