@@ -1,17 +1,24 @@
 package com.example.mallmanagementsystem.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name="maintenanceTasks")
 public class MaintenanceTask {
     @Id
+    @NotNull(message = "MaintenanceTask ID is required")
     private String id;
+    @Size(min = 2, max = 100, message = "Description must be between 2 and 100")
     private String description;
+    @NotNull(message = "Floor ID is required")
     @Column(name = "floor_id")
     private String floorId;
+    @NotNull(message = "MaintenanceTask Status is required")
     @Enumerated(EnumType.STRING)
     private MaintenanceTaskStatus status;
+    @NotNull(message = "Assignment ID is required")
     @Column(name = "maintenanceTask_id", insertable = false, updatable = false)
     private String assignmentId;
 

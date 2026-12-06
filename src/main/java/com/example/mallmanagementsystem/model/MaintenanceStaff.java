@@ -1,12 +1,14 @@
 package com.example.mallmanagementsystem.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Entity
 public class MaintenanceStaff extends Staff{
+    @NotNull(message = "MaintenanceStaff Type is required")
     @OneToMany(fetch = FetchType.EAGER)
     @JoinColumn(name = "maintenance_staff_id")    private List<StaffAssignment> assignments = new ArrayList<>();
     @Enumerated(EnumType.STRING)
