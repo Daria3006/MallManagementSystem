@@ -133,6 +133,7 @@ public class MaintenanceController {
     public String createElectricalAsset(@Valid @ModelAttribute ElectricalAsset electricalAsset, BindingResult result, Model model) {
         if (result.hasErrors()) {
             model.addAttribute("isEdit", false);
+            model.addAttribute("floorIds", electricalAssetFloorService.getAllFloorIds());
             return  "ElectricalAsset/form";
         }
         maintenanceService.saveElectricalAsset(electricalAsset);
@@ -168,6 +169,7 @@ public class MaintenanceController {
         electricalAsset.setId(id);
         if (result.hasErrors()) {
             model.addAttribute("isEdit", true);
+            model.addAttribute("floorIds", electricalAssetFloorService.getAllFloorIds());
             return "ElectricalAsset/form";
         }
         maintenanceService.updateElectricalAsset(electricalAsset);

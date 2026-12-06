@@ -4,8 +4,10 @@ package com.example.mallmanagementsystem.controller;
 import com.example.mallmanagementsystem.model.*;
 import com.example.mallmanagementsystem.service.MaintenanceTaskStaffAssignmentService;
 import com.example.mallmanagementsystem.service.StaffService;
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
@@ -85,13 +87,12 @@ public class StaffController {
     }
 
     @PostMapping("/maintenanceStaff")
-    public String createMaintenanceStaff(@ModelAttribute MaintenanceStaff maintenanceStaff, @RequestParam(defaultValue = "false") boolean edit) {
-        if(!edit) {
-            staffService.saveMaintenanceStaff(maintenanceStaff);
+    public String createMaintenanceTask(@Valid @ModelAttribute MaintenanceStaff maintenanceStaff, BindingResult result, Model model) {
+        if (result.hasErrors()) {
+            model.addAttribute("isEdit", false);
+            return  "MaintenanceStaff/form";
         }
-        else{
-            staffService.updateMaintenanceStaff(maintenanceStaff);
-        }
+        staffService.saveMaintenanceStaff(maintenanceStaff);
         return "redirect:/staff/maintenanceStaff";
     }
 
@@ -107,6 +108,17 @@ public class StaffController {
         model.addAttribute("maintenanceStaff", staffService.findMaintenanceStaffById(id));
         model.addAttribute("isEdit", true);
         return "MaintenanceStaff/form";
+    }
+
+    @PostMapping("/maintenanceStaff/{id}/edit")
+    public String updateMaintenanceStaff(@PathVariable String id, @Valid @ModelAttribute MaintenanceStaff maintenanceStaff, BindingResult result, Model model) {
+        maintenanceStaff.setId(id);
+        if (result.hasErrors()) {
+            model.addAttribute("isEdit", true);
+            return "MaintenanceStaff/form";
+        }
+        staffService.updateMaintenanceStaff(maintenanceStaff);
+        return "redirect:/staff/maintenanceStaff";
     }
 
     @PostMapping("/maintenanceStaff/{id}/delete")
