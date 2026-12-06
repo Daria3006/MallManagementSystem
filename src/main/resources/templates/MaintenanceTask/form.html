@@ -14,15 +14,20 @@
 
 <form th:action="@{/maintenance/maintenanceTasks(source='webForm', edit=${isEdit})}" th:object="${maintenanceTask}" method="post">
 
+    <div th:if="${#fields.hasGlobalErrors()}" class="error-message">
+        <p th:each="err : ${#fields.globalErrors()}" th:text="${err}" style="margin: 0;"></p>
+    </div>
+
     <div class="form-group">
         <label for="id">MaintenanceTask ID:</label>
         <input type="text" id="id" th:field="*{id}" th:value="${maintenanceTask.id}" readonly style="background-color: #e9ecef; color: #6c757d; cursor: not-allowed;"/>
-
+        <span class="field-error" th:if="${#fields.hasErrors('id')}" th:errors="*{id}"></span>
     </div>
 
     <div class="form-group">
         <label for="description">Description:</label>
         <input type="text" id="description" th:field="*{description}" required />
+        <span class="field-error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></span>
     </div>
 
     <div class="form-group">
@@ -32,6 +37,7 @@
         <option value="PLANNED">PLANNED</option>
         <option value="DONE">DONE</option>
         </select>
+        <span class="field-error" th:if="${#fields.hasErrors('status')}" th:errors="*{status}"></span>
     </div>
 
     <div class="form-group">
@@ -39,6 +45,7 @@
         <select id="assignmentId" th:field="*{assignmentId}" required>
             <option th:unless="${#lists.isEmpty(staffAssignmentsIds)}" th:each="staffAssignmentId : ${staffAssignmentsIds}" th:value="${staffAssignmentId}" th:text="${staffAssignmentId}"></option>
         </select>
+        <span class="field-error" th:if="${#fields.hasErrors('assignmentId')}" th:errors="*{assignmentId}"></span>
     </div>
 
     <div th:if="${#lists.isEmpty(staffAssignmentsIds)}" class="text-danger">
@@ -50,6 +57,7 @@
         <select id="floorId" th:field="*{floorId}" required>
             <option th:unless="${#lists.isEmpty(floorIds)}" th:each="floorId : ${floorIds}" th:value="${floorId}" th:text="${floorId}"></option>
         </select>
+        <span class="field-error" th:if="${#fields.hasErrors('floorId')}" th:errors="*{floorId}"></span>
     </div>
 
     <div th:if="${#lists.isEmpty(floorIds)}" class="text-danger">

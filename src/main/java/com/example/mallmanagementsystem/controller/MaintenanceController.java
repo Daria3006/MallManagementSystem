@@ -6,8 +6,10 @@ import com.example.mallmanagementsystem.service.FloorMaintenanceTaskService;
 import com.example.mallmanagementsystem.service.MaintenanceService;
 
 import com.example.mallmanagementsystem.service.MaintenanceTaskStaffAssignmentService;
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
@@ -114,13 +116,12 @@ public class MaintenanceController {
     }
 
     @PostMapping("/electricalAssets")
-    public String createElectricalAsset(@ModelAttribute ElectricalAsset electricalAsset, @RequestParam(defaultValue = "false") boolean edit) {
-        if(!edit) {
-            maintenanceService.saveElectricalAsset(electricalAsset);
+    public String createElectricalAsset(@Valid @ModelAttribute ElectricalAsset electricalAsset, BindingResult result, Model model) {
+        if (result.hasErrors()) {
+            model.addAttribute("isEdit", false);
+            return  "ElectricalAsset/form";
         }
-        else{
-            maintenanceService.updateElectricalAsset(electricalAsset);
-        }
+        maintenanceService.saveElectricalAsset(electricalAsset);
         return "redirect:/maintenance/electricalAssets";
     }
 
@@ -146,6 +147,16 @@ public class MaintenanceController {
         model.addAttribute("isEdit", true);
         model.addAttribute("floorIds", floorIds);
         return "ElectricalAsset/form";
+    }
+
+    @PostMapping("/electricalAssets/{id}/edit")
+    public String updateMall(@PathVariable String id, @Valid @ModelAttribute ElectricalAsset electricalAsset, BindingResult result, Model model) {
+        electricalAsset.setId(id);
+        if (result.hasErrors()) {
+            model.addAttribute("isEdit", true);
+            return "ElectricalAsset/form";
+        }
+        return "redirect:/maintenance/electricalAssets";
     }
 
     @PostMapping("/electricalAssets/{id}/delete")

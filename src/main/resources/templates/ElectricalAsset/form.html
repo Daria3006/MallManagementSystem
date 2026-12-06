@@ -29,7 +29,7 @@
         <select id="floorId" th:field="*{floorId}" required>
             <option th:unless="${#lists.isEmpty(floorIds)}" th:each="floorId : ${floorIds}" th:value="${floorId}" th:text="${floorId}"></option>
         </select>
-        <span class="field-error" th:if="${#fields.hasErrors('id')}" th:errors="*{id}"></span>
+        <span class="field-error" th:if="${#fields.hasErrors('floorId')}" th:errors="*{floorId}"></span>
 
     </div>
 
@@ -45,7 +45,7 @@
             <option value="LIGHT">LIGHT</option>
             <option value="ESCALATOR">ESCALATOR</option>
         </select>
-        <span class="field-error" th:if="${#fields.hasErrors('id')}" th:errors="*{id}"></span>
+        <span class="field-error" th:if="${#fields.hasErrors('type')}" th:errors="*{type}"></span>
     </div>
 
     <div class="form-group">
@@ -54,7 +54,7 @@
             <option value="WORKING">WORKING</option>
             <option value="DOWN">DOWN</option>
         </select>
-        <span class="field-error" th:if="${#fields.hasErrors('id')}" th:errors="*{id}"></span>
+        <span class="field-error" th:if="${#fields.hasErrors('status')}" th:errors="*{status}"></span>
     </div>
 
     <button type="submit" th:disabled="${#lists.isEmpty(floorIds)}">Submit</button>
