@@ -33,17 +33,34 @@ public class StaffController {
     @GetMapping("/securityStaff/new")
     public String newSecurityStaff(Model model){
         String newId = staffService.getNewSecurityStaffId();
-        List<String> securityStaffIDs = staffService.getAllSecurityStaffIds();
-        securityStaffIDs.add(0, newId);
-        model.addAttribute("securityStaff", new SecurityStaff("", "", ""));
-        model.addAttribute("securityStaffIds", securityStaffIDs);
+        model.addAttribute("securityStaff", new SecurityStaff(newId, "", ""));
+        model.addAttribute("isEdit", false);
         return "SecurityStaff/form";
     }
 
     @PostMapping("/securityStaff")
-    public String createSecurityStaff(@ModelAttribute SecurityStaff securityStaff) {
-        staffService.saveSecurityStaff(securityStaff);
+    public String createSecurityStaff(@ModelAttribute SecurityStaff securityStaff, @RequestParam(defaultValue = "false") boolean edit) {
+        if(!edit) {
+            staffService.saveSecurityStaff(securityStaff);
+        }
+        else{
+            staffService.updateSecurityStaff(securityStaff);
+        }
         return "redirect:/staff/securityStaff";
+    }
+
+    @PostMapping("/securityStaff/{id}/details")
+    public String detailsSecurityStaff(@PathVariable String id, Model model) {
+        SecurityStaff securityStaff = this.staffService.findSecurityStaffById(id);
+        model.addAttribute("securityStaff", securityStaff);
+        return "SecurityStaff/details";
+    }
+
+    @GetMapping("/securityStaff/{id}/edit")
+    public String updateSecurityStaff(@PathVariable String id, Model model){
+        model.addAttribute("securityStaff", staffService.findSecurityStaffById(id));
+        model.addAttribute("isEdit", true);
+        return "SecurityStaff/form";
     }
 
     @PostMapping("/securityStaff/{id}/delete")
@@ -63,6 +80,7 @@ public class StaffController {
     public String newMaintenanceStaff(Model model){
         String newId = staffService.getNewId();
         model.addAttribute("maintenanceStaff", new MaintenanceStaff(newId, "", new ArrayList<>(),  MaintenanceStaffType.CLEANING));
+        model.addAttribute("isEdit", false);
         return "MaintenanceStaff/form";
     }
 
