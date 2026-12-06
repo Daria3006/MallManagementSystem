@@ -188,8 +188,12 @@ public class SalesController {
     }
 
     @PostMapping("/purchases/{id}/delete")
-    public String deletePurchase(@PathVariable String id) {
-        floorShopService.deletePurchase(id);
+    public String deletePurchase(@PathVariable String id, RedirectAttributes redirectAttributes) {
+        try {
+            floorShopService.deletePurchase(id);
+        } catch (RuntimeException e) {
+            redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
+        }
         return "redirect:/sales/purchases";
     }
 
@@ -216,15 +220,15 @@ public class SalesController {
 
     @PostMapping("/customers")
     public String createCustomer(@Valid @ModelAttribute Customer customer, BindingResult result, Model model) {
-        if(result.hasErrors()) {
-            model.addAttribute("isEdit",false);
+        if (result.hasErrors()) {
+            model.addAttribute("isEdit", false);
             return "Customer/form";
         }
         try {
             salesService.saveCustomer(customer);
-        }catch (RuntimeException e) {
+        } catch (RuntimeException e) {
             result.reject("businessError", e.getMessage());
-            model.addAttribute("isEdit",false);
+            model.addAttribute("isEdit", false);
             return "Customer/form";
         }
         return "redirect:/sales/customers";
@@ -239,17 +243,17 @@ public class SalesController {
     }
 
     @PostMapping("/customers/{id}/edit")
-    public String updateCustomer(@PathVariable String id, @Valid @ModelAttribute Customer customer,BindingResult result, Model model) {
+    public String updateCustomer(@PathVariable String id, @Valid @ModelAttribute Customer customer, BindingResult result, Model model) {
         customer.setId(id);
-        if(result.hasErrors()) {
-            model.addAttribute("isEdit",true);
+        if (result.hasErrors()) {
+            model.addAttribute("isEdit", true);
             return "Customer/form";
         }
-        try{
-            salesService.saveCustomer(customer);
-        }catch (RuntimeException e) {
+        try {
+            salesService.updateCustomer(customer);
+        } catch (RuntimeException e) {
             result.reject("businessError", e.getMessage());
-            model.addAttribute("isEdit",true);
+            model.addAttribute("isEdit", true);
             return "Customer/form";
         }
         return "redirect:/sales/customers";
