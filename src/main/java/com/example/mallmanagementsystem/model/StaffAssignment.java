@@ -1,14 +1,18 @@
 package com.example.mallmanagementsystem.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 
 @Entity
 @Table(name="staffAssignments")
 public class StaffAssignment {
+    @NotNull(message = "ID is requiredd")
     @Id
     private String id;
+    @NotNull(message = "Staff ID is required")
     @Column(name = "maintenance_staff_id")
     private String staffId;
+    @NotNull(message = "Shift is required")
     private StaffAssignmentShift shift;
 
 

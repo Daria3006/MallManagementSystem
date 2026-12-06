@@ -162,13 +162,13 @@ public class StaffController {
     }
 
     @PostMapping("/staffAssignments")
-    public String createStaffAssignment(@ModelAttribute StaffAssignment staffAssignment, @RequestParam(defaultValue = "false") boolean edit) {
-        if(!edit) {
-            staffService.saveStaffAssignment(staffAssignment);
+    public String createStaffAssignment(@Valid @ModelAttribute StaffAssignment staffAssignment, BindingResult result, Model model) {
+        if (result.hasErrors()) {
+            model.addAttribute("isEdit", false);
+            model.addAttribute("maintenanceStaffIds", staffService.getAllMaintenanceStaffIds());
+            return  "StaffAssignment/form";
         }
-        else{
-            staffService.updateStaffAssignment(staffAssignment);
-        }
+        staffService.saveStaffAssignment(staffAssignment);
         return "redirect:/staff/staffAssignments";
     }
 
@@ -190,6 +190,18 @@ public class StaffController {
         model.addAttribute("maintenanceStaffIds", maintenanceStaffIds);
 
         return "StaffAssignment/form";
+    }
+
+    @PostMapping("/staffAssignments/{id}/edit")
+    public String updateStaffAssignment(@PathVariable String id, @Valid @ModelAttribute StaffAssignment staffAssignment, BindingResult result, Model model) {
+        staffAssignment.setId(id);
+        if (result.hasErrors()) {
+            model.addAttribute("isEdit", true);
+            model.addAttribute("maintenanceStaffIds", staffService.getAllMaintenanceStaffIds());
+            return "StaffAssignment/form";
+        }
+        staffService.updateStaffAssignment(staffAssignment);
+        return "redirect:/staff/staffAssignments";
     }
 
     @PostMapping("/staffAssignments/{id}/delete")
