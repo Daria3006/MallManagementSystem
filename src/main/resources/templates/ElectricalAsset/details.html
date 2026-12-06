@@ -21,11 +21,33 @@
 <div class="card">
     <h2>Electrical Asset Information</h2>
     <p><strong>ID:</strong> <span th:text="${electricalAsset.id}"></span></p>
-    <p><strong>Floor ID:</strong> <span th:text="${electricalAsset.floorId}"></span></p>
     <p><strong>Type:</strong> <span th:text="${electricalAsset.type}"></span></p>
     <p><strong>Status:</strong> <span th:text="${electricalAsset.status}"></span></p>
 
 </div>
+
+<h2>Floor</h2>
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Number</th>
+        <th>Shops IDs</th>
+        <th>Tasks IDs</th>
+        <th>Electricals IDs</th>
+
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+        <td th:text="${floor.id}"></td>
+        <td th:text="${floor.number}"></td>
+        <td th:text="${shopIds}"></td>
+        <td th:text="${tasksIds}"></td>
+        <td th:text="${electricalsIds}"></td>
+    </tr>
+    </tbody>
+</table>
 
 <div class="actions">
     <a th:href="@{'/maintenance/electricalAssets/' + ${electricalAsset.id} + '/edit'}">
