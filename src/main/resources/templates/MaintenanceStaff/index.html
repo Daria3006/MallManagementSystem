@@ -45,18 +45,24 @@
     </tr>
     </thead>
     <tbody>
-    <tr th:each="maintenanceStaff : ${maintenanceStaff}">
-        <td th:text="${maintenanceStaff.id}">ID</td>
-        <td th:text="${maintenanceStaff.name}">Name</td>
-        <td th:text="${maintenanceStaff.type}">Type</td>
+    <tr th:each="mS : ${maintenanceStaff}">
+        <td th:text="${mS.id}">ID</td>
+        <td th:text="${mS.name}">Name</td>
+        <td th:text="${mS.type}">Type</td>
         <td>
-            <ul class="compact-list" th:each="staffAssignment : ${maintenanceStaff.assignments}">
+            <ul class="compact-list" th:each="staffAssignment : ${mS.assignments}">
                 <li th:text="${staffAssignment.id}"></li>
             </ul>
         </td>
 
         <td>
-            <form th:action="@{'/staff/maintenanceStaff/' + ${maintenanceStaff.id} + '/delete'}" method="post" style="margin: 0;">
+            <form th:action="@{'/staff/maintenanceStaff/' + ${mS.id} + '/details'}" method="post" style="margin: 0;">
+                <button type="submit">Details</button>
+            </form>
+            <form th:action="@{'/staff/maintenanceStaff/' + ${mS.id} + '/edit'}" method="get" style="margin: 0;">
+                <button type="submit">Edit</button>
+            </form>
+            <form th:action="@{'/staff/maintenanceStaff/' + ${mS.id} + '/delete'}" method="post" style="margin: 0;">
                 <button type="submit">Delete</button>
             </form>
         </td>
