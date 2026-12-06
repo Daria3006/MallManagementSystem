@@ -236,7 +236,7 @@ public class StructureService {
 
     // --- ELECTRICAL ASSETS ---
 
-    public void adddElectricalAssetToFloor(ElectricalAsset electricalAsset) {
+    public void addElectricalAssetToFloor(ElectricalAsset electricalAsset) {
         // 1. Scrub this asset ID from ALL floors first
         for (Floor f : floorRepository.findAll()) {
             if (f.getElectricals() != null && f.getElectricals().removeIf(e -> e.getId().equals(electricalAsset.getId()))) {
