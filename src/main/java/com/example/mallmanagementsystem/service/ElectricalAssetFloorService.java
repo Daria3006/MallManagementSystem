@@ -26,7 +26,7 @@ public class ElectricalAssetFloorService {
         if(isElectricalAssetUsed(id)){
             throw new RuntimeException("Cannot delete: ElectricalAsset with ID " + id + " is used.");
         }
-        structureService.deleteShopFromFloor(id, electricalAsset.getId());
+        structureService.deleteElectricalAssetFromFloor(id, electricalAsset.getId());
         maintenanceService.deleteElectricalAsset(id);
     }
 

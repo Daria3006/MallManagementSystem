@@ -136,7 +136,7 @@ public class MaintenanceController {
             model.addAttribute("floorIds", electricalAssetFloorService.getAllFloorIds());
             return  "ElectricalAsset/form";
         }
-        maintenanceService.saveElectricalAsset(electricalAsset);
+        electricalAssetFloorService.saveElectricalAsset(electricalAsset);
         return "redirect:/maintenance/electricalAssets";
     }
 

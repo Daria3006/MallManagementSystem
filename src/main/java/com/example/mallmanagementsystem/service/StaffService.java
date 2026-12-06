@@ -19,11 +19,21 @@ public class StaffService {
         this.staffAssignmentRepository = staffAssignmentRepository;
     }
 
+    private void validateBadgeNumberUnique(SecurityStaff securityStaff) {
+        boolean exists = securityStaffRepository.findAll().stream()
+                .anyMatch(s -> !s.getId().equals(securityStaff.getId()) && securityStaff.getBadgeNo() == securityStaff.getBadgeNo());
+        if (exists) {
+            throw new RuntimeException("BadgeNo " + securityStaff.getBadgeNo() + " already exists.");
+        }
+    }
+
     public SecurityStaff saveSecurityStaff(SecurityStaff securityStaff) {
+        validateBadgeNumberUnique(securityStaff);
         return securityStaffRepository.save(securityStaff);
     }
 
     public SecurityStaff updateSecurityStaff(SecurityStaff securityStaff) {
+        validateBadgeNumberUnique(securityStaff);
         return securityStaffRepository.update(securityStaff);
     }
 

@@ -46,7 +46,13 @@ public class StaffController {
             model.addAttribute("isEdit", false);
             return  "SecurityStaff/form";
         }
-        staffService.saveSecurityStaff(securityStaff);
+        try {
+            staffService.saveSecurityStaff(securityStaff);
+        } catch (RuntimeException e) {
+            result.reject("businessError", e.getMessage());
+            model.addAttribute("isEdit", false);
+            return "SecurityStaff/form";
+        }
         return "redirect:/staff/securityStaff";
     }
 
@@ -71,7 +77,13 @@ public class StaffController {
             model.addAttribute("isEdit", true);
             return "SecurityStaff/form";
         }
-        staffService.updateSecurityStaff(securityStaff);
+        try {
+            staffService.updateSecurityStaff(securityStaff);
+        } catch (RuntimeException e) {
+            result.reject("businessError", e.getMessage());
+            model.addAttribute("isEdit", true);
+            return "SecurityStaff/form";
+        }
         return "redirect:/staff/securityStaff";
     }
 
