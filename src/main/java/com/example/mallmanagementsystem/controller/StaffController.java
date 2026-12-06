@@ -41,13 +41,12 @@ public class StaffController {
     }
 
     @PostMapping("/securityStaff")
-    public String createSecurityStaff(@ModelAttribute SecurityStaff securityStaff, @RequestParam(defaultValue = "false") boolean edit) {
-        if(!edit) {
-            staffService.saveSecurityStaff(securityStaff);
+    public String createSecurityStaff(@Valid @ModelAttribute SecurityStaff securityStaff, BindingResult result, Model model) {
+        if (result.hasErrors()) {
+            model.addAttribute("isEdit", false);
+            return  "SecurityStaff/form";
         }
-        else{
-            staffService.updateSecurityStaff(securityStaff);
-        }
+        staffService.saveSecurityStaff(securityStaff);
         return "redirect:/staff/securityStaff";
     }
 
@@ -63,6 +62,17 @@ public class StaffController {
         model.addAttribute("securityStaff", staffService.findSecurityStaffById(id));
         model.addAttribute("isEdit", true);
         return "SecurityStaff/form";
+    }
+
+    @PostMapping("/securityStaff/{id}/edit")
+    public String updateSecurityStaff(@PathVariable String id, @Valid @ModelAttribute SecurityStaff securityStaff, BindingResult result, Model model) {
+        securityStaff.setId(id);
+        if (result.hasErrors()) {
+            model.addAttribute("isEdit", true);
+            return "SecurityStaff/form";
+        }
+        staffService.updateSecurityStaff(securityStaff);
+        return "redirect:/staff/securityStaff";
     }
 
     @PostMapping("/securityStaff/{id}/delete")
