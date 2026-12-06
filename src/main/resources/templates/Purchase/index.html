@@ -9,6 +9,14 @@
         th, td { border: 1px solid #ddd; padding: 8px; text-align: left; vertical-align: top; }
         th { background-color: #f2f2f2; }
         .actions { display: flex; gap: 10px; }
+        .error-message {
+            color: #D8000C;
+            background-color: #FFBABA;
+            border: 1px solid #D8000C;
+            padding: 10px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
     </style>
 </head>
 <body>
@@ -17,12 +25,14 @@
     <button type="button">Create New Purchase</button>
 </a>
 
+<div th:if="${errorMessage != null}" class="error-message">
+    <span th:text="${errorMessage}"></span>
+</div>
+
 <table>
     <thead>
     <tr>
         <th>ID</th>
-        <th>Customer ID</th>
-        <th>Shop ID</th>
         <th>Amount</th>
         <th>Payment Method</th>
         <th>Actions</th>
@@ -31,8 +41,6 @@
     <tbody>
     <tr th:each="purchase : ${purchases}">
         <td th:text="${purchase.id}">ID</td>
-        <td th:text="${purchase.customerId}">Customer ID</td>
-        <td th:text="${purchase.shopId}">Shop ID</td>
         <td th:text="${purchase.amount}">Amount</td>
         <td th:text="${purchase.paymentMethod}">Payment Method</td>
         <td class="actions">
@@ -48,7 +56,7 @@
         </td>
     </tr>
     <tr th:if="${#lists.isEmpty(purchases)}">
-        <td colspan="6" style="text-align: center;">No Purchases found.</td>
+        <td colspan="4" style="text-align: center;">No Purchases found.</td>
     </tr>
     </tbody>
 </table>

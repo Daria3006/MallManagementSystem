@@ -9,7 +9,6 @@
         th, td { border: 1px solid #ddd; padding: 8px; text-align: left; vertical-align: top; }
         th { background-color: #f2f2f2; }
         .actions { display: flex; gap: 10px; }
-        .compact-list { margin: 0; padding-left: 18px; }
         .error-message {
             color: #D8000C;
             background-color: #FFBABA;
@@ -37,7 +36,6 @@
         <th>Name</th>
         <th>Owner Name</th>
         <th>Area (sqm)</th>
-        <th>Floor ID</th>
         <th>Actions</th>
     </tr>
     </thead>
@@ -47,7 +45,6 @@
         <td th:text="${shop.name}">Name</td>
         <td th:text="${shop.ownerName}">Owner Name</td>
         <td th:text="${shop.areaSqm}">Area (sqm)</td>
-        <td th:text="${shop.floorId}">Floor ID</td>
         <td class="actions">
             <a th:href="@{'/sales/shops/' + ${shop.id} + '/details'}">
                 <button type="button">Details</button>
@@ -61,7 +58,7 @@
         </td>
     </tr>
     <tr th:if="${#lists.isEmpty(shops)}">
-        <td colspan="6" style="text-align: center;">No Shops found.</td>
+        <td colspan="5" style="text-align: center;">No Shops found.</td>
     </tr>
     </tbody>
 </table>
