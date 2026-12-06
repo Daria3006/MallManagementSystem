@@ -119,7 +119,9 @@ public class StaffController {
     @PostMapping("/staffAssignments/{id}/details")
     public String detailsStaffAssignments(@PathVariable String id, Model model) {
         StaffAssignment staffAssignment = staffService.findStaffAssignmentById(id);
+        MaintenanceStaff maintenanceStaff = staffService.findMaintenanceStaffById(staffAssignment.getStaffId());
         model.addAttribute("staffAssignment", staffAssignment);
+        model.addAttribute("maintenanceStaff", maintenanceStaff);
         return "StaffAssignment/details";
     }
 
