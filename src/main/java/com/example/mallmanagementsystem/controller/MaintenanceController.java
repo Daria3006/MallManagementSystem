@@ -64,7 +64,17 @@ public class MaintenanceController {
     @PostMapping("/maintenanceTasks/{id}/details")
     public String detailsMaintenanceTask(@PathVariable String id, Model model) {
         MaintenanceTask maintenanceTask = maintenanceService.findMaintenanceTaskById(id);
+        Floor floor = floorMaintenanceTaskService.getFloorById(maintenanceTask.getFloorId());
+        List<String> shopIds = floorMaintenanceTaskService.getFloorShopsIds(floor);
+        List<String> tasksIds = floorMaintenanceTaskService.getFloorMaintenanceTasksAllIds(floor);
+        List<String> electricalsIds = floorMaintenanceTaskService.getFloorElectricalAssetsAllIds(floor);
+        StaffAssignment staffAssignment = maintenanceTaskStaffAssignmentService.getStaffAssignmentById(maintenanceTask.getAssignmentId());
         model.addAttribute("maintenanceTask", maintenanceTask);
+        model.addAttribute("shopIds", shopIds);
+        model.addAttribute("tasksIds", tasksIds);
+        model.addAttribute("electricalsIds", electricalsIds);
+        model.addAttribute("floor", floor);
+        model.addAttribute("staffAssignment", staffAssignment);
         return "MaintenanceTask/details";
     }
 

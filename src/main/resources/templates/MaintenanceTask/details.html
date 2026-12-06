@@ -22,10 +22,49 @@
     <h2>Maintenance Task Information</h2>
     <p><strong>ID:</strong> <span th:text="${maintenanceTask.id}"></span></p>
     <p><strong>Description:</strong> <span th:text="${maintenanceTask.description}"></span></p>
-    <p><strong>Floor ID:</strong> <span th:text="${maintenanceTask.floorId}"></span></p>
     <p><strong>Status:</strong> <span th:text="${maintenanceTask.status}"></span></p>
-    <p><strong>Assignment ID:</strong> <span th:text="${maintenanceTask.assignmentId}"></span></p>
 </div>
+
+<h2>Floor</h2>
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Number</th>
+        <th>Shops IDs</th>
+        <th>Tasks IDs</th>
+        <th>Electricals IDs</th>
+
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+        <td th:text="${floor.id}"></td>
+        <td th:text="${floor.number}"></td>
+        <td th:text="${shopIds}"></td>
+        <td th:text="${tasksIds}"></td>
+        <td th:text="${electricalsIds}"></td>
+    </tr>
+    </tbody>
+</table>
+
+<h2>Staff Assignment</h2>
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Staff ID</th>
+        <th>Shift</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+        <td th:text="${staffAssignment.id}"></td>
+        <td th:text="${staffAssignment.staffId}"></td>
+        <td th:text="${staffAssignment.shift}"></td>
+    </tr>
+    </tbody>
+</table>
 
 <div class="actions">
     <a th:href="@{'/maintenance/maintenanceTasks/' + ${maintenanceTask.id} + '/edit'}">
