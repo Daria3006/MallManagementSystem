@@ -10,10 +10,12 @@ import java.util.List;
 public class FloorMaintenanceTaskService {
     private final StructureService structureService;
     private final MaintenanceService maintenanceService;
+    private final MaintenanceTaskStaffAssignmentService staffAssignmentService;
 
-    public FloorMaintenanceTaskService(StructureService structureService, MaintenanceService maintenanceService) {
+    public FloorMaintenanceTaskService(StructureService structureService, MaintenanceService maintenanceService, MaintenanceTaskStaffAssignmentService staffAssignmentService) {
         this.structureService = structureService;
         this.maintenanceService = maintenanceService;
+        this.staffAssignmentService = staffAssignmentService;
     }
 
     public Floor getFloorById(String id) {
@@ -21,8 +23,18 @@ public class FloorMaintenanceTaskService {
     }
 
     public void saveMaintenanceTask(MaintenanceTask maintenanceTask) {
+        structureService.getFloorById(maintenanceTask.getFloorId());
+        staffAssignmentService.getStaffAssignmentById(maintenanceTask.getAssignmentId());
         MaintenanceTask savedTask = maintenanceService.saveMaintenanceTask(maintenanceTask);
         structureService.addMaintenanceTaskToFloor(savedTask);
+    }
+
+    public void updateMaintenanceTask(MaintenanceTask maintenanceTask) {
+        maintenanceService.findMaintenanceTaskById(maintenanceTask.getId());
+        structureService.getFloorById(maintenanceTask.getFloorId());
+        staffAssignmentService.getStaffAssignmentById(maintenanceTask.getAssignmentId());
+        MaintenanceTask updatedTask = maintenanceService.updateMaintenanceTask(maintenanceTask);
+        structureService.addMaintenanceTaskToFloor(updatedTask);
     }
 
     public void deleteMaintenanceTask(String taskId) {
