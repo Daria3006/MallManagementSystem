@@ -15,8 +15,6 @@ public class MaintenanceStaff extends Staff {
     @Enumerated(EnumType.STRING)
     private MaintenanceStaffType type;
 
-    public MaintenanceStaff() {
-    }
 
     public MaintenanceStaff(String id, String name, List<StaffAssignment> assignments, MaintenanceStaffType type) {
         super(id, name);

@@ -1,15 +1,11 @@
 package com.example.mallmanagementsystem.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Inheritance;
-import jakarta.persistence.InheritanceType;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
-@Entity
-@Inheritance(strategy = InheritanceType.JOINED)
+@MappedSuperclass
 public abstract class Staff {
     @NotBlank(message = "ID is required")
     @Id
@@ -18,12 +14,7 @@ public abstract class Staff {
     @Size(min = 2, max = 100, message = "Name must be between 2 and 100 characters")
     private String name;
 
-    public Staff() {
-    }
-
     public Staff(String id, String name) {
-        this.id = id;
-        this.name = name;
     }
 
     public String getId() {
