@@ -2,12 +2,14 @@ package com.example.mallmanagementsystem.repository;
 
 import com.example.mallmanagementsystem.model.*;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Component
+@Profile("memory")
 public class DataInitializer implements CommandLineRunner {
 
     private final BaseRepository<Mall> mallRepo;
