@@ -15,8 +15,6 @@ public class InMemoryRepository<T> implements BaseRepository<T> {
 
     @Override
     public T save(T entity) {
-        String id = idExtractor.apply(entity);
-        storage.removeIf(item -> Objects.equals(idExtractor.apply(item), id));
         storage.add(entity);
         return entity;
     }
