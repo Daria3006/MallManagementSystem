@@ -44,6 +44,18 @@ public class StaffService {
         }
     }
 
+    private void removeAssignmentFromAllMaintenanceStaff(String assignmentId) {
+        if (assignmentId == null) {
+            return;
+        }
+        for (MaintenanceStaff staff : maintenanceStaffRepository.findAll()) {
+            if (staff != null && staff.getAssignments() != null
+                    && staff.getAssignments().removeIf(a -> Objects.equals(a.getId(), assignmentId))) {
+                maintenanceStaffRepository.update(staff);
+            }
+        }
+    }
+
     public SecurityStaff saveSecurityStaff(SecurityStaff securityStaff) {
         validateBadgeNumberUnique(securityStaff);
         return securityStaffRepository.save(securityStaff);
@@ -120,7 +132,7 @@ public class StaffService {
     public void deleteMaintenanceStaff(String id) {
         MaintenanceStaff maintenanceStaff = findMaintenanceStaffById(id);
         if (isMaintenanceStaffUsed(maintenanceStaff.getId())) {
-            throw new IllegalStateException("Cannot delete: MaintenanceStaff with ID " + id + " is used.");
+            throw new IllegalStateException("Cannot delete: MaintenanceStaff with ID " + maintenanceStaff.getId() + " is used.");
         }
         maintenanceStaffRepository.delete(maintenanceStaff.getId());
     }
@@ -134,11 +146,11 @@ public class StaffService {
     }
 
     public boolean isMaintenanceStaffUsed(String id) {
-        if (id == null) {
+        if (id == null || id.isBlank()) {
             return false;
         }
         for (StaffAssignment staffAssignment : staffAssignmentRepository.findAll()) {
-            if (id.equals(staffAssignment.getStaffId())) {
+            if (staffAssignment != null && id.equals(staffAssignment.getStaffId())) {
                 return true;
             }
         }
@@ -153,17 +165,10 @@ public class StaffService {
             throw new IllegalArgumentException("StaffAssignment staffId must not be blank.");
         }
 
-        // Ensure referenced MaintenanceStaff exists before saving assignment
-        MaintenanceStaff targetStaff = findMaintenanceStaffById(staffAssignment.getStaffId());
+        findMaintenanceStaffById(staffAssignment.getStaffId());
 
-        // Remove any prior occurrence of this assignment ID from any maintenance staff
         if (staffAssignment.getId() != null) {
-            for (MaintenanceStaff staff : maintenanceStaffRepository.findAll()) {
-                if (staff.getAssignments() != null
-                        && staff.getAssignments().removeIf(a -> Objects.equals(a.getId(), staffAssignment.getId()))) {
-                    maintenanceStaffRepository.update(staff);
-                }
-            }
+            removeAssignmentFromAllMaintenanceStaff(staffAssignment.getId());
             if (staffAssignmentRepository.findById(staffAssignment.getId()) != null) {
                 staffAssignmentRepository.delete(staffAssignment.getId());
             }
@@ -181,6 +186,13 @@ public class StaffService {
         if (staffAssignment.getId() == null || staffAssignmentRepository.findById(staffAssignment.getId()) == null) {
             throw new RuntimeException("Cannot update: StaffAssignment with ID " + staffAssignment.getId() + " not found.");
         }
+        if (staffAssignment.getStaffId() == null || staffAssignment.getStaffId().isBlank()) {
+            throw new IllegalArgumentException("StaffAssignment staffId must not be blank.");
+        }
+
+        findMaintenanceStaffById(staffAssignment.getStaffId());
+        removeAssignmentFromAllMaintenanceStaff(staffAssignment.getId());
+
         StaffAssignment updated = staffAssignmentRepository.update(staffAssignment);
         addStaffAssignmentToMaintenanceStaff(updated);
         return updated;

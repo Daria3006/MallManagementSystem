@@ -11,7 +11,7 @@ import jakarta.validation.constraints.Size;
 @Entity
 @Inheritance(strategy = InheritanceType.JOINED)
 public abstract class Staff {
-    @NotNull(message = "ID is required")
+    @NotBlank(message = "ID is required")
     @Id
     private String id;
     @NotBlank(message = "Name is required")

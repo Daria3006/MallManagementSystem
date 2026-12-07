@@ -25,12 +25,6 @@ public class ElectricalAssetFloorService {
         }
     }
 
-    private void validateIdNotBlank(String id) {
-        if (id == null || id.isBlank()) {
-            throw new IllegalArgumentException("ElectricalAsset ID must not be blank.");
-        }
-    }
-
     public void saveElectricalAsset(ElectricalAsset electricalAsset) {
         validateElectricalAssetInput(electricalAsset);
         structureService.getFloorById(electricalAsset.getFloorId());
@@ -40,7 +34,9 @@ public class ElectricalAssetFloorService {
 
     public void updateElectricalAsset(ElectricalAsset electricalAsset) {
         validateElectricalAssetInput(electricalAsset);
-        validateIdNotBlank(electricalAsset.getId());
+        if (electricalAsset.getId() == null || electricalAsset.getId().isBlank()) {
+            throw new IllegalArgumentException("ElectricalAsset ID must not be blank.");
+        }
         ElectricalAsset existingAsset = maintenanceService.findElectricalAssetById(electricalAsset.getId());
         structureService.getFloorById(electricalAsset.getFloorId());
         if (!Objects.equals(existingAsset.getFloorId(), electricalAsset.getFloorId())) {
@@ -51,13 +47,12 @@ public class ElectricalAssetFloorService {
     }
 
     public void deleteElectricalAsset(String id) {
-        validateIdNotBlank(id);
         ElectricalAsset electricalAsset = maintenanceService.findElectricalAssetById(id);
-        if (isElectricalAssetUsed(id)) {
+        if (isElectricalAssetUsed(electricalAsset.getId())) {
             throw new IllegalStateException("Cannot delete: ElectricalAsset with ID " + id + " is used.");
         }
-        structureService.deleteElectricalAssetFromFloor(id, electricalAsset.getFloorId());
-        maintenanceService.deleteElectricalAsset(id);
+        structureService.deleteElectricalAssetFromFloor(electricalAsset.getId(), electricalAsset.getFloorId());
+        maintenanceService.deleteElectricalAsset(electricalAsset.getId());
     }
 
     public String getElectricalAssetNewId() {

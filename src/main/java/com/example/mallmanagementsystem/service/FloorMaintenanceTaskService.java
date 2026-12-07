@@ -68,10 +68,9 @@ public class FloorMaintenanceTaskService {
     }
 
     public void deleteMaintenanceTask(String taskId) {
-        validateIdNotBlank(taskId, "Task ID");
         MaintenanceTask maintenanceTask = maintenanceService.findMaintenanceTaskById(taskId);
-        structureService.deleteMaintenanceTaskFromFloor(taskId, maintenanceTask.getFloorId());
-        maintenanceService.deleteMaintenanceTask(taskId);
+        structureService.deleteMaintenanceTaskFromFloor(maintenanceTask.getId(), maintenanceTask.getFloorId());
+        maintenanceService.deleteMaintenanceTask(maintenanceTask.getId());
     }
 
     public List<String> getAllFloorIds() {

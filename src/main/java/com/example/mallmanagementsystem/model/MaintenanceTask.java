@@ -14,13 +14,13 @@ public class MaintenanceTask {
     @NotBlank(message = "Description is required")
     @Size(min = 2, max = 100, message = "Description must be between 2 and 100")
     private String description;
-    @NotNull(message = "Floor ID is required")
+    @NotBlank(message = "Floor ID is required")
     @Column(name = "floor_id")
     private String floorId;
     @NotNull(message = "MaintenanceTask Status is required")
     @Enumerated(EnumType.STRING)
     private MaintenanceTaskStatus status;
-    @NotNull(message = "Assignment ID is required")
+    @NotBlank(message = "Assignment ID is required")
     @Column(name = "maintenanceTask_id", insertable = false, updatable = false)
     private String assignmentId;
 

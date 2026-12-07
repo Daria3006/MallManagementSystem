@@ -16,22 +16,14 @@ public class MaintenanceTaskStaffAssignmentService {
         this.staffService = staffService;
     }
 
-    private void validateIdNotBlank(String id) {
-        if (id == null || id.isBlank()) {
-            throw new IllegalArgumentException("StaffAssignment ID must not be blank.");
-        }
-    }
-
     public StaffAssignment getStaffAssignmentById(String id) {
-        validateIdNotBlank(id);
         return staffService.findStaffAssignmentById(id);
     }
 
     public void deleteStaffAssignment(String id) {
-        validateIdNotBlank(id);
         StaffAssignment staffAssignment = staffService.findStaffAssignmentById(id);
         if (isStaffAssignmentUsed(staffAssignment.getId())) {
-            throw new IllegalStateException("Cannot delete: StaffAssignment with ID " + id + " is used.");
+            throw new IllegalStateException("Cannot delete: StaffAssignment with ID " + staffAssignment.getId() + " is used.");
         }
         staffService.deleteStaffAssignment(staffAssignment.getId());
     }
@@ -45,7 +37,7 @@ public class MaintenanceTaskStaffAssignmentService {
             return false;
         }
         for (MaintenanceTask maintenanceTask : maintenanceService.findAllMaintenanceTask()) {
-            if (id.equals(maintenanceTask.getAssignmentId())) {
+            if (maintenanceTask != null && id.equals(maintenanceTask.getAssignmentId())) {
                 return true;
             }
         }
