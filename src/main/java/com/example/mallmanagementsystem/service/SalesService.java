@@ -22,10 +22,10 @@ public class SalesService {
     }
 
     public Shop saveShop(Shop shop) {
-        Shop existingShop = shopRepository.findById(shop.getId());
-        if (existingShop != null) {
-            shop.setPurchases(existingShop.getPurchases());
-        } else if (shop.getPurchases() == null) {
+        if (shopRepository.findById(shop.getId()) != null) {
+            throw new RuntimeException("Shop with ID " + shop.getId() + " already exists.");
+        }
+        if (shop.getPurchases() == null) {
             shop.setPurchases(new ArrayList<>());
         }
         return shopRepository.save(shop);
@@ -69,14 +69,14 @@ public class SalesService {
     }
 
     public Purchase savePurchase(Purchase purchase) {
+        if (purchaseRepository.findById(purchase.getId()) != null) {
+            throw new RuntimeException("Purchase with ID " + purchase.getId() + " already exists.");
+        }
         this.findCustomerById(purchase.getCustomerId());
         this.findShopById(purchase.getShopId());
-
         Purchase saved = purchaseRepository.save(purchase);
-
         addPurchaseToCustomer(saved);
         addPurchaseToShop(saved);
-
         return saved;
     }
 
@@ -118,11 +118,11 @@ public class SalesService {
     }
 
     public Customer saveCustomer(Customer customer) {
+        if (customerRepository.findById(customer.getId()) != null) {
+            throw new RuntimeException("Customer with ID " + customer.getId() + " already exists.");
+        }
         validateCustomerEmailUnique(customer);
-        Customer existingCustomer = customerRepository.findById(customer.getId());
-        if (existingCustomer != null) {
-            customer.setPurchases(existingCustomer.getPurchases());
-        } else if (customer.getPurchases() == null) {
+        if (customer.getPurchases() == null) {
             customer.setPurchases(new ArrayList<>());
         }
         return customerRepository.save(customer);
