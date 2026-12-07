@@ -109,7 +109,7 @@ public class StaffController {
     }
 
     @PostMapping("/maintenanceStaff")
-    public String createMaintenanceTask(@Valid @ModelAttribute MaintenanceStaff maintenanceStaff, BindingResult result, Model model) {
+    public String createMaintenanceStaff(@Valid @ModelAttribute MaintenanceStaff maintenanceStaff, BindingResult result, Model model) {
         if (result.hasErrors()) {
             model.addAttribute("isEdit", false);
             return "MaintenanceStaff/form";

@@ -24,7 +24,7 @@ public class ElectricalAssetFloorService {
 
     public void updateElectricalAsset(ElectricalAsset electricalAsset) {
         ElectricalAsset updatedAsset = maintenanceService.updateElectricalAsset(electricalAsset);
-        structureService.addElectricalAssetToFloor(electricalAsset);
+        structureService.addElectricalAssetToFloor(updatedAsset);
     }
 
     public void deleteElectricalAsset(String id) {
