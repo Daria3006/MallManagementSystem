@@ -19,6 +19,10 @@ public abstract class Staff {
         this.name = name;
     }
 
+    public Staff() {
+
+    }
+
     public String getId() {
         return id;
     }

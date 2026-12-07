@@ -11,6 +11,9 @@ public class SecurityStaff extends Staff {
     @NotBlank(message = "BadgeNo is required")
     private String badgeNo;
 
+    public SecurityStaff() {
+        super();
+    }
 
     public SecurityStaff(String id, String name, String badgeNo) {
         super(id, name);
