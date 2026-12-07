@@ -127,7 +127,7 @@ public class MaintenanceController {
             floorMaintenanceTaskService.deleteMaintenanceTask(id);
         } catch (RuntimeException e) {
             redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
-            return "redirect:/maintenance/MaintenanceTasks";
+            return "redirect:/maintenance/maintenanceTasks";
         }
         return "redirect:/maintenance/maintenanceTasks";
     }

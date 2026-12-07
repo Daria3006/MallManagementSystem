@@ -30,6 +30,9 @@ public class MaintenanceService {
         if (maintenanceTask == null) {
             throw new IllegalArgumentException("MaintenanceTask must not be null.");
         }
+        if (maintenanceTask.getId() != null && maintenanceTaskRepository.findById(maintenanceTask.getId()) != null) {
+            throw new RuntimeException("MaintenanceTask with ID " + maintenanceTask.getId() + " already exists.");
+        }
         return maintenanceTaskRepository.save(maintenanceTask);
     }
 
@@ -71,6 +74,9 @@ public class MaintenanceService {
         if (electricalAsset == null) {
             throw new IllegalArgumentException("ElectricalAsset must not be null.");
         }
+        if (electricalAsset.getId() != null && electricalAssetRepository.findById(electricalAsset.getId()) != null) {
+            throw new RuntimeException("ElectricalAsset with ID " + electricalAsset.getId() + " already exists.");
+        }
         return electricalAssetRepository.save(electricalAsset);
     }
 
@@ -99,14 +105,12 @@ public class MaintenanceService {
         if (assetId == null || assetId.isBlank()) {
             return false;
         }
-        return false;
+        ElectricalAsset asset = findElectricalAssetById(assetId);
+        return asset.getStatus() == com.example.mallmanagementsystem.model.ElectricalAssetStatus.WORKING;
     }
 
     public void deleteElectricalAsset(String id) {
         ElectricalAsset electricalAsset = findElectricalAssetById(id);
-        if (isElectricalAssetUsed(electricalAsset.getId())) {
-            throw new IllegalStateException("Cannot delete: ElectricalAsset with ID " + id + " is in use.");
-        }
         electricalAssetRepository.delete(electricalAsset.getId());
     }
 

@@ -7,13 +7,14 @@ import jakarta.validation.constraints.NotNull;
 @Entity
 @Table(name = "staffAssignments")
 public class StaffAssignment {
-    @NotBlank(message = "ID is requiredd")
+    @NotBlank(message = "ID is required")
     @Id
     private String id;
     @NotBlank(message = "Staff ID is required")
     @Column(name = "maintenance_staff_id")
     private String staffId;
     @NotNull(message = "Shift is required")
+    @Enumerated(EnumType.STRING)
     private StaffAssignmentShift shift;
 
 

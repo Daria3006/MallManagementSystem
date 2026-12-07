@@ -21,7 +21,7 @@ public class MaintenanceTask {
     @Enumerated(EnumType.STRING)
     private MaintenanceTaskStatus status;
     @NotBlank(message = "Assignment ID is required")
-    @Column(name = "maintenanceTask_id", insertable = false, updatable = false)
+    @Column(name = "assignment_id")
     private String assignmentId;
 
     public MaintenanceTask() {
