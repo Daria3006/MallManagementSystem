@@ -8,7 +8,7 @@ import jakarta.validation.constraints.NotNull;
 @Table(name = "staffAssignments")
 public class StaffAssignment {
     @NotBlank(message = "ID is required")
-    @Id
+    @Column(name = "assignment_id")
     private String id;
     @NotBlank(message = "Staff ID is required")
     @Column(name = "maintenance_staff_id")

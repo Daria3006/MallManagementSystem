@@ -20,8 +20,9 @@ public class MaintenanceTask {
     @NotNull(message = "MaintenanceTask Status is required")
     @Enumerated(EnumType.STRING)
     private MaintenanceTaskStatus status;
-    @NotBlank(message = "Assignment ID is required")
-    @Column(name = "assignment_id")
+    @NotBlank(message = "AssignmentId is required")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "assignment_id", insertable = false, updatable = false)
     private String assignmentId;
 
     public MaintenanceTask() {
