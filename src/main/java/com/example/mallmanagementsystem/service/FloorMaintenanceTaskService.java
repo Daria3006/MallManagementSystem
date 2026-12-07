@@ -50,6 +50,9 @@ public class FloorMaintenanceTaskService {
         validateMaintenanceTaskInput(maintenanceTask);
         structureService.getFloorById(maintenanceTask.getFloorId());
         staffAssignmentService.getStaffAssignmentById(maintenanceTask.getAssignmentId());
+        if (staffAssignmentService.isStaffAssignmentUsedByOtherTask(maintenanceTask.getAssignmentId(), null)) {
+            throw new IllegalStateException("StaffAssignment with ID " + maintenanceTask.getAssignmentId() + " is already assigned to another MaintenanceTask.");
+        }
         MaintenanceTask savedTask = maintenanceService.saveMaintenanceTask(maintenanceTask);
         structureService.addMaintenanceTaskToFloor(savedTask);
     }
@@ -60,6 +63,9 @@ public class FloorMaintenanceTaskService {
         MaintenanceTask existingTask = maintenanceService.findMaintenanceTaskById(maintenanceTask.getId());
         structureService.getFloorById(maintenanceTask.getFloorId());
         staffAssignmentService.getStaffAssignmentById(maintenanceTask.getAssignmentId());
+        if (staffAssignmentService.isStaffAssignmentUsedByOtherTask(maintenanceTask.getAssignmentId(), maintenanceTask.getId())) {
+            throw new IllegalStateException("StaffAssignment with ID " + maintenanceTask.getAssignmentId() + " is already assigned to another MaintenanceTask.");
+        }
         if (!Objects.equals(existingTask.getFloorId(), maintenanceTask.getFloorId())) {
             structureService.deleteMaintenanceTaskFromFloor(existingTask.getId(), existingTask.getFloorId());
         }

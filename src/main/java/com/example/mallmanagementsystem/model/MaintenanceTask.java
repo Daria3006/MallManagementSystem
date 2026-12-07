@@ -1,5 +1,6 @@
 package com.example.mallmanagementsystem.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -21,9 +22,13 @@ public class MaintenanceTask {
     @Enumerated(EnumType.STRING)
     private MaintenanceTaskStatus status;
     @NotBlank(message = "AssignmentId is required")
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "assignment_id", insertable = false, updatable = false)
+    @Column(name = "assignment_id", unique = true)
     private String assignmentId;
+
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "assignment_id", referencedColumnName = "assignment_id", insertable = false, updatable = false)
+    @JsonIgnore
+    private StaffAssignment staffAssignment;
 
     public MaintenanceTask() {
     }

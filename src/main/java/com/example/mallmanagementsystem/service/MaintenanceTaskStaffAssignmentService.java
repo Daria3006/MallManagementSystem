@@ -5,6 +5,7 @@ import com.example.mallmanagementsystem.model.StaffAssignment;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Objects;
 
 @Service
 public class MaintenanceTaskStaffAssignmentService {
@@ -33,11 +34,17 @@ public class MaintenanceTaskStaffAssignmentService {
     }
 
     public boolean isStaffAssignmentUsed(String id) {
-        if (id == null || id.isBlank()) {
+        return isStaffAssignmentUsedByOtherTask(id, null);
+    }
+
+    public boolean isStaffAssignmentUsedByOtherTask(String assignmentId, String excludeTaskId) {
+        if (assignmentId == null || assignmentId.isBlank()) {
             return false;
         }
         for (MaintenanceTask maintenanceTask : maintenanceService.findAllMaintenanceTask()) {
-            if (maintenanceTask != null && id.equals(maintenanceTask.getAssignmentId())) {
+            if (maintenanceTask != null
+                    && assignmentId.equals(maintenanceTask.getAssignmentId())
+                    && !Objects.equals(maintenanceTask.getId(), excludeTaskId)) {
                 return true;
             }
         }
