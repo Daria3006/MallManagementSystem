@@ -15,6 +15,8 @@ public abstract class Staff {
     private String name;
 
     public Staff(String id, String name) {
+        this.id = id;
+        this.name = name;
     }
 
     public String getId() {

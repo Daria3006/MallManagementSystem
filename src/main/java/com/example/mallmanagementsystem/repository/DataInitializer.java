@@ -97,7 +97,7 @@ public class DataInitializer implements CommandLineRunner {
 
         MaintenanceStaffType[] staffTypes = MaintenanceStaffType.values();
         List<MaintenanceStaff> maintStaff = new ArrayList<>();
-        for (int i = 11; i <= 20; i++) {
+        for (int i = 1; i <= 10; i++) {
             maintStaff.add(maintenanceStaffRepo.save(new MaintenanceStaff(String.valueOf(i),
                     "Technician " + i, new ArrayList<>(), staffTypes[i % staffTypes.length])));
         }
