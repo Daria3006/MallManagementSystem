@@ -23,7 +23,7 @@
 <body>
 <h1 th:text="${isEdit} ? 'Update MaintenanceTask' : 'Create MaintenanceTask'"></h1>
 
-<form th:action="@{/maintenance/maintenanceTasks(source='webForm', edit=${isEdit})}" th:object="${maintenanceTask}" method="post">
+<form th:action="${isEdit} ? @{'/maintenance/MaintenanceTasks/' + ${maintenanceTask.id} + '/edit'} : @{/maintenance/maintenanceTasks}" th:object="${maintenanceTask}" method="post" novalidate>
 
     <div th:if="${#fields.hasGlobalErrors()}" class="error-message">
         <p th:each="err : ${#fields.globalErrors()}" th:text="${err}" style="margin: 0;"></p>

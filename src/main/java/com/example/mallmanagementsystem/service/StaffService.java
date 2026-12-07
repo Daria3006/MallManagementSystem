@@ -21,7 +21,7 @@ public class StaffService {
 
     private void validateBadgeNumberUnique(SecurityStaff securityStaff) {
         boolean exists = securityStaffRepository.findAll().stream()
-                .anyMatch(s -> !s.getId().equals(securityStaff.getId()) && securityStaff.getBadgeNo() == securityStaff.getBadgeNo());
+                .anyMatch(s -> s.getBadgeNo() != null && s.getBadgeNo().equalsIgnoreCase(securityStaff.getBadgeNo()));
         if (exists) {
             throw new RuntimeException("BadgeNo " + securityStaff.getBadgeNo() + " already exists.");
         }
