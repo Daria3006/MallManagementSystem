@@ -18,6 +18,9 @@ public class StructureService {
     }
 
     public Mall saveMall(Mall mall) {
+        if (!mallRepository.findAll().isEmpty()) {
+            throw new RuntimeException("Only one Mall can exist.");
+        }
         if (mallRepository.findById(mall.getId()) != null) {
             throw new RuntimeException("Mall with ID " + mall.getId() + " already exists.");
         }
