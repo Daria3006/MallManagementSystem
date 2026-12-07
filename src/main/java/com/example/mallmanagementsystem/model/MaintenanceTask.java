@@ -25,6 +25,7 @@ public class MaintenanceTask {
     @Column(name = "assignment_id", unique = true)
     private String assignmentId;
 
+
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "assignment_id", referencedColumnName = "assignment_id", insertable = false, updatable = false)
     @JsonIgnore
