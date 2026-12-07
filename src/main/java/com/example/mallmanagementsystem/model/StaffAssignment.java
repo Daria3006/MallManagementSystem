@@ -7,6 +7,7 @@ import jakarta.validation.constraints.NotNull;
 @Entity
 @Table(name = "staffAssignments")
 public class StaffAssignment {
+    @Id
     @NotBlank(message = "ID is required")
     @Column(name = "assignment_id")
     private String id;
