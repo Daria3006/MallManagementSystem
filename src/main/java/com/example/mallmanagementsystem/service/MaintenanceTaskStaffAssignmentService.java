@@ -2,7 +2,6 @@ package com.example.mallmanagementsystem.service;
 
 import com.example.mallmanagementsystem.model.MaintenanceTask;
 import com.example.mallmanagementsystem.model.StaffAssignment;
-import com.example.mallmanagementsystem.repository.BaseRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -17,14 +16,22 @@ public class MaintenanceTaskStaffAssignmentService {
         this.staffService = staffService;
     }
 
+    private void validateIdNotBlank(String id) {
+        if (id == null || id.isBlank()) {
+            throw new IllegalArgumentException("StaffAssignment ID must not be blank.");
+        }
+    }
+
     public StaffAssignment getStaffAssignmentById(String id) {
+        validateIdNotBlank(id);
         return staffService.findStaffAssignmentById(id);
     }
 
     public void deleteStaffAssignment(String id) {
+        validateIdNotBlank(id);
         StaffAssignment staffAssignment = staffService.findStaffAssignmentById(id);
-        if (isStaffAssignmentUsed(id)) {
-            throw new RuntimeException("Cannot delete: StaffAssignment with ID " + id + " is used.");
+        if (isStaffAssignmentUsed(staffAssignment.getId())) {
+            throw new IllegalStateException("Cannot delete: StaffAssignment with ID " + id + " is used.");
         }
         staffService.deleteStaffAssignment(staffAssignment.getId());
     }
@@ -34,8 +41,11 @@ public class MaintenanceTaskStaffAssignmentService {
     }
 
     public boolean isStaffAssignmentUsed(String id) {
+        if (id == null || id.isBlank()) {
+            return false;
+        }
         for (MaintenanceTask maintenanceTask : maintenanceService.findAllMaintenanceTask()) {
-            if (maintenanceTask.getAssignmentId().equals(id)) {
+            if (id.equals(maintenanceTask.getAssignmentId())) {
                 return true;
             }
         }

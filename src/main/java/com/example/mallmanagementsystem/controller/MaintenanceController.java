@@ -60,7 +60,15 @@ public class MaintenanceController {
             model.addAttribute("floorIds", electricalAssetFloorService.getAllFloorIds());
             return "MaintenanceTask/form";
         }
-        floorMaintenanceTaskService.saveMaintenanceTask(maintenanceTask);
+        try {
+            floorMaintenanceTaskService.saveMaintenanceTask(maintenanceTask);
+        } catch (RuntimeException e) {
+            result.reject("businessError", e.getMessage());
+            model.addAttribute("isEdit", false);
+            model.addAttribute("staffAssignmentsIds", maintenanceTaskStaffAssignmentService.getStaffAssignmentAllIds());
+            model.addAttribute("floorIds", electricalAssetFloorService.getAllFloorIds());
+            return "MaintenanceTask/form";
+        }
         return "redirect:/maintenance/maintenanceTasks";
     }
 
@@ -101,13 +109,26 @@ public class MaintenanceController {
             model.addAttribute("floorIds", electricalAssetFloorService.getAllFloorIds());
             return "MaintenanceTask/form";
         }
-        floorMaintenanceTaskService.updateMaintenanceTask(maintenanceTask);
+        try {
+            floorMaintenanceTaskService.updateMaintenanceTask(maintenanceTask);
+        } catch (RuntimeException e) {
+            result.reject("businessError", e.getMessage());
+            model.addAttribute("isEdit", true);
+            model.addAttribute("staffAssignmentsIds", maintenanceTaskStaffAssignmentService.getStaffAssignmentAllIds());
+            model.addAttribute("floorIds", electricalAssetFloorService.getAllFloorIds());
+            return "MaintenanceTask/form";
+        }
         return "redirect:/maintenance/maintenanceTasks";
     }
 
     @PostMapping("/maintenanceTasks/{id}/delete")
-    public String deleteMaintenanceTask(@PathVariable String id) {
-        floorMaintenanceTaskService.deleteMaintenanceTask(id);
+    public String deleteMaintenanceTask(@PathVariable String id, RedirectAttributes redirectAttributes) {
+        try {
+            floorMaintenanceTaskService.deleteMaintenanceTask(id);
+        } catch (RuntimeException e) {
+            redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
+            return "redirect:/maintenance/MaintenanceTasks";
+        }
         return "redirect:/maintenance/maintenanceTasks";
     }
 
@@ -136,7 +157,14 @@ public class MaintenanceController {
             model.addAttribute("floorIds", electricalAssetFloorService.getAllFloorIds());
             return "ElectricalAsset/form";
         }
-        electricalAssetFloorService.saveElectricalAsset(electricalAsset);
+        try {
+            electricalAssetFloorService.saveElectricalAsset(electricalAsset);
+        } catch (RuntimeException e) {
+            result.reject("businessError", e.getMessage());
+            model.addAttribute("isEdit", true);
+            model.addAttribute("floorIds", electricalAssetFloorService.getAllFloorIds());
+            return "ElectricalAsset/form";
+        }
         return "redirect:/maintenance/electricalAssets";
     }
 
@@ -172,7 +200,14 @@ public class MaintenanceController {
             model.addAttribute("floorIds", electricalAssetFloorService.getAllFloorIds());
             return "ElectricalAsset/form";
         }
-        electricalAssetFloorService.updateElectricalAsset(electricalAsset);
+        try {
+            electricalAssetFloorService.updateElectricalAsset(electricalAsset);
+        } catch (RuntimeException e) {
+            result.reject("businessError", e.getMessage());
+            model.addAttribute("isEdit", true);
+            model.addAttribute("floorIds", electricalAssetFloorService.getAllFloorIds());
+            return "ElectricalAsset/form";
+        }
         return "redirect:/maintenance/electricalAssets";
     }
 

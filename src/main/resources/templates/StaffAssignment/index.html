@@ -45,7 +45,7 @@
         <td th:text="${staffAssignment.id}">ID</td>
         <td th:text="${staffAssignment.staffId}">Staff ID</td>
         <td th:text="${staffAssignment.shift}">Shift</td>
-        <td>
+        <td class="actions">
             <form th:action="@{'/staff/staffAssignments/' + ${staffAssignment.id} + '/details'}" method="post" style="margin: 0;">
                 <button type="submit">Details</button>
             </form>

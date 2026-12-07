@@ -4,10 +4,19 @@
     <meta charset="UTF-8">
     <title th:text="${details} ? |MaintenanceTask ${maintenanceTask.id}| : 'MaintenanceTask List'"></title>
     <style>
+        body { margin: 20px; }
         table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; vertical-align: top; }
         th { background-color: #f2f2f2; }
         .actions { display: flex; gap: 10px; }
+        .error-message {
+            color: #D8000C;
+            background-color: #FFBABA;
+            border: 1px solid #D8000C;
+            padding: 10px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
     </style>
 </head>
 <body>
@@ -16,6 +25,11 @@
 <a th:href="@{/maintenance/maintenanceTasks/new}">
     <button>Create New MaintenanceTask</button>
 </a>
+
+<div th:if="${errorMessage != null}" class="error-message">
+    <span th:text="${errorMessage}"></span>
+</div>
+
 
 <table>
     <thead>
@@ -35,7 +49,7 @@
         <td th:text="${maintenanceTask.status}">Status</td>
         <td th:text="${maintenanceTask.assignmentId}">AssignmentID</td>
         <td th:text="${maintenanceTask.floorId}">FloorID</td>
-        <td>
+        <td class="actions">
             <form th:action="@{'/maintenance/maintenanceTasks/' + ${maintenanceTask.id} + '/details'}" method="post" style="margin: 0;">
                 <button type="submit">Details</button>
             </form>

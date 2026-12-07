@@ -88,8 +88,13 @@ public class StaffController {
     }
 
     @PostMapping("/securityStaff/{id}/delete")
-    public String deleteSecurityStaff(@PathVariable String id) {
-        staffService.deleteSecurityStaff(id);
+    public String deleteSecurityStaff(@PathVariable String id, RedirectAttributes redirectAttributes) {
+        try {
+            staffService.deleteSecurityStaff(id);
+        } catch (RuntimeException e) {
+            redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
+            return "redirect:/staff/SecurityStaff";
+        }
         return "redirect:/staff/securityStaff";
     }
 
@@ -114,7 +119,13 @@ public class StaffController {
             model.addAttribute("isEdit", false);
             return "MaintenanceStaff/form";
         }
-        staffService.saveMaintenanceStaff(maintenanceStaff);
+        try {
+            staffService.saveMaintenanceStaff(maintenanceStaff);
+        } catch (RuntimeException e) {
+            result.reject("businessError", e.getMessage());
+            model.addAttribute("isEdit", true);
+            return "MaintenanceStaff/form";
+        }
         return "redirect:/staff/maintenanceStaff";
     }
 
@@ -139,7 +150,13 @@ public class StaffController {
             model.addAttribute("isEdit", true);
             return "MaintenanceStaff/form";
         }
-        staffService.updateMaintenanceStaff(maintenanceStaff);
+        try {
+            staffService.updateMaintenanceStaff(maintenanceStaff);
+        } catch (RuntimeException e) {
+            result.reject("businessError", e.getMessage());
+            model.addAttribute("isEdit", true);
+            return "MaintenanceStaff/form";
+        }
         return "redirect:/staff/maintenanceStaff";
     }
 
@@ -179,7 +196,14 @@ public class StaffController {
             model.addAttribute("maintenanceStaffIds", staffService.getAllMaintenanceStaffIds());
             return "StaffAssignment/form";
         }
-        staffService.saveStaffAssignment(staffAssignment);
+        try {
+            staffService.saveStaffAssignment(staffAssignment);
+        } catch (RuntimeException e) {
+            result.reject("businessError", e.getMessage());
+            model.addAttribute("maintenanceStaffIds", staffService.getAllMaintenanceStaffIds());
+            model.addAttribute("isEdit", true);
+            return "StaffAssignment/form";
+        }
         return "redirect:/staff/staffAssignments";
     }
 
@@ -211,8 +235,14 @@ public class StaffController {
             model.addAttribute("maintenanceStaffIds", staffService.getAllMaintenanceStaffIds());
             return "StaffAssignment/form";
         }
-        staffService.updateStaffAssignment(staffAssignment);
-        return "redirect:/staff/staffAssignments";
+        try {
+            staffService.updateStaffAssignment(staffAssignment);
+        } catch (RuntimeException e) {
+            result.reject("businessError", e.getMessage());
+            model.addAttribute("maintenanceStaffIds", staffService.getAllMaintenanceStaffIds());
+            model.addAttribute("isEdit", true);
+            return "StaffAssignment/form";
+        }        return "redirect:/staff/staffAssignments";
     }
 
     @PostMapping("/staffAssignments/{id}/delete")

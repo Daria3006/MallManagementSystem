@@ -4,10 +4,19 @@
     <meta charset="UTF-8">
     <title>SecurityStaff List</title>
     <style>
+        body { margin: 20px; }
         table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; vertical-align: top; }
         th { background-color: #f2f2f2; }
         .actions { display: flex; gap: 10px; }
+        .error-message {
+            color: #D8000C;
+            background-color: #FFBABA;
+            border: 1px solid #D8000C;
+            padding: 10px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
     </style>
 </head>
 <body>
@@ -16,6 +25,10 @@
 <a th:href="@{/staff/securityStaff/new}">
     <button>Create New SecurityStaff</button>
 </a>
+
+<div th:if="${errorMessage != null}" class="error-message">
+    <span th:text="${errorMessage}"></span>
+</div>
 
 <table>
     <thead>
@@ -31,7 +44,7 @@
         <td th:text="${securityStaff.id}">ID</td>
         <td th:text="${securityStaff.name}">Name</td>
         <td th:text="${securityStaff.badgeNo}">BadgeNo</td>
-        <td>
+        <td class="actions">
             <form th:action="@{'/staff/securityStaff/' + ${securityStaff.id} + '/details'}" method="post" style="margin: 0;">
                 <button type="submit">Details</button>
             </form>
