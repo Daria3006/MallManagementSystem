@@ -2,7 +2,6 @@ package com.example.mallmanagementsystem.service;
 
 import com.example.mallmanagementsystem.model.Purchase;
 import com.example.mallmanagementsystem.model.Shop;
-import com.example.mallmanagementsystem.repository.BaseRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -12,7 +11,7 @@ public class FloorShopService {
     private final SalesService salesService;
     private final StructureService structureService;
 
-    public FloorShopService(SalesService salesService, StructureService structureService, BaseRepository<Shop> shopRepository) {
+    public FloorShopService(SalesService salesService, StructureService structureService) {
         this.salesService = salesService;
         this.structureService = structureService;
     }
