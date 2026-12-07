@@ -60,7 +60,7 @@ public class MaintenanceController {
             model.addAttribute("floorIds", electricalAssetFloorService.getAllFloorIds());
             return "MaintenanceTask/form";
         }
-        maintenanceService.saveMaintenanceTask(maintenanceTask);
+        floorMaintenanceTaskService.saveMaintenanceTask(maintenanceTask);
         return "redirect:/maintenance/maintenanceTasks";
     }
 
@@ -101,7 +101,7 @@ public class MaintenanceController {
             model.addAttribute("floorIds", electricalAssetFloorService.getAllFloorIds());
             return "MaintenanceTask/form";
         }
-        maintenanceService.updateMaintenanceTask(maintenanceTask);
+        floorMaintenanceTaskService.updateMaintenanceTask(maintenanceTask);
         return "redirect:/maintenance/maintenanceTasks";
     }
 
@@ -172,7 +172,7 @@ public class MaintenanceController {
             model.addAttribute("floorIds", electricalAssetFloorService.getAllFloorIds());
             return "ElectricalAsset/form";
         }
-        maintenanceService.updateElectricalAsset(electricalAsset);
+        electricalAssetFloorService.updateElectricalAsset(electricalAsset);
         return "redirect:/maintenance/electricalAssets";
     }
 

@@ -25,6 +25,11 @@ public class FloorMaintenanceTaskService {
         structureService.addMaintenanceTaskToFloor(savedTask);
     }
 
+    public void updateMaintenanceTask(MaintenanceTask maintenanceTask) {
+        MaintenanceTask updatedTask = maintenanceService.updateMaintenanceTask( maintenanceTask);
+        structureService.addMaintenanceTaskToFloor(updatedTask);
+    }
+
     public void deleteMaintenanceTask(String taskId) {
         MaintenanceTask maintenanceTask = maintenanceService.findMaintenanceTaskById(taskId);
         structureService.deleteMaintenanceTaskFromFloor(taskId, maintenanceTask.getFloorId());

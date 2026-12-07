@@ -11,6 +11,7 @@ public class MaintenanceTask {
     @Id
     @NotBlank(message = "MaintenanceTask ID is required")
     private String id;
+    @NotBlank(message = "Description is required")
     @Size(min = 2, max = 100, message = "Description must be between 2 and 100")
     private String description;
     @NotNull(message = "Floor ID is required")
