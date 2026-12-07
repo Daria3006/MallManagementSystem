@@ -76,6 +76,10 @@ public class StructureService {
         if (floorRepository.findById(floor.getId()) != null) {
             throw new RuntimeException("Floor with ID " + floor.getId() + " already exists.");
         }
+        if (floor.getMallId() == null || floor.getMallId().isBlank()) {
+            throw new RuntimeException("Cannot create Floor: Mall ID is required.");
+        }
+        this.getMallById(floor.getMallId());
         if (floor.getShops() == null) floor.setShops(new ArrayList<>());
         if (floor.getTasks() == null) floor.setTasks(new ArrayList<>());
         if (floor.getElectricals() == null) floor.setElectricals(new ArrayList<>());
@@ -87,6 +91,13 @@ public class StructureService {
     public Floor updateFloor(Floor floor) {
         validateFloorNumberUnique(floor);
         Floor existingFloor = this.getFloorById(floor.getId());
+        if (floor.getMallId() == null || floor.getMallId().isBlank()) {
+            floor.setMallId(existingFloor.getMallId());
+        }
+        if (floor.getMallId() == null || floor.getMallId().isBlank()) {
+            throw new RuntimeException("Cannot update Floor: Mall ID is required.");
+        }
+        this.getMallById(floor.getMallId());
         if (existingFloor.getShops() != null) {
             floor.setShops(existingFloor.getShops());
         } else {
@@ -166,8 +177,6 @@ public class StructureService {
         }
     }
 
-    // --- SHOPS ---
-
     public void addShopToFloor(Shop shop) {
         // 1. Scrub this shop ID from ALL floors first (handles floor reassignments)
         for (Floor f : floorRepository.findAll()) {
@@ -177,7 +186,6 @@ public class StructureService {
             }
         }
 
-        // 2. Add to the target floor
         if (shop.getFloorId() == null || shop.getFloorId().isEmpty()) {
             return;
         }
@@ -203,7 +211,6 @@ public class StructureService {
         }
     }
 
-    // --- MAINTENANCE TASKS ---
 
     public void addMaintenanceTaskToFloor(MaintenanceTask task) {
         // 1. Scrub this task ID from ALL floors first
@@ -214,7 +221,6 @@ public class StructureService {
             }
         }
 
-        // 2. Add to the target floor
         if (task.getFloorId() == null || task.getFloorId().isEmpty()) return;
         Floor floor = floorRepository.findById(task.getFloorId());
         if (floor != null) {
@@ -236,10 +242,7 @@ public class StructureService {
         }
     }
 
-    // --- ELECTRICAL ASSETS ---
-
     public void addElectricalAssetToFloor(ElectricalAsset electricalAsset) {
-        // 1. Scrub this asset ID from ALL floors first
         for (Floor f : floorRepository.findAll()) {
             if (f.getElectricals() != null && f.getElectricals().removeIf(e -> e.getId().equals(electricalAsset.getId()))) {
                 floorRepository.update(f);
@@ -247,7 +250,6 @@ public class StructureService {
             }
         }
 
-        // 2. Add to the target floor
         if (electricalAsset.getFloorId() == null || electricalAsset.getFloorId().isEmpty()) return;
         Floor floor = floorRepository.findById(electricalAsset.getFloorId());
         if (floor != null) {

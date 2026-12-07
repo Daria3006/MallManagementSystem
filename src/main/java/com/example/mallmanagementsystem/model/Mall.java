@@ -19,7 +19,7 @@ public class Mall {
     @Size(min = 2, max = 100, message = "City must be between 2 and 100 characters")
     private String city;
     @OneToMany(fetch = FetchType.EAGER)
-    @JoinColumn(name = "mall_id")
+    @JoinColumn(name = "mall_id", insertable = false, updatable = false)
     private List<Floor> floors = new ArrayList<>();
 
     @NotBlank(message = "Street is required")

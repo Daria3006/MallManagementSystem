@@ -23,11 +23,17 @@ public class Floor {
     @OneToMany(fetch = FetchType.EAGER)
     @JoinColumn(name = "floor_id", insertable = false, updatable = false)
     private List<ElectricalAsset> electricals = new ArrayList<>();
+    @Column(name = "mall_id")
+    private String mallId;
 
     public Floor() {
     }
 
     public Floor(String id, int number, List<Shop> shops, List<MaintenanceTask> tasks, List<ElectricalAsset> electricals) {
+        this(id, number, shops, tasks, electricals, null);
+    }
+
+    public Floor(String id, int number, List<Shop> shops, List<MaintenanceTask> tasks, List<ElectricalAsset> electricals, String mallId) {
         this.id = id;
         this.number = number;
         if (shops != null) {
@@ -39,6 +45,7 @@ public class Floor {
         if (electricals != null) {
             this.electricals = electricals;
         }
+        this.mallId = mallId;
     }
 
     public String getId() {
@@ -87,11 +94,20 @@ public class Floor {
         }
     }
 
+    public String getMallId() {
+        return mallId;
+    }
+
+    public void setMallId(String mallId) {
+        this.mallId = mallId;
+    }
+
     @Override
     public String toString() {
         return "Floor{" +
                 "id='" + id + '\'' +
                 ", number=" + number +
+                ", mallId='" + mallId + '\'' +
                 ", shops=" + shops +
                 ", tasks=" + tasks +
                 ", electricals=" + electricals +

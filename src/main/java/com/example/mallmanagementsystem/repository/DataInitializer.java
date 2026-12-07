@@ -57,7 +57,7 @@ public class DataInitializer implements CommandLineRunner {
         List<Floor> floors = new ArrayList<>();
         for (int i = 1; i <= 10; i++) {
             floors.add(floorRepo.save(new Floor(String.valueOf(i), i - 1,
-                    new ArrayList<>(), new ArrayList<>(), new ArrayList<>())));
+                    new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), mall.getId())));
         }
         mall.setFloors(floors);
         mallRepo.update(mall);

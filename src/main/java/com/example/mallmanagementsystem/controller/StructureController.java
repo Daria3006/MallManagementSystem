@@ -115,10 +115,18 @@ public class StructureController {
         return "Floor/details";
     }
 
+    private String getExistingMallId() {
+        List<Mall> malls = structureService.getAllMalls();
+        if (malls.isEmpty()) {
+            return null;
+        }
+        return malls.get(0).getId();
+    }
+
     @GetMapping("/floors/new")
     public String newFloor(Model model) {
         String newId = structureService.getFloorNewId();
-        model.addAttribute("floor", new Floor(newId, 0, new ArrayList<>(), new ArrayList<>(), new ArrayList<>()));
+        model.addAttribute("floor", new Floor(newId, 0, new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), getExistingMallId()));
         model.addAttribute("isEdit", false);
         return "Floor/form";
     }
@@ -130,6 +138,7 @@ public class StructureController {
             return "Floor/form";
         }
         try {
+            floor.setMallId(getExistingMallId());
             structureService.saveFloor(floor);
         } catch (RuntimeException e) {
             result.reject("businessError", e.getMessage());
@@ -155,6 +164,10 @@ public class StructureController {
             return "Floor/form";
         }
         try {
+            String mallId = getExistingMallId();
+            if (mallId != null) {
+                floor.setMallId(mallId);
+            }
             structureService.updateFloor(floor);
         } catch (RuntimeException e) {
             result.reject("businessError", e.getMessage());
