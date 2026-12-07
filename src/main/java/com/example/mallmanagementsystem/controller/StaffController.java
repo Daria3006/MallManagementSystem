@@ -123,7 +123,7 @@ public class StaffController {
             staffService.saveMaintenanceStaff(maintenanceStaff);
         } catch (RuntimeException e) {
             result.reject("businessError", e.getMessage());
-            model.addAttribute("isEdit", true);
+            model.addAttribute("isEdit", false);
             return "MaintenanceStaff/form";
         }
         return "redirect:/staff/maintenanceStaff";
@@ -201,7 +201,7 @@ public class StaffController {
         } catch (RuntimeException e) {
             result.reject("businessError", e.getMessage());
             model.addAttribute("maintenanceStaffIds", staffService.getAllMaintenanceStaffIds());
-            model.addAttribute("isEdit", true);
+            model.addAttribute("isEdit", false);
             return "StaffAssignment/form";
         }
         return "redirect:/staff/staffAssignments";
