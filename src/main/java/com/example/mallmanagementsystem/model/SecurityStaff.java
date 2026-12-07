@@ -9,7 +9,6 @@ import jakarta.validation.constraints.Positive;
 @Entity
 public class SecurityStaff extends Staff {
     @NotBlank(message = "BadgeNo is required")
-    @Positive(message = "BadgeNo must pe positive")
     private String badgeNo;
 
     public SecurityStaff() {
