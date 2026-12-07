@@ -161,7 +161,7 @@ public class MaintenanceController {
             electricalAssetFloorService.saveElectricalAsset(electricalAsset);
         } catch (RuntimeException e) {
             result.reject("businessError", e.getMessage());
-            model.addAttribute("isEdit", true);
+            model.addAttribute("isEdit", false);
             model.addAttribute("floorIds", electricalAssetFloorService.getAllFloorIds());
             return "ElectricalAsset/form";
         }
