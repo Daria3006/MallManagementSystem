@@ -5,8 +5,10 @@ import com.example.mallmanagementsystem.repository.BaseRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 
 @Service
 public class StaffService {
@@ -56,10 +58,28 @@ public class StaffService {
         }
     }
 
+    private boolean staffIdExists(String id) {
+        if (id == null || id.isBlank()) {
+            return false;
+        }
+        return securityStaffRepository.findById(id) != null
+                || maintenanceStaffRepository.findById(id) != null;
+    }
+
+    private String getNewSharedStaffId() {
+        Set<String> existingIds = new HashSet<>(securityStaffRepository.getAllIds());
+        existingIds.addAll(maintenanceStaffRepository.getAllIds());
+        int newId = 1;
+        while (existingIds.contains(String.valueOf(newId))) {
+            newId++;
+        }
+        return String.valueOf(newId);
+    }
+
     public SecurityStaff saveSecurityStaff(SecurityStaff securityStaff) {
         validateBadgeNumberUnique(securityStaff);
-        if (securityStaff.getId() != null && securityStaffRepository.findById(securityStaff.getId()) != null) {
-            throw new RuntimeException("SecurityStaff with ID " + securityStaff.getId() + " already exists.");
+        if (staffIdExists(securityStaff.getId())) {
+            throw new RuntimeException("Staff with ID " + securityStaff.getId() + " already exists.");
         }
         return securityStaffRepository.save(securityStaff);
     }
@@ -93,7 +113,7 @@ public class StaffService {
     }
 
     public String getNewSecurityStaffId() {
-        return securityStaffRepository.getNewId();
+        return getNewSharedStaffId();
     }
 
     public List<String> getAllSecurityStaffIds() {
@@ -104,8 +124,8 @@ public class StaffService {
         if (maintenanceStaff == null) {
             throw new IllegalArgumentException("MaintenanceStaff must not be null.");
         }
-        if (maintenanceStaff.getId() != null && maintenanceStaffRepository.findById(maintenanceStaff.getId()) != null) {
-            throw new RuntimeException("MaintenanceStaff with ID " + maintenanceStaff.getId() + " already exists.");
+        if (staffIdExists(maintenanceStaff.getId())) {
+            throw new RuntimeException("Staff with ID " + maintenanceStaff.getId() + " already exists.");
         }
         if (maintenanceStaff.getAssignments() == null) {
             maintenanceStaff.setAssignments(new ArrayList<>());
@@ -150,7 +170,7 @@ public class StaffService {
     }
 
     public String getNewId() {
-        return maintenanceStaffRepository.getNewId();
+        return getNewSharedStaffId();
     }
 
     public List<String> getAllMaintenanceStaffIds() {
