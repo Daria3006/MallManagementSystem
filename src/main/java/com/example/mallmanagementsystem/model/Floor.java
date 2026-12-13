@@ -2,6 +2,8 @@ package com.example.mallmanagementsystem.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
+import org.hibernate.annotations.Fetch;
+import org.hibernate.annotations.FetchMode;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -15,12 +17,15 @@ public class Floor {
     @PositiveOrZero(message = "Floor number must be 0 or greater")
     private int number;
     @OneToMany(fetch = FetchType.EAGER)
+    @Fetch(FetchMode.SUBSELECT)
     @JoinColumn(name = "floor_id", insertable = false, updatable = false)
     private List<Shop> shops = new ArrayList<>();
     @OneToMany(fetch = FetchType.EAGER)
+    @Fetch(FetchMode.SUBSELECT)
     @JoinColumn(name = "floor_id", insertable = false, updatable = false)
     private List<MaintenanceTask> tasks = new ArrayList<>();
     @OneToMany(fetch = FetchType.EAGER)
+    @Fetch(FetchMode.SUBSELECT)
     @JoinColumn(name = "floor_id", insertable = false, updatable = false)
     private List<ElectricalAsset> electricals = new ArrayList<>();
     @Column(name = "mall_id")
