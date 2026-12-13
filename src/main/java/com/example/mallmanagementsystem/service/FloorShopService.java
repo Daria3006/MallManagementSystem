@@ -30,9 +30,15 @@ public class FloorShopService {
 
     public void deleteShop(String id) {
         Shop shop = salesService.findShopById(id);
-        if (salesService.isShopUsed(id)) {
-            throw new RuntimeException("Cannot delete: Shop with ID " + id + " is used.");
+
+        List<String> purchaseIds = salesService.findAllPurchases().stream()
+                .filter(p -> id.equals(p.getShopId()))
+                .map(Purchase::getId)
+                .toList();
+        for (String purchaseId : purchaseIds) {
+            salesService.deletePurchase(purchaseId);
         }
+
         structureService.deleteShopFromFloor(id, shop.getFloorId());
         salesService.deleteShop(id);
     }
@@ -68,5 +74,19 @@ public class FloorShopService {
         salesService.deletePurchase(id);
         Shop updatedShop = salesService.findShopById(shopId);
         structureService.addShopToFloor(updatedShop);
+    }
+
+    public void deleteCustomer(String id) {
+        salesService.findCustomerById(id);
+
+        List<String> purchaseIds = salesService.findAllPurchases().stream()
+                .filter(p -> id.equals(p.getCustomerId()))
+                .map(Purchase::getId)
+                .toList();
+        for (String purchaseId : purchaseIds) {
+            deletePurchase(purchaseId);
+        }
+
+        salesService.deleteCustomer(id);
     }
 }
