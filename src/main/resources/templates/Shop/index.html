@@ -145,8 +145,12 @@
                 <a th:href="@{'/sales/shops/' + ${shop.id} + '/edit'}">
                     <button type="button">Edit</button>
                 </a>
-                <form th:action="@{'/sales/shops/' + ${shop.id} + '/delete'}" method="post" style="margin: 0;">
-                    <button type="submit">Delete</button>
+                <form th:action="@{'/sales/shops/' + ${shop.id} + '/delete'}"
+                      method="post"
+                      style="margin: 0;"
+                      th:data-count="${shop.purchases != null ? #lists.size(shop.purchases) : 0}"
+                      onsubmit="const c = Number(this.dataset.count); return c === 0 || confirm('This Shop has ' + c + ' purchase(s) that will also be deleted. Are you sure?');">
+                    <button class="btn btn-danger" type="submit">Delete</button>
                 </form>
             </div>
         </td>

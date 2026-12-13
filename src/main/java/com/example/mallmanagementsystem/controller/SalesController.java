@@ -360,8 +360,8 @@ public class SalesController {
     @PostMapping("/customers/{id}/delete")
     public String deleteCustomer(@PathVariable String id, RedirectAttributes redirectAttributes) {
         try {
-            salesService.deleteCustomer(id);
-            redirectAttributes.addFlashAttribute("successMessage", "Customer deleted successfully.");
+            floorShopService.deleteCustomer(id);
+            redirectAttributes.addFlashAttribute("successMessage", "Customer and associated purchases deleted successfully.");
         } catch (RuntimeException e) {
             redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
         }
