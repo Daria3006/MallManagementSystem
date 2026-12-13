@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 @Service
 public class MaintenanceService {
@@ -67,13 +68,9 @@ public class MaintenanceService {
         return maintenanceTaskRepository.getNewId();
     }
 
-    public List<String> getMaintenanceTaskAllIds() {
-        return maintenanceTaskRepository.getAllIds();
-    }
-
     private static final Map<String, Comparator<MaintenanceTask>> MAINTENANCE_TASK_SORT = Map.of(
             "id", Comparator.comparing(MaintenanceTask::getId, QueryHelper::compareIds),
-            "description", Comparator.comparing(MaintenanceTask::getDescription),
+            "description", Comparator.comparing((MaintenanceTask t) -> Objects.toString(t.getDescription(), ""), String.CASE_INSENSITIVE_ORDER),
             "floorId", Comparator.comparing(MaintenanceTask::getFloorId, QueryHelper::compareIds),
             "status", Comparator.comparing((MaintenanceTask m) -> m.getStatus() != null ? m.getStatus().name() : ""),
             "assignmentId", Comparator.comparing(MaintenanceTask::getAssignmentId, QueryHelper::compareIds)
@@ -83,7 +80,7 @@ public class MaintenanceService {
         return QueryHelper.filterAndSort(
                 maintenanceTaskRepository.findAll(),
                 maintenanceTask -> QueryHelper.containsIgnoreCase(maintenanceTask.getDescription(), description)
-                        && QueryHelper.inRange(Integer.parseInt(maintenanceTask.getFloorId()), minFloorId, null)
+                        && QueryHelper.inRange(maintenanceTask.getFloorId(), minFloorId, null)
                         && (status == null || maintenanceTask.getStatus() == status),
                 MAINTENANCE_TASK_SORT,
                 sortBy,
@@ -154,7 +151,7 @@ public class MaintenanceService {
     public List<ElectricalAsset> findElectricalAsset(Integer minFloorId, ElectricalAssetType type, ElectricalAssetStatus status, String sortBy, String sortDir) {
         return QueryHelper.filterAndSort(
                 electricalAssetRepository.findAll(),
-                electricalAsset -> QueryHelper.inRange(Integer.parseInt(electricalAsset.getFloorId()), minFloorId, null)
+                electricalAsset -> QueryHelper.inRange(electricalAsset.getFloorId(), minFloorId, null)
                         && (type == null || electricalAsset.getType() == type)
                         && (status == null || electricalAsset.getStatus() == status),
                 ELECTRICAL_ASSET_SORT,

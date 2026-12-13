@@ -37,6 +37,20 @@ public final class QueryHelper {
         return true;
     }
 
+    public static boolean inRange(String numericValue, Integer min, Integer max) {
+        if (min == null && max == null) {
+            return true;
+        }
+        if (numericValue == null || numericValue.isBlank()) {
+            return false;
+        }
+        try {
+            return inRange(Integer.parseInt(numericValue.trim()), min, max);
+        } catch (NumberFormatException e) {
+            return false;
+        }
+    }
+
     public static int listSize(List<?> list) {
         return list != null ? list.size() : 0;
     }

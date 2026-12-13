@@ -1,7 +1,6 @@
 package com.example.mallmanagementsystem.service;
 
 import com.example.mallmanagementsystem.model.MaintenanceTask;
-import com.example.mallmanagementsystem.model.Purchase;
 import com.example.mallmanagementsystem.model.StaffAssignment;
 import org.springframework.stereotype.Service;
 
