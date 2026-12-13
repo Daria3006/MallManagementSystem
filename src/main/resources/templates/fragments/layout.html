@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<body>
+
+<nav th:fragment="navbar(active)" class="navbar">
+    <a class="brand" th:href="@{/}">Mall Management</a>
+    <a class="nav-link" th:classappend="${active == 'home'} ? ' active'" th:href="@{/}">Home</a>
+    <a class="nav-link" th:classappend="${active == 'malls'} ? ' active'" th:href="@{/structure/malls}">Malls</a>
+    <a class="nav-link" th:classappend="${active == 'floors'} ? ' active'" th:href="@{/structure/floors}">Floors</a>
+    <a class="nav-link" th:classappend="${active == 'shops'} ? ' active'" th:href="@{/sales/shops}">Shops</a>
+    <a class="nav-link" th:classappend="${active == 'customers'} ? ' active'" th:href="@{/sales/customers}">Customers</a>
+    <a class="nav-link" th:classappend="${active == 'purchases'} ? ' active'" th:href="@{/sales/purchases}">Purchases</a>
+    <a class="nav-link" th:classappend="${active == 'tasks'} ? ' active'" th:href="@{/maintenance/maintenanceTasks}">Tasks</a>
+    <a class="nav-link" th:classappend="${active == 'assets'} ? ' active'" th:href="@{/maintenance/electricalAssets}">Electrical Assets</a>
+    <a class="nav-link" th:classappend="${active == 'security'} ? ' active'" th:href="@{/staff/securityStaff}">Security Staff</a>
+    <a class="nav-link" th:classappend="${active == 'maintStaff'} ? ' active'" th:href="@{/staff/maintenanceStaff}">Maint. Staff</a>
+    <a class="nav-link" th:classappend="${active == 'assignments'} ? ' active'" th:href="@{/staff/staffAssignments}">Assignments</a>
+</nav>
+
+<div th:fragment="alerts">
+    <div th:if="${successMessage != null}" class="success-message" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage != null}" class="error-message" th:text="${errorMessage}"></div>
+</div>
+
+</body>
+</html>

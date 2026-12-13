@@ -3,20 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <title>Floor Details</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
     <style>
-        body { margin: 20px; }
-        .card { border: 1px solid #ddd; padding: 16px; border-radius: 6px; max-width: 600px; background: #f9f9f9; }
+        .card { max-width: 600px; }
+        .card h2 { font-size: 18px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
         .card p { margin: 8px 0; }
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; margin-bottom: 25px; }
-        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
-        th { background-color: #f2f2f2; }
-        .actions { display: flex; gap: 10px; margin-top: 20px; }
+        table { margin-top: 10px; margin-bottom: 20px; }
+        .actions { margin-top: 20px; }
     </style>
 </head>
 <body>
+<div th:replace="~{fragments/layout :: navbar('floors')}"></div>
+<div class="container">
 <h1>Floor Details</h1>
 
 <div class="card">
+    <h2>Floor Information</h2>
     <p><strong>ID:</strong> <span th:text="${floor.id}">1</span></p>
     <p><strong>Floor Number:</strong> <span th:text="${floor.number}">1</span></p>
 </div>
@@ -92,9 +94,13 @@
     <a th:href="@{'/structure/floors/' + ${floor.id} + '/edit'}">
         <button type="button">Edit</button>
     </a>
+    <form th:action="@{'/structure/floors/' + ${floor.id} + '/delete'}" method="post" style="margin: 0;">
+        <button type="submit">Delete</button>
+    </form>
     <a th:href="@{/structure/floors}">
         <button type="button">Back to List</button>
     </a>
+</div>
 </div>
 </body>
 </html>

@@ -3,26 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <title th:text="${isEdit} ? 'Edit Mall' : 'Create New Mall'">Mall Form</title>
-    <style>
-        body { margin: 20px; }
-        .form-group { margin-bottom: 15px; }
-        label { display: block; margin-bottom: 5px; font-weight: bold; }
-        input[type="text"], input[type="number"] { width: 300px; padding: 6px; }
-        .field-error { color: #D8000C; font-size: 0.9em; display: block; margin-top: 4px; }
-        .error-message {
-            color: #D8000C;
-            background-color: #FFBABA;
-            border: 1px solid #D8000C;
-            padding: 10px;
-            margin-bottom: 15px;
-            border-radius: 4px;
-            max-width: 320px;
-        }
-    </style>
+    <link rel="stylesheet" th:href="@{/style.css}">
 </head>
 <body>
+<div class="container">
 <h1 th:text="${isEdit} ? 'Edit Mall' : 'Create New Mall'">Mall Form</h1>
 
+<div class="card" style="max-width: 460px;">
 <form th:action="${isEdit} ? @{'/structure/malls/' + ${mall.id} + '/edit'} : @{/structure/malls}"
       th:object="${mall}" method="post" novalidate>
 
@@ -60,8 +47,12 @@
         <span class="field-error" th:if="${#fields.hasErrors('number')}" th:errors="*{number}"></span>
     </div>
 
-    <button type="submit" th:text="${isEdit} ? 'Update Mall' : 'Save Mall'">Save Mall</button>
-    <a th:href="@{/structure/malls}">Cancel</a>
+    <div class="actions">
+        <button type="submit" th:text="${isEdit} ? 'Update Mall' : 'Save Mall'">Save Mall</button>
+        <a class="btn" th:href="@{/structure/malls}">Cancel</a>
+    </div>
 </form>
+</div>
+</div>
 </body>
 </html>

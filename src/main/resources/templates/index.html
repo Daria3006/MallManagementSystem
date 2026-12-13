@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mall Management System</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: navbar('home')}"></div>
+
+<div class="container">
+    <div class="hero">
+        <h1>Mall Management System</h1>
+        <p>Central operations portal for mall structure, retail sales, facility maintenance, and staff scheduling.</p>
+        <div class="profile-badge">
+            Storage Mode: <span th:text="${activeProfile}">memory</span>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Building &amp; Structure</h3>
+            <p class="module-desc">Manage mall property information, floor levels, and tenant distribution per floor.</p>
+            <div class="actions">
+                <a class="btn btn-primary" th:href="@{/structure/malls}">Malls</a>
+                <a class="btn btn-primary" th:href="@{/structure/floors}">Floors</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Retail &amp; Sales</h3>
+            <p class="module-desc">Oversee retail shops, registered customers, and purchase transactions across the mall.</p>
+            <div class="actions">
+                <a class="btn btn-primary" th:href="@{/sales/shops}">Shops</a>
+                <a class="btn btn-primary" th:href="@{/sales/customers}">Customers</a>
+                <a class="btn btn-primary" th:href="@{/sales/purchases}">Purchases</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Facility Maintenance</h3>
+            <p class="module-desc">Track electrical assets (lifts, AC, escalators, lighting) and active maintenance tasks.</p>
+            <div class="actions">
+                <a class="btn btn-primary" th:href="@{/maintenance/maintenanceTasks}">Tasks</a>
+                <a class="btn btn-primary" th:href="@{/maintenance/electricalAssets}">Electrical Assets</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Personnel &amp; Shifts</h3>
+            <p class="module-desc">Coordinate security guards, maintenance technicians, and daily shift assignments.</p>
+            <div class="actions">
+                <a class="btn btn-primary" th:href="@{/staff/securityStaff}">Security Staff</a>
+                <a class="btn btn-primary" th:href="@{/staff/maintenanceStaff}">Maint. Staff</a>
+                <a class="btn btn-primary" th:href="@{/staff/staffAssignments}">Assignments</a>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

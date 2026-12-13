@@ -3,18 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <title>Customer Details</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
     <style>
-        body { margin: 20px; }
-        .card { border: 1px solid #ddd; padding: 16px; border-radius: 6px; max-width: 500px; background: #f9f9f9; }
-        .card h2 { margin-top: 0; font-size: 18px; border-bottom: 1px solid #ddd; padding-bottom: 8px; }
+        .card { max-width: 600px; }
+        .card h2 { font-size: 18px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
         .card p { margin: 8px 0; }
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; margin-bottom: 25px; }
-        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
-        th { background-color: #f2f2f2; }
-        .actions { display: flex; gap: 10px; margin-top: 20px; }
+        table { margin-top: 10px; margin-bottom: 25px; }
+        .actions { margin-top: 20px; }
     </style>
 </head>
 <body>
+<div th:replace="~{fragments/layout :: navbar('customers')}"></div>
+<div class="container">
 <h1>Customer Details</h1>
 
 <div class="card">
@@ -62,6 +62,7 @@
     <a th:href="@{/sales/customers}">
         <button type="button">Back to List</button>
     </a>
+</div>
 </div>
 </body>
 </html>

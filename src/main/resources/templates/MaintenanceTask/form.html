@@ -3,26 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <title th:text="${isEdit} ? 'Edit MaintenanceTask' : 'Create New MaintenanceTask'">MaintenanceTask Form</title>
-    <style>
-        body {  margin: 20px; }
-        .form-group { margin-bottom: 15px; }
-        label { display: block; margin-bottom: 5px; font-weight: bold; }
-        input[type="text"], input[type="number"] { width: 300px; padding: 6px; }
-        .field-error { color: #D8000C; font-size: 0.9em; display: block; margin-top: 4px; }
-        .error-message {
-            color: #D8000C;
-            background-color: #FFBABA;
-            border: 1px solid #D8000C;
-            padding: 10px;
-            margin-bottom: 15px;
-            border-radius: 4px;
-            max-width: 320px;
-        }
-    </style>
+    <link rel="stylesheet" th:href="@{/style.css}">
 </head>
 <body>
+<div class="container">
 <h1 th:text="${isEdit} ? 'Update MaintenanceTask' : 'Create MaintenanceTask'"></h1>
 
+<div class="card" style="max-width: 460px;">
 <form th:action="${isEdit} ? @{'/maintenance/maintenanceTasks/' + ${maintenanceTask.id} + '/edit'} : @{/maintenance/maintenanceTasks}" th:object="${maintenanceTask}" method="post" novalidate>
 
     <div th:if="${#fields.hasGlobalErrors()}" class="error-message">
@@ -59,7 +46,7 @@
         <span class="field-error" th:if="${#fields.hasErrors('assignmentId')}" th:errors="*{assignmentId}"></span>
     </div>
 
-    <div th:if="${#lists.isEmpty(staffAssignmentsIds)}" class="text-danger">
+    <div th:if="${#lists.isEmpty(staffAssignmentsIds)}" class="error-message">
         No StaffAssignment available. You cannot create this object.
     </div>
 
@@ -71,12 +58,16 @@
         <span class="field-error" th:if="${#fields.hasErrors('floorId')}" th:errors="*{floorId}"></span>
     </div>
 
-    <div th:if="${#lists.isEmpty(floorIds)}" class="text-danger">
+    <div th:if="${#lists.isEmpty(floorIds)}" class="error-message">
         No Floor available. You cannot create this object.
     </div>
 
-    <button type="submit" th:disabled="${#lists.isEmpty(staffAssignmentsIds) or #lists.isEmpty(floorIds)}">Submit</button>
-    <a th:href="@{/maintenance/maintenanceTasks}">Cancel</a>
+    <div class="actions">
+        <button type="submit" th:disabled="${#lists.isEmpty(staffAssignmentsIds) or #lists.isEmpty(floorIds)}">Submit</button>
+        <a class="btn" th:href="@{/maintenance/maintenanceTasks}">Cancel</a>
+    </div>
 </form>
+</div>
+</div>
 </body>
 </html>
