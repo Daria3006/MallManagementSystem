@@ -37,6 +37,10 @@ public final class QueryHelper {
         return true;
     }
 
+    public static int listSize(List<?> list) {
+        return list != null ? list.size() : 0;
+    }
+
     public static int compareIds(String a, String b) {
         if (a == null && b == null) return 0;
         if (a == null) return -1;

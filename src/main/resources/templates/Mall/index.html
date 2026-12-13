@@ -4,12 +4,27 @@
     <meta charset="UTF-8">
     <title>Malls</title>
     <style>
-        body { margin: 20px; }
+        body { margin: 20px; font-family: sans-serif; }
         table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; vertical-align: middle; }
         th { background-color: #f2f2f2; }
-        .actions { display: flex; gap: 10px; }
-        .compact-list { margin: 0; padding-left: 18px; }
+        th a { color: inherit; text-decoration: none; }
+        th a:hover { text-decoration: underline; }
+        .actions { display: flex; gap: 8px; align-items: center; }
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: flex-end;
+            margin-top: 15px;
+            padding: 12px;
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .filter-field label { display: block; font-size: 0.85em; font-weight: bold; margin-bottom: 4px; }
+        .filter-field input { padding: 6px; }
+        .filter-bar button { padding: 6px 12px; cursor: pointer; }
         .error-message {
             color: #D8000C;
             background-color: #FFBABA;
@@ -18,27 +33,83 @@
             margin: 15px 0;
             border-radius: 4px;
         }
+        .success-message {
+            color: #155724;
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            padding: 10px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
     </style>
 </head>
 <body>
 <h1>Malls</h1>
-<a th:if="${#lists.isEmpty(malls)}" th:href="@{/structure/malls/new}">
+
+<a th:if="${#lists.isEmpty(malls) and #strings.isEmpty(name) and #strings.isEmpty(city)}"
+   th:href="@{/structure/malls/new}">
     <button type="button">Create New Mall</button>
 </a>
 
+<div th:if="${successMessage != null}" class="success-message">
+    <span th:text="${successMessage}"></span>
+</div>
 <div th:if="${errorMessage != null}" class="error-message">
     <span th:text="${errorMessage}"></span>
 </div>
 
+<form class="filter-bar" method="get" th:action="@{/structure/malls}">
+    <input type="hidden" name="sortBy" th:value="${sortBy}"/>
+    <input type="hidden" name="sortDir" th:value="${sortDir}"/>
+
+    <div class="filter-field">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" th:value="${name}" placeholder="Search name..."/>
+    </div>
+    <div class="filter-field">
+        <label for="city">City</label>
+        <input type="text" id="city" name="city" th:value="${city}" placeholder="Search city..."/>
+    </div>
+
+    <button type="submit">Filter</button>
+    <a th:href="@{/structure/malls(sortBy=${sortBy}, sortDir=${sortDir})}">
+        <button type="button">Reset</button>
+    </a>
+</form>
+
 <table>
     <thead>
     <tr>
-        <th>ID</th>
-        <th>Name</th>
-        <th>City</th>
-        <th>Street</th>
-        <th>Number</th>
-        <th>Floors</th>
+        <th>
+            <a th:href="@{/structure/malls(name=${name}, city=${city}, sortBy='id', sortDir=${sortBy == 'id' and sortDir == 'asc' ? 'desc' : 'asc'})}">
+                ID <span th:if="${sortBy == 'id'}" th:text="${sortDir == 'asc' ? '▲' : '▼'}"></span>
+            </a>
+        </th>
+        <th>
+            <a th:href="@{/structure/malls(name=${name}, city=${city}, sortBy='name', sortDir=${sortBy == 'name' and sortDir == 'asc' ? 'desc' : 'asc'})}">
+                Name <span th:if="${sortBy == 'name'}" th:text="${sortDir == 'asc' ? '▲' : '▼'}"></span>
+            </a>
+        </th>
+        <th>
+            <a th:href="@{/structure/malls(name=${name}, city=${city}, sortBy='city', sortDir=${sortBy == 'city' and sortDir == 'asc' ? 'desc' : 'asc'})}">
+                City <span th:if="${sortBy == 'city'}" th:text="${sortDir == 'asc' ? '▲' : '▼'}"></span>
+            </a>
+        </th>
+        <th>
+            <a th:href="@{/structure/malls(name=${name}, city=${city}, sortBy='street', sortDir=${sortBy == 'street' and sortDir == 'asc' ? 'desc' : 'asc'})}">
+                Street <span th:if="${sortBy == 'street'}" th:text="${sortDir == 'asc' ? '▲' : '▼'}"></span>
+            </a>
+        </th>
+        <th>
+            <a th:href="@{/structure/malls(name=${name}, city=${city}, sortBy='number', sortDir=${sortBy == 'number' and sortDir == 'asc' ? 'desc' : 'asc'})}">
+                Number <span th:if="${sortBy == 'number'}" th:text="${sortDir == 'asc' ? '▲' : '▼'}"></span>
+            </a>
+        </th>
+        <th>
+            <a th:href="@{/structure/malls(name=${name}, city=${city}, sortBy='floorsCount', sortDir=${sortBy == 'floorsCount' and sortDir == 'asc' ? 'desc' : 'asc'})}">
+                Floors <span th:if="${sortBy == 'floorsCount'}" th:text="${sortDir == 'asc' ? '▲' : '▼'}"></span>
+            </a>
+        </th>
         <th>Actions</th>
     </tr>
     </thead>
@@ -50,16 +121,18 @@
         <td th:text="${mall.street}">Street</td>
         <td th:text="${mall.number}">Number</td>
         <td th:text="${mall.floors != null ? #lists.size(mall.floors) : 0}">0</td>
-        <td class="actions">
-            <a th:href="@{'/structure/malls/' + ${mall.id} + '/details'}">
-                <button type="button">Details</button>
-            </a>
-            <a th:href="@{'/structure/malls/' + ${mall.id} + '/edit'}">
-                <button type="button">Edit</button>
-            </a>
-            <form th:action="@{'/structure/malls/' + ${mall.id} + '/delete'}" method="post" style="margin: 0;">
-                <button type="submit">Delete</button>
-            </form>
+        <td>
+            <div class="actions">
+                <a th:href="@{'/structure/malls/' + ${mall.id} + '/details'}">
+                    <button type="button">Details</button>
+                </a>
+                <a th:href="@{'/structure/malls/' + ${mall.id} + '/edit'}">
+                    <button type="button">Edit</button>
+                </a>
+                <form th:action="@{'/structure/malls/' + ${mall.id} + '/delete'}" method="post" style="margin: 0;">
+                    <button type="submit">Delete</button>
+                </form>
+            </div>
         </td>
     </tr>
     <tr th:if="${#lists.isEmpty(malls)}">

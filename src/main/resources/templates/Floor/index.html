@@ -4,12 +4,27 @@
     <meta charset="UTF-8">
     <title>Floors</title>
     <style>
-        body { margin: 20px; }
+        body { margin: 20px; font-family: sans-serif; }
         table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; vertical-align: top; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; vertical-align: middle; }
         th { background-color: #f2f2f2; }
-        .actions { display: flex; gap: 10px; }
-        .compact-list { margin: 0; padding-left: 18px; }
+        th a { color: inherit; text-decoration: none; }
+        th a:hover { text-decoration: underline; }
+        .actions { display: flex; gap: 8px; align-items: center; }
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: flex-end;
+            margin-top: 15px;
+            padding: 12px;
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .filter-field label { display: block; font-size: 0.85em; font-weight: bold; margin-bottom: 4px; }
+        .filter-field input { padding: 6px; width: 130px; }
+        .filter-bar button { padding: 6px 12px; cursor: pointer; }
         .error-message {
             color: #D8000C;
             background-color: #FFBABA;
@@ -18,23 +33,81 @@
             margin: 15px 0;
             border-radius: 4px;
         }
+        .success-message {
+            color: #155724;
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            padding: 10px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
     </style>
 </head>
 <body>
 <h1>Floors</h1>
+
 <a th:href="@{/structure/floors/new}">
     <button type="button">Create New Floor</button>
 </a>
 
+<div th:if="${successMessage != null}" class="success-message">
+    <span th:text="${successMessage}"></span>
+</div>
 <div th:if="${errorMessage != null}" class="error-message">
     <span th:text="${errorMessage}"></span>
 </div>
 
+<form class="filter-bar" method="get" th:action="@{/structure/floors}">
+    <input type="hidden" name="sortBy" th:value="${sortBy}"/>
+    <input type="hidden" name="sortDir" th:value="${sortDir}"/>
+
+    <div class="filter-field">
+        <label for="minNumber">Min Floor No.</label>
+        <input type="number" id="minNumber" name="minNumber" th:value="${minNumber}" min="0"/>
+    </div>
+    <div class="filter-field">
+        <label for="maxNumber">Max Floor No.</label>
+        <input type="number" id="maxNumber" name="maxNumber" th:value="${maxNumber}" min="0"/>
+    </div>
+    <div class="filter-field">
+        <label for="minShops">Min Shops</label>
+        <input type="number" id="minShops" name="minShops" th:value="${minShops}" min="0"/>
+    </div>
+
+    <button type="submit">Filter</button>
+    <a th:href="@{/structure/floors(sortBy=${sortBy}, sortDir=${sortDir})}">
+        <button type="button">Reset</button>
+    </a>
+</form>
+
 <table>
     <thead>
     <tr>
-        <th>ID</th>
-        <th>Floor Number</th>
+        <th>
+            <a th:href="@{/structure/floors(minNumber=${minNumber}, maxNumber=${maxNumber}, minShops=${minShops}, sortBy='id', sortDir=${sortBy == 'id' and sortDir == 'asc' ? 'desc' : 'asc'})}">
+                ID <span th:if="${sortBy == 'id'}" th:text="${sortDir == 'asc' ? '▲' : '▼'}"></span>
+            </a>
+        </th>
+        <th>
+            <a th:href="@{/structure/floors(minNumber=${minNumber}, maxNumber=${maxNumber}, minShops=${minShops}, sortBy='number', sortDir=${sortBy == 'number' and sortDir == 'asc' ? 'desc' : 'asc'})}">
+                Floor Number <span th:if="${sortBy == 'number'}" th:text="${sortDir == 'asc' ? '▲' : '▼'}"></span>
+            </a>
+        </th>
+        <th>
+            <a th:href="@{/structure/floors(minNumber=${minNumber}, maxNumber=${maxNumber}, minShops=${minShops}, sortBy='shopsCount', sortDir=${sortBy == 'shopsCount' and sortDir == 'asc' ? 'desc' : 'asc'})}">
+                Shops <span th:if="${sortBy == 'shopsCount'}" th:text="${sortDir == 'asc' ? '▲' : '▼'}"></span>
+            </a>
+        </th>
+        <th>
+            <a th:href="@{/structure/floors(minNumber=${minNumber}, maxNumber=${maxNumber}, minShops=${minShops}, sortBy='tasksCount', sortDir=${sortBy == 'tasksCount' and sortDir == 'asc' ? 'desc' : 'asc'})}">
+                Tasks <span th:if="${sortBy == 'tasksCount'}" th:text="${sortDir == 'asc' ? '▲' : '▼'}"></span>
+            </a>
+        </th>
+        <th>
+            <a th:href="@{/structure/floors(minNumber=${minNumber}, maxNumber=${maxNumber}, minShops=${minShops}, sortBy='electricalsCount', sortDir=${sortBy == 'electricalsCount' and sortDir == 'asc' ? 'desc' : 'asc'})}">
+                Electrical Assets <span th:if="${sortBy == 'electricalsCount'}" th:text="${sortDir == 'asc' ? '▲' : '▼'}"></span>
+            </a>
+        </th>
         <th>Actions</th>
     </tr>
     </thead>
@@ -42,20 +115,25 @@
     <tr th:each="floor : ${floors}">
         <td th:text="${floor.id}">ID</td>
         <td th:text="${floor.number}">Number</td>
-        <td class="actions">
-            <a th:href="@{'/structure/floors/' + ${floor.id} + '/details'}">
-                <button type="button">Details</button>
-            </a>
-            <a th:href="@{'/structure/floors/' + ${floor.id} + '/edit'}">
-                <button type="button">Edit</button>
-            </a>
-            <form th:action="@{'/structure/floors/' + ${floor.id} + '/delete'}" method="post" style="margin: 0;">
-                <button type="submit">Delete</button>
-            </form>
+        <td th:text="${floor.shops != null ? #lists.size(floor.shops) : 0}">0</td>
+        <td th:text="${floor.tasks != null ? #lists.size(floor.tasks) : 0}">0</td>
+        <td th:text="${floor.electricals != null ? #lists.size(floor.electricals) : 0}">0</td>
+        <td>
+            <div class="actions">
+                <a th:href="@{'/structure/floors/' + ${floor.id} + '/details'}">
+                    <button type="button">Details</button>
+                </a>
+                <a th:href="@{'/structure/floors/' + ${floor.id} + '/edit'}">
+                    <button type="button">Edit</button>
+                </a>
+                <form th:action="@{'/structure/floors/' + ${floor.id} + '/delete'}" method="post" style="margin: 0;">
+                    <button type="submit">Delete</button>
+                </form>
+            </div>
         </td>
     </tr>
     <tr th:if="${#lists.isEmpty(floors)}">
-        <td colspan="3" style="text-align: center;">No Floors found.</td>
+        <td colspan="6" style="text-align: center;">No Floors found.</td>
     </tr>
     </tbody>
 </table>

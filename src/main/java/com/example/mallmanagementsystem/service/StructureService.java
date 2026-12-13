@@ -4,8 +4,7 @@ import com.example.mallmanagementsystem.model.*;
 import com.example.mallmanagementsystem.repository.BaseRepository;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 @Service
 public class StructureService {
@@ -69,6 +68,27 @@ public class StructureService {
             return !mall.getFloors().isEmpty();
         }
         return false;
+    }
+
+    private static final Map<String, Comparator<Mall>> MALL_SORT = Map.of(
+            "id", Comparator.comparing(Mall::getId, QueryHelper::compareIds),
+            "name", Comparator.comparing((Mall m) -> Objects.toString(m.getName(), ""), String.CASE_INSENSITIVE_ORDER),
+            "city", Comparator.comparing((Mall m) -> Objects.toString(m.getCity(), ""), String.CASE_INSENSITIVE_ORDER),
+            "street", Comparator.comparing((Mall m) -> Objects.toString(m.getStreet(), ""), String.CASE_INSENSITIVE_ORDER),
+            "number", Comparator.comparingInt(Mall::getNumber),
+            "floorsCount", Comparator.comparingInt((Mall m) -> QueryHelper.listSize(m.getFloors()))
+    );
+
+    public List<Mall> findMalls(String name, String city, String sortBy, String sortDir) {
+        return QueryHelper.filterAndSort(
+                mallRepository.findAll(),
+                mall -> QueryHelper.containsIgnoreCase(mall.getName(), name)
+                        && QueryHelper.containsIgnoreCase(mall.getCity(), city),
+                MALL_SORT,
+                sortBy,
+                sortDir,
+                "id"
+        );
     }
 
     public Floor saveFloor(Floor floor) {
@@ -178,7 +198,6 @@ public class StructureService {
     }
 
     public void addShopToFloor(Shop shop) {
-        // 1. Scrub this shop ID from ALL floors first (handles floor reassignments)
         for (Floor f : floorRepository.findAll()) {
             if (f.getShops() != null && f.getShops().removeIf(s -> s.getId().equals(shop.getId()))) {
                 floorRepository.update(f);
@@ -280,5 +299,25 @@ public class StructureService {
             return hasShops || hasTasks || hasElectricals;
         }
         return false;
+    }
+
+    private static final Map<String, Comparator<Floor>> FLOOR_SORT = Map.of(
+            "id", Comparator.comparing(Floor::getId, QueryHelper::compareIds),
+            "number", Comparator.comparingInt(Floor::getNumber),
+            "shopsCount", Comparator.comparingInt((Floor f) -> QueryHelper.listSize(f.getShops())),
+            "tasksCount", Comparator.comparingInt((Floor f) -> QueryHelper.listSize(f.getTasks())),
+            "electricalsCount", Comparator.comparingInt((Floor f) -> QueryHelper.listSize(f.getElectricals()))
+    );
+
+    public List<Floor> findFloors(Integer minNumber, Integer maxNumber, Integer minShops, String sortBy, String sortDir) {
+        return QueryHelper.filterAndSort(
+                floorRepository.findAll(),
+                floor -> QueryHelper.inRange(floor.getNumber(), minNumber, maxNumber)
+                        && QueryHelper.inRange(QueryHelper.listSize(floor.getShops()), minShops, null),
+                FLOOR_SORT,
+                sortBy,
+                sortDir,
+                "number"
+        );
     }
 }
