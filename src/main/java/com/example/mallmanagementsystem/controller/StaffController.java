@@ -5,6 +5,7 @@ import com.example.mallmanagementsystem.model.*;
 import com.example.mallmanagementsystem.service.MaintenanceTaskStaffAssignmentService;
 import com.example.mallmanagementsystem.service.StaffService;
 import jakarta.validation.Valid;
+import org.hibernate.validator.constraints.pl.REGON;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -27,7 +28,6 @@ public class StaffController {
 
     @GetMapping("/securityStaff")
     public String getAllSecurityStaff(@RequestParam(required = false) String name, @RequestParam(required = false) Integer minBadgeNo, @RequestParam(required = false) Integer maxBadgeNo, @RequestParam(defaultValue = "id")String sortBy, @RequestParam(defaultValue = "asc") String sortDir,Model model) {
-        List<SecurityStaff> securityStaff = this.staffService.findAllSecurityStaff();
         model.addAttribute("securityStaff", staffService.findSecurityStaff(name, minBadgeNo, maxBadgeNo, sortBy, sortDir));
         model.addAttribute("name", name);
         model.addAttribute("minBadgeNo", minBadgeNo);
@@ -58,7 +58,7 @@ public class StaffController {
             model.addAttribute("isEdit", false);
             return "SecurityStaff/form";
         }
-        redirectAttributes.addFlashAttribute("succesMessage", "SecurityStaff has been saved successfully");
+        redirectAttributes.addFlashAttribute("successMessage", "SecurityStaff has been saved successfully");
         return "redirect:/staff/securityStaff";
     }
 
@@ -90,7 +90,7 @@ public class StaffController {
             model.addAttribute("isEdit", true);
             return "SecurityStaff/form";
         }
-        redirectAttributes.addFlashAttribute("succesMessage", "SecurityStaff has been updated successfully");
+        redirectAttributes.addFlashAttribute("successMessage", "SecurityStaff has been updated successfully");
         return "redirect:/staff/securityStaff";
     }
 
@@ -102,14 +102,19 @@ public class StaffController {
             redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
             return "redirect:/staff/SecurityStaff";
         }
-        redirectAttributes.addFlashAttribute("succesMessage", "SecurityStaff has been deleted successfully");
+        redirectAttributes.addFlashAttribute("successMessage", "SecurityStaff has been deleted successfully");
         return "redirect:/staff/securityStaff";
     }
 
     @GetMapping("/maintenanceStaff")
-    public String getAllMaintenanceStaff(Model model) {
-        List<MaintenanceStaff> maintenanceStaff = this.staffService.findAllMaintenanceStaff();
-        model.addAttribute("maintenanceStaff", maintenanceStaff);
+    public String getAllMaintenanceStaff(@RequestParam(required = false) String name, @RequestParam(required = false) MaintenanceStaffType type, @RequestParam(required = false) Integer minAssignments, @RequestParam(defaultValue = "id") String sortBy, @RequestParam(defaultValue = "asc") String sortDir, Model model) {
+        model.addAttribute("maintenanceStaff", staffService.findMaintenanceStaff(name, type, minAssignments, sortBy, sortDir));
+        model.addAttribute("types", MaintenanceStaffType.values());
+        model.addAttribute("name" , name);
+        model.addAttribute("type", type);
+        model.addAttribute("minAssignments", minAssignments);
+        model.addAttribute("sortBy", sortBy);
+        model.addAttribute("sortDir", sortDir);
         return "MaintenanceStaff/index";
     }
 
@@ -122,7 +127,7 @@ public class StaffController {
     }
 
     @PostMapping("/maintenanceStaff")
-    public String createMaintenanceStaff(@Valid @ModelAttribute MaintenanceStaff maintenanceStaff, BindingResult result, Model model) {
+    public String createMaintenanceStaff(@Valid @ModelAttribute MaintenanceStaff maintenanceStaff, BindingResult result, Model model, RedirectAttributes redirectAttributes) {
         if (result.hasErrors()) {
             model.addAttribute("isEdit", false);
             return "MaintenanceStaff/form";
@@ -134,6 +139,7 @@ public class StaffController {
             model.addAttribute("isEdit", false);
             return "MaintenanceStaff/form";
         }
+        redirectAttributes.addFlashAttribute("successMessage", "MaintenanceStaff has been created successfully");
         return "redirect:/staff/maintenanceStaff";
     }
 
@@ -152,7 +158,7 @@ public class StaffController {
     }
 
     @PostMapping("/maintenanceStaff/{id}/edit")
-    public String updateMaintenanceStaff(@PathVariable String id, @Valid @ModelAttribute MaintenanceStaff maintenanceStaff, BindingResult result, Model model) {
+    public String updateMaintenanceStaff(@PathVariable String id, @Valid @ModelAttribute MaintenanceStaff maintenanceStaff, BindingResult result, Model model, RedirectAttributes redirectAttributes) {
         maintenanceStaff.setId(id);
         if (result.hasErrors()) {
             model.addAttribute("isEdit", true);
@@ -165,6 +171,7 @@ public class StaffController {
             model.addAttribute("isEdit", true);
             return "MaintenanceStaff/form";
         }
+        redirectAttributes.addFlashAttribute("successMessage", "MaintenanceStaff has been updated successfully");
         return "redirect:/staff/maintenanceStaff";
     }
 
@@ -175,6 +182,7 @@ public class StaffController {
         } catch (RuntimeException e) {
             redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
         }
+        redirectAttributes.addFlashAttribute("successMessage", "MaintenanceStaff has been deleted successfully");
         return "redirect:/staff/maintenanceStaff";
     }
 

@@ -200,6 +200,26 @@ public class StaffService {
         return false;
     }
 
+    private static final Map<String, Comparator<MaintenanceStaff>> MAINTENANCE_STAFF_SORT = Map.of(
+            "id", Comparator.comparing(MaintenanceStaff::getId, QueryHelper::compareIds),
+            "name", Comparator.comparing(MaintenanceStaff::getName),
+            "type", Comparator.comparing((MaintenanceStaff m) -> m.getType() != null ? m.getType().name() : ""),
+            "assignmentsCount", Comparator.comparingInt((MaintenanceStaff m) -> QueryHelper.listSize(m.getAssignments()))
+    );
+
+    public List<MaintenanceStaff> findMaintenanceStaff(String name, MaintenanceStaffType type, Integer minAssignments, String sortBy, String sortDir) {
+        return QueryHelper.filterAndSort(
+                maintenanceStaffRepository.findAll(),
+                maintenanceStaff -> QueryHelper.containsIgnoreCase(maintenanceStaff.getName(), name)
+                        && (type == null || maintenanceStaff.getType() == type)
+                        && QueryHelper.inRange(maintenanceStaff.getAssignments().size(), minAssignments, null),
+                MAINTENANCE_STAFF_SORT,
+                sortBy,
+                sortDir,
+                "id"
+        );
+    }
+
     public StaffAssignment saveStaffAssignment(StaffAssignment staffAssignment) {
         if (staffAssignment == null) {
             throw new IllegalArgumentException("StaffAssignment must not be null.");
