@@ -56,37 +56,43 @@ public class DataInitializer implements CommandLineRunner {
 
         List<Floor> floors = new ArrayList<>();
         for (int i = 1; i <= 10; i++) {
-            floors.add(floorRepo.save(new Floor(String.valueOf(i), i - 1,
+            floors.add(floorRepo.save(new Floor(String.valueOf(i), i,
                     new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), mall.getId())));
         }
         mall.setFloors(floors);
         mallRepo.update(mall);
 
+        // Varied distribution: floors have 0..3 shops
+        int[] shopFloorIdx = {0, 0, 0, 1, 1, 2, 2, 3, 4, 5};
         List<Shop> shops = new ArrayList<>();
         for (int i = 1; i <= 10; i++) {
+            Floor f = floors.get(shopFloorIdx[i - 1]);
             Shop shop = shopRepo.save(new Shop(String.valueOf(i), new ArrayList<>(),
-                    40.0 + i * 5, "Owner " + i, "Shop " + i, String.valueOf(i)));
+                    45.0 + i * 25, "Owner " + i, "Shop " + i, f.getId()));
             shops.add(shop);
-            Floor f = floors.get(i - 1);
             f.getShops().add(shop);
             floorRepo.update(f);
         }
 
+        String[] currencies = {"RON", "EUR", "USD", "GBP"};
         List<Customer> customers = new ArrayList<>();
         for (int i = 1; i <= 10; i++) {
             customers.add(customerRepo.save(new Customer(String.valueOf(i), new ArrayList<>(),
-                    "EUR", "Customer " + i, "customer" + i + "@example.com")));
+                    currencies[i % currencies.length], "Customer " + i, "customer" + i + "@example.com")));
         }
 
+        // Varied distribution: customers and shops have 0..3 purchases
+        int[] purchaseCustomerIdx = {0, 0, 0, 1, 1, 2, 3, 4, 5, 6};
+        int[] purchaseShopIdx = {0, 0, 1, 1, 1, 2, 3, 4, 5, 6};
         PaymentMethod[] methods = PaymentMethod.values();
         for (int i = 1; i <= 10; i++) {
-            Purchase p = purchaseRepo.save(new Purchase(String.valueOf(i), String.valueOf(i),
-                    String.valueOf(i), 25.0 * i, methods[i % methods.length]));
-            Customer c = customers.get(i - 1);
+            Customer c = customers.get(purchaseCustomerIdx[i - 1]);
+            Shop s = shops.get(purchaseShopIdx[i - 1]);
+            Purchase p = purchaseRepo.save(new Purchase(String.valueOf(i), c.getId(),
+                    s.getId(), 25.0 * i, methods[i % methods.length]));
             c.getPurchases().add(p);
             customerRepo.update(c);
 
-            Shop s = shops.get(i - 1);
             s.getPurchases().add(p);
             shopRepo.update(s);
         }
@@ -102,21 +108,23 @@ public class DataInitializer implements CommandLineRunner {
                     "Technician " + i, new ArrayList<>(), staffTypes[i % staffTypes.length])));
         }
 
+        // Varied distribution: technicians have 0..3 assignments
+        int[] assignmentStaffIdx = {0, 0, 0, 1, 1, 2, 3, 4, 5, 6};
         StaffAssignmentShift[] shifts = StaffAssignmentShift.values();
         for (int i = 1; i <= 10; i++) {
+            MaintenanceStaff ms = maintStaff.get(assignmentStaffIdx[i - 1]);
             StaffAssignment a = staffAssignmentRepo.save(new StaffAssignment(String.valueOf(i),
-                    String.valueOf(i), shifts[i % shifts.length]));
-            MaintenanceStaff ms = maintStaff.get(i - 1);
+                    ms.getId(), shifts[i % shifts.length]));
             ms.addAssignment(a);
             maintenanceStaffRepo.update(ms);
         }
 
         MaintenanceTaskStatus[] taskStatuses = MaintenanceTaskStatus.values();
         for (int i = 1; i <= 10; i++) {
+            Floor f = floors.get((i - 1) % 6);
             MaintenanceTask t = maintenanceTaskRepo.save(new MaintenanceTask(String.valueOf(i),
-                    "Inspect floor " + (i - 1), String.valueOf(i),
+                    "Inspect floor " + f.getNumber(), f.getId(),
                     taskStatuses[i % taskStatuses.length], String.valueOf(i)));
-            Floor f = floors.get(i - 1);
             f.getTasks().add(t);
             floorRepo.update(f);
         }
@@ -124,10 +132,10 @@ public class DataInitializer implements CommandLineRunner {
         ElectricalAssetType[] assetTypes = ElectricalAssetType.values();
         ElectricalAssetStatus[] assetStatuses = ElectricalAssetStatus.values();
         for (int i = 1; i <= 10; i++) {
+            Floor f = floors.get((i - 1) % 7);
             ElectricalAsset e = electricalAssetRepo.save(new ElectricalAsset(String.valueOf(i),
-                    String.valueOf(i), assetTypes[i % assetTypes.length],
+                    f.getId(), assetTypes[i % assetTypes.length],
                     assetStatuses[i % assetStatuses.length]));
-            Floor f = floors.get(i - 1);
             f.getElectricals().add(e);
             floorRepo.update(f);
         }
