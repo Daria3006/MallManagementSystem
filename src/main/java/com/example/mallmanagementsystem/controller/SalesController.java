@@ -28,9 +28,26 @@ public class SalesController {
     }
 
     @GetMapping("/shops")
-    public String getAllShops(Model model) {
-        List<Shop> shops = this.salesService.findAllShops();
+    public String getAllShops(
+            @RequestParam(required = false) String name,
+            @RequestParam(required = false) String ownerName,
+            @RequestParam(required = false) String floorId,
+            @RequestParam(required = false) Double minArea,
+            @RequestParam(required = false) Double maxArea,
+            @RequestParam(defaultValue = "id") String sortBy,
+            @RequestParam(defaultValue = "asc") String sortDir,
+            Model model
+    ) {
+        List<Shop> shops = salesService.findShops(name, ownerName, floorId, minArea, maxArea, sortBy, sortDir);
         model.addAttribute("shops", shops);
+        model.addAttribute("floorIds", floorShopService.getAllFloorIds());
+        model.addAttribute("name", name);
+        model.addAttribute("ownerName", ownerName);
+        model.addAttribute("floorId", floorId);
+        model.addAttribute("minArea", minArea);
+        model.addAttribute("maxArea", maxArea);
+        model.addAttribute("sortBy", sortBy);
+        model.addAttribute("sortDir", sortDir);
         return "Shop/index";
     }
 
@@ -52,7 +69,12 @@ public class SalesController {
     }
 
     @PostMapping("/shops")
-    public String createShop(@Valid @ModelAttribute Shop shop, BindingResult result, Model model) {
+    public String createShop(
+            @Valid @ModelAttribute Shop shop,
+            BindingResult result,
+            Model model,
+            RedirectAttributes redirectAttributes
+    ) {
         if (result.hasErrors()) {
             model.addAttribute("floorIds", floorShopService.getAllFloorIds());
             model.addAttribute("isEdit", false);
@@ -66,6 +88,7 @@ public class SalesController {
             model.addAttribute("isEdit", false);
             return "Shop/form";
         }
+        redirectAttributes.addFlashAttribute("successMessage", "Shop created successfully.");
         return "redirect:/sales/shops";
     }
 
@@ -80,7 +103,13 @@ public class SalesController {
     }
 
     @PostMapping("/shops/{id}/edit")
-    public String updateShop(@PathVariable String id, @Valid @ModelAttribute Shop shop, BindingResult result, Model model) {
+    public String updateShop(
+            @PathVariable String id,
+            @Valid @ModelAttribute Shop shop,
+            BindingResult result,
+            Model model,
+            RedirectAttributes redirectAttributes
+    ) {
         shop.setId(id);
         if (result.hasErrors()) {
             model.addAttribute("floorIds", floorShopService.getAllFloorIds());
@@ -95,6 +124,7 @@ public class SalesController {
             model.addAttribute("isEdit", true);
             return "Shop/form";
         }
+        redirectAttributes.addFlashAttribute("successMessage", "Shop updated successfully.");
         return "redirect:/sales/shops";
     }
 
@@ -102,16 +132,40 @@ public class SalesController {
     public String deleteShop(@PathVariable String id, RedirectAttributes redirectAttributes) {
         try {
             floorShopService.deleteShop(id);
+            redirectAttributes.addFlashAttribute("successMessage", "Shop deleted successfully.");
         } catch (RuntimeException e) {
             redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
-            return "redirect:/sales/shops";
         }
         return "redirect:/sales/shops";
     }
 
+    // ==================== PURCHASES ====================
+
     @GetMapping("/purchases")
-    public String getAllPurchases(Model model) {
-        model.addAttribute("purchases", this.salesService.findAllPurchases());
+    public String getAllPurchases(
+            @RequestParam(required = false) PaymentMethod paymentMethod,
+            @RequestParam(required = false) Double minAmount,
+            @RequestParam(required = false) Double maxAmount,
+            @RequestParam(required = false) String shopId,
+            @RequestParam(required = false) String customerId,
+            @RequestParam(defaultValue = "id") String sortBy,
+            @RequestParam(defaultValue = "asc") String sortDir,
+            Model model
+    ) {
+        List<Purchase> purchases = salesService.findPurchases(
+                paymentMethod, minAmount, maxAmount, shopId, customerId, sortBy, sortDir
+        );
+        model.addAttribute("purchases", purchases);
+        model.addAttribute("paymentMethods", PaymentMethod.values());
+        model.addAttribute("shopIds", salesService.getShopAllIds());
+        model.addAttribute("customerIds", salesService.getCustomerAllIds());
+        model.addAttribute("paymentMethod", paymentMethod);
+        model.addAttribute("minAmount", minAmount);
+        model.addAttribute("maxAmount", maxAmount);
+        model.addAttribute("shopId", shopId);
+        model.addAttribute("customerId", customerId);
+        model.addAttribute("sortBy", sortBy);
+        model.addAttribute("sortDir", sortDir);
         return "Purchase/index";
     }
 
@@ -135,7 +189,12 @@ public class SalesController {
     }
 
     @PostMapping("/purchases")
-    public String createPurchase(@Valid @ModelAttribute Purchase purchase, BindingResult result, Model model) {
+    public String createPurchase(
+            @Valid @ModelAttribute Purchase purchase,
+            BindingResult result,
+            Model model,
+            RedirectAttributes redirectAttributes
+    ) {
         if (result.hasErrors()) {
             model.addAttribute("customerIds", salesService.getCustomerAllIds());
             model.addAttribute("shopIds", salesService.getShopAllIds());
@@ -151,6 +210,7 @@ public class SalesController {
             model.addAttribute("isEdit", false);
             return "Purchase/form";
         }
+        redirectAttributes.addFlashAttribute("successMessage", "Purchase created successfully.");
         return "redirect:/sales/purchases";
     }
 
@@ -167,7 +227,13 @@ public class SalesController {
     }
 
     @PostMapping("/purchases/{id}/edit")
-    public String updatePurchase(@PathVariable String id, @Valid @ModelAttribute Purchase purchase, BindingResult result, Model model) {
+    public String updatePurchase(
+            @PathVariable String id,
+            @Valid @ModelAttribute Purchase purchase,
+            BindingResult result,
+            Model model,
+            RedirectAttributes redirectAttributes
+    ) {
         purchase.setId(id);
         if (result.hasErrors()) {
             model.addAttribute("customerIds", salesService.getCustomerAllIds());
@@ -184,6 +250,7 @@ public class SalesController {
             model.addAttribute("isEdit", true);
             return "Purchase/form";
         }
+        redirectAttributes.addFlashAttribute("successMessage", "Purchase updated successfully.");
         return "redirect:/sales/purchases";
     }
 
@@ -191,15 +258,33 @@ public class SalesController {
     public String deletePurchase(@PathVariable String id, RedirectAttributes redirectAttributes) {
         try {
             floorShopService.deletePurchase(id);
+            redirectAttributes.addFlashAttribute("successMessage", "Purchase deleted successfully.");
         } catch (RuntimeException e) {
             redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
         }
         return "redirect:/sales/purchases";
     }
 
+    // ==================== CUSTOMERS ====================
+
     @GetMapping("/customers")
-    public String getAllCustomers(Model model) {
-        model.addAttribute("customers", this.salesService.findAllCustomers());
+    public String getAllCustomers(
+            @RequestParam(required = false) String name,
+            @RequestParam(required = false) String email,
+            @RequestParam(required = false) String currency,
+            @RequestParam(required = false) Integer minPurchases,
+            @RequestParam(defaultValue = "id") String sortBy,
+            @RequestParam(defaultValue = "asc") String sortDir,
+            Model model
+    ) {
+        List<Customer> customers = salesService.findCustomers(name, email, currency, minPurchases, sortBy, sortDir);
+        model.addAttribute("customers", customers);
+        model.addAttribute("name", name);
+        model.addAttribute("email", email);
+        model.addAttribute("currency", currency);
+        model.addAttribute("minPurchases", minPurchases);
+        model.addAttribute("sortBy", sortBy);
+        model.addAttribute("sortDir", sortDir);
         return "Customer/index";
     }
 
@@ -219,7 +304,12 @@ public class SalesController {
     }
 
     @PostMapping("/customers")
-    public String createCustomer(@Valid @ModelAttribute Customer customer, BindingResult result, Model model) {
+    public String createCustomer(
+            @Valid @ModelAttribute Customer customer,
+            BindingResult result,
+            Model model,
+            RedirectAttributes redirectAttributes
+    ) {
         if (result.hasErrors()) {
             model.addAttribute("isEdit", false);
             return "Customer/form";
@@ -231,6 +321,7 @@ public class SalesController {
             model.addAttribute("isEdit", false);
             return "Customer/form";
         }
+        redirectAttributes.addFlashAttribute("successMessage", "Customer created successfully.");
         return "redirect:/sales/customers";
     }
 
@@ -243,7 +334,13 @@ public class SalesController {
     }
 
     @PostMapping("/customers/{id}/edit")
-    public String updateCustomer(@PathVariable String id, @Valid @ModelAttribute Customer customer, BindingResult result, Model model) {
+    public String updateCustomer(
+            @PathVariable String id,
+            @Valid @ModelAttribute Customer customer,
+            BindingResult result,
+            Model model,
+            RedirectAttributes redirectAttributes
+    ) {
         customer.setId(id);
         if (result.hasErrors()) {
             model.addAttribute("isEdit", true);
@@ -256,6 +353,7 @@ public class SalesController {
             model.addAttribute("isEdit", true);
             return "Customer/form";
         }
+        redirectAttributes.addFlashAttribute("successMessage", "Customer updated successfully.");
         return "redirect:/sales/customers";
     }
 
@@ -263,9 +361,9 @@ public class SalesController {
     public String deleteCustomer(@PathVariable String id, RedirectAttributes redirectAttributes) {
         try {
             salesService.deleteCustomer(id);
+            redirectAttributes.addFlashAttribute("successMessage", "Customer deleted successfully.");
         } catch (RuntimeException e) {
             redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
-            return "redirect:/sales/customers";
         }
         return "redirect:/sales/customers";
     }
