@@ -55,6 +55,11 @@
     <span th:text="${successMessage}"></span>
 </div>
 
+<div th:if="${errorMessage != null}" class="error-message">
+    <span th:text="${errorMessage}"></span>
+</div>
+
+
 <form class="filter-bar" method="get" th:action="@{/staff/maintenanceStaff}">
     <input type="hidden" name="sortBy" th:value="${sortBy}"/>
     <input type="hidden" name="sortDir" th:value="${sortDir}"/>
@@ -81,10 +86,6 @@
         <button type="button">Reset</button>
     </a>
 </form>
-
-<div th:if="${errorMessage != null}" class="error-message">
-    <span th:text="${errorMessage}"></span>
-</div>
 
 <table>
     <thead>

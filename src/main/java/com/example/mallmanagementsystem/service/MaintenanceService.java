@@ -143,4 +143,24 @@ public class MaintenanceService {
     public List<String> getElectricalAssetAllIds() {
         return electricalAssetRepository.getAllIds();
     }
+
+    private static final Map<String, Comparator<ElectricalAsset>> ELECTRICAL_ASSET_SORT = Map.of(
+            "id", Comparator.comparing(ElectricalAsset::getId, QueryHelper::compareIds),
+            "floorId", Comparator.comparing(ElectricalAsset::getFloorId, QueryHelper::compareIds),
+            "type", Comparator.comparing((ElectricalAsset e) -> e.getType() != null ? e.getType().name() : ""),
+            "status", Comparator.comparing((ElectricalAsset e) -> e.getStatus() != null ? e.getStatus().name() : "")
+    );
+
+    public List<ElectricalAsset> findElectricalAsset(Integer minFloorId, ElectricalAssetType type, ElectricalAssetStatus status, String sortBy, String sortDir) {
+        return QueryHelper.filterAndSort(
+                electricalAssetRepository.findAll(),
+                electricalAsset -> QueryHelper.inRange(Integer.parseInt(electricalAsset.getFloorId()), minFloorId, null)
+                        && (type == null || electricalAsset.getType() == type)
+                        && (status == null || electricalAsset.getStatus() == status),
+                ELECTRICAL_ASSET_SORT,
+                sortBy,
+                sortDir,
+                "id"
+        );
+    }
 }
