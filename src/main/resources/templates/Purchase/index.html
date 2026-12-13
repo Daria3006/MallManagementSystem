@@ -4,11 +4,28 @@
     <meta charset="UTF-8">
     <title>Purchases</title>
     <style>
-        body { margin: 20px; }
+        body { margin: 20px; font-family: sans-serif; }
         table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; vertical-align: top; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; vertical-align: middle; }
         th { background-color: #f2f2f2; }
-        .actions { display: flex; gap: 10px; }
+        th a { color: inherit; text-decoration: none; }
+        th a:hover { text-decoration: underline; }
+        .actions { display: flex; gap: 8px; align-items: center; }
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: flex-end;
+            margin-top: 15px;
+            padding: 12px;
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .filter-field label { display: block; font-size: 0.85em; font-weight: bold; margin-bottom: 4px; }
+        .filter-field input, .filter-field select { padding: 6px; }
+        .filter-field input[type="number"] { width: 110px; }
+        .filter-bar button { padding: 6px 12px; cursor: pointer; }
         .error-message {
             color: #D8000C;
             background-color: #FFBABA;
@@ -17,46 +34,127 @@
             margin: 15px 0;
             border-radius: 4px;
         }
+        .success-message {
+            color: #155724;
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            padding: 10px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
     </style>
 </head>
 <body>
 <h1>Purchases</h1>
+
 <a th:href="@{/sales/purchases/new}">
     <button type="button">Create New Purchase</button>
 </a>
 
+<div th:if="${successMessage != null}" class="success-message">
+    <span th:text="${successMessage}"></span>
+</div>
 <div th:if="${errorMessage != null}" class="error-message">
     <span th:text="${errorMessage}"></span>
 </div>
 
+<form class="filter-bar" method="get" th:action="@{/sales/purchases}">
+    <input type="hidden" name="sortBy" th:value="${sortBy}"/>
+    <input type="hidden" name="sortDir" th:value="${sortDir}"/>
+
+    <div class="filter-field">
+        <label for="paymentMethod">Payment Method</label>
+        <select id="paymentMethod" name="paymentMethod">
+            <option value="">All Methods</option>
+            <option th:each="pm : ${paymentMethods}" th:value="${pm}" th:text="${pm}"
+                    th:selected="${pm == paymentMethod}"></option>
+        </select>
+    </div>
+    <div class="filter-field">
+        <label for="shopId">Shop</label>
+        <select id="shopId" name="shopId">
+            <option value="">All Shops</option>
+            <option th:each="sId : ${shopIds}" th:value="${sId}" th:text="${sId}"
+                    th:selected="${sId == shopId}"></option>
+        </select>
+    </div>
+    <div class="filter-field">
+        <label for="customerId">Customer</label>
+        <select id="customerId" name="customerId">
+            <option value="">All Customers</option>
+            <option th:each="cId : ${customerIds}" th:value="${cId}" th:text="${cId}"
+                    th:selected="${cId == customerId}"></option>
+        </select>
+    </div>
+    <div class="filter-field">
+        <label for="minAmount">Min Amount</label>
+        <input type="number" step="0.01" min="0" id="minAmount" name="minAmount" th:value="${minAmount}"/>
+    </div>
+    <div class="filter-field">
+        <label for="maxAmount">Max Amount</label>
+        <input type="number" step="0.01" min="0" id="maxAmount" name="maxAmount" th:value="${maxAmount}"/>
+    </div>
+
+    <button type="submit">Filter</button>
+    <a th:href="@{/sales/purchases(sortBy=${sortBy}, sortDir=${sortDir})}">
+        <button type="button">Reset</button>
+    </a>
+</form>
+
 <table>
     <thead>
     <tr>
-        <th>ID</th>
-        <th>Amount</th>
-        <th>Payment Method</th>
+        <th>
+            <a th:href="@{/sales/purchases(paymentMethod=${paymentMethod}, shopId=${shopId}, customerId=${customerId}, minAmount=${minAmount}, maxAmount=${maxAmount}, sortBy='id', sortDir=${sortBy == 'id' and sortDir == 'asc' ? 'desc' : 'asc'})}">
+                ID <span th:if="${sortBy == 'id'}" th:text="${sortDir == 'asc' ? '▲' : '▼'}"></span>
+            </a>
+        </th>
+        <th>
+            <a th:href="@{/sales/purchases(paymentMethod=${paymentMethod}, shopId=${shopId}, customerId=${customerId}, minAmount=${minAmount}, maxAmount=${maxAmount}, sortBy='customerId', sortDir=${sortBy == 'customerId' and sortDir == 'asc' ? 'desc' : 'asc'})}">
+                Customer ID <span th:if="${sortBy == 'customerId'}" th:text="${sortDir == 'asc' ? '▲' : '▼'}"></span>
+            </a>
+        </th>
+        <th>
+            <a th:href="@{/sales/purchases(paymentMethod=${paymentMethod}, shopId=${shopId}, customerId=${customerId}, minAmount=${minAmount}, maxAmount=${maxAmount}, sortBy='shopId', sortDir=${sortBy == 'shopId' and sortDir == 'asc' ? 'desc' : 'asc'})}">
+                Shop ID <span th:if="${sortBy == 'shopId'}" th:text="${sortDir == 'asc' ? '▲' : '▼'}"></span>
+            </a>
+        </th>
+        <th>
+            <a th:href="@{/sales/purchases(paymentMethod=${paymentMethod}, shopId=${shopId}, customerId=${customerId}, minAmount=${minAmount}, maxAmount=${maxAmount}, sortBy='amount', sortDir=${sortBy == 'amount' and sortDir == 'asc' ? 'desc' : 'asc'})}">
+                Amount <span th:if="${sortBy == 'amount'}" th:text="${sortDir == 'asc' ? '▲' : '▼'}"></span>
+            </a>
+        </th>
+        <th>
+            <a th:href="@{/sales/purchases(paymentMethod=${paymentMethod}, shopId=${shopId}, customerId=${customerId}, minAmount=${minAmount}, maxAmount=${maxAmount}, sortBy='paymentMethod', sortDir=${sortBy == 'paymentMethod' and sortDir == 'asc' ? 'desc' : 'asc'})}">
+                Payment Method <span th:if="${sortBy == 'paymentMethod'}" th:text="${sortDir == 'asc' ? '▲' : '▼'}"></span>
+            </a>
+        </th>
         <th>Actions</th>
     </tr>
     </thead>
     <tbody>
     <tr th:each="purchase : ${purchases}">
         <td th:text="${purchase.id}">ID</td>
+        <td th:text="${purchase.customerId}">Customer ID</td>
+        <td th:text="${purchase.shopId}">Shop ID</td>
         <td th:text="${purchase.amount}">Amount</td>
         <td th:text="${purchase.paymentMethod}">Payment Method</td>
-        <td class="actions">
-            <a th:href="@{'/sales/purchases/' + ${purchase.id} + '/details'}">
-                <button type="button">Details</button>
-            </a>
-            <a th:href="@{'/sales/purchases/' + ${purchase.id} + '/edit'}">
-                <button type="button">Edit</button>
-            </a>
-            <form th:action="@{'/sales/purchases/' + ${purchase.id} + '/delete'}" method="post" style="margin: 0;">
-                <button type="submit">Delete</button>
-            </form>
+        <td>
+            <div class="actions">
+                <a th:href="@{'/sales/purchases/' + ${purchase.id} + '/details'}">
+                    <button type="button">Details</button>
+                </a>
+                <a th:href="@{'/sales/purchases/' + ${purchase.id} + '/edit'}">
+                    <button type="button">Edit</button>
+                </a>
+                <form th:action="@{'/sales/purchases/' + ${purchase.id} + '/delete'}" method="post" style="margin: 0;">
+                    <button type="submit">Delete</button>
+                </form>
+            </div>
         </td>
     </tr>
     <tr th:if="${#lists.isEmpty(purchases)}">
-        <td colspan="4" style="text-align: center;">No Purchases found.</td>
+        <td colspan="6" style="text-align: center;">No Purchases found.</td>
     </tr>
     </tbody>
 </table>

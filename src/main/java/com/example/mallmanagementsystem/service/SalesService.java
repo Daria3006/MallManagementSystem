@@ -1,13 +1,13 @@
 package com.example.mallmanagementsystem.service;
 
 import com.example.mallmanagementsystem.model.Customer;
+import com.example.mallmanagementsystem.model.PaymentMethod;
 import com.example.mallmanagementsystem.model.Purchase;
 import com.example.mallmanagementsystem.model.Shop;
 import com.example.mallmanagementsystem.repository.BaseRepository;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 @Service
 public class SalesService {
@@ -68,6 +68,37 @@ public class SalesService {
         return shopRepository.getNewId();
     }
 
+    private static final Map<String, Comparator<Shop>> SHOP_SORT = Map.of(
+            "id", Comparator.comparing(Shop::getId, QueryHelper::compareIds),
+            "name", Comparator.comparing((Shop s) -> Objects.toString(s.getName(), ""), String.CASE_INSENSITIVE_ORDER),
+            "ownerName", Comparator.comparing((Shop s) -> Objects.toString(s.getOwnerName(), ""), String.CASE_INSENSITIVE_ORDER),
+            "areaSqm", Comparator.comparingDouble(Shop::getAreaSqm),
+            "floorId", Comparator.comparing(Shop::getFloorId, QueryHelper::compareIds),
+            "purchasesCount", Comparator.comparingInt((Shop s) -> QueryHelper.listSize(s.getPurchases()))
+    );
+
+    public List<Shop> findShops(
+            String name,
+            String ownerName,
+            String floorId,
+            Double minArea,
+            Double maxArea,
+            String sortBy,
+            String sortDir
+    ) {
+        return QueryHelper.filterAndSort(
+                shopRepository.findAll(),
+                shop -> QueryHelper.containsIgnoreCase(shop.getName(), name)
+                        && QueryHelper.containsIgnoreCase(shop.getOwnerName(), ownerName)
+                        && QueryHelper.equalsIgnoreCaseOrBlank(shop.getFloorId(), floorId)
+                        && QueryHelper.inRange(shop.getAreaSqm(), minArea, maxArea),
+                SHOP_SORT,
+                sortBy,
+                sortDir,
+                "id"
+        );
+    }
+
     public Purchase savePurchase(Purchase purchase) {
         if (purchaseRepository.findById(purchase.getId()) != null) {
             throw new RuntimeException("Purchase with ID " + purchase.getId() + " already exists.");
@@ -115,6 +146,36 @@ public class SalesService {
         deletePurchaseFromShop(purchase);
 
         purchaseRepository.delete(id);
+    }
+
+    private static final Map<String, Comparator<Purchase>> PURCHASE_SORT = Map.of(
+            "id", Comparator.comparing(Purchase::getId, QueryHelper::compareIds),
+            "customerId", Comparator.comparing(Purchase::getCustomerId, QueryHelper::compareIds),
+            "shopId", Comparator.comparing(Purchase::getShopId, QueryHelper::compareIds),
+            "amount", Comparator.comparingDouble(Purchase::getAmount),
+            "paymentMethod", Comparator.comparing((Purchase p) -> p.getPaymentMethod() != null ? p.getPaymentMethod().name() : "")
+    );
+
+    public List<Purchase> findPurchases(
+            PaymentMethod paymentMethod,
+            Double minAmount,
+            Double maxAmount,
+            String shopId,
+            String customerId,
+            String sortBy,
+            String sortDir
+    ) {
+        return QueryHelper.filterAndSort(
+                purchaseRepository.findAll(),
+                purchase -> (paymentMethod == null || purchase.getPaymentMethod() == paymentMethod)
+                        && QueryHelper.inRange(purchase.getAmount(), minAmount, maxAmount)
+                        && QueryHelper.equalsIgnoreCaseOrBlank(purchase.getShopId(), shopId)
+                        && QueryHelper.equalsIgnoreCaseOrBlank(purchase.getCustomerId(), customerId),
+                PURCHASE_SORT,
+                sortBy,
+                sortDir,
+                "id"
+        );
     }
 
     public Customer saveCustomer(Customer customer) {
@@ -199,6 +260,35 @@ public class SalesService {
             }
         }
         return false;
+    }
+
+    private static final Map<String, Comparator<Customer>> CUSTOMER_SORT = Map.of(
+            "id", Comparator.comparing(Customer::getId, QueryHelper::compareIds),
+            "name", Comparator.comparing((Customer c) -> Objects.toString(c.getName(), ""), String.CASE_INSENSITIVE_ORDER),
+            "email", Comparator.comparing((Customer c) -> Objects.toString(c.getEmail(), ""), String.CASE_INSENSITIVE_ORDER),
+            "currency", Comparator.comparing((Customer c) -> Objects.toString(c.getCurrency(), ""), String.CASE_INSENSITIVE_ORDER),
+            "purchasesCount", Comparator.comparingInt((Customer c) -> QueryHelper.listSize(c.getPurchases()))
+    );
+
+    public List<Customer> findCustomers(
+            String name,
+            String email,
+            String currency,
+            Integer minPurchases,
+            String sortBy,
+            String sortDir
+    ) {
+        return QueryHelper.filterAndSort(
+                customerRepository.findAll(),
+                customer -> QueryHelper.containsIgnoreCase(customer.getName(), name)
+                        && QueryHelper.containsIgnoreCase(customer.getEmail(), email)
+                        && QueryHelper.equalsIgnoreCaseOrBlank(customer.getCurrency(), currency)
+                        && QueryHelper.inRange(QueryHelper.listSize(customer.getPurchases()), minPurchases, null),
+                CUSTOMER_SORT,
+                sortBy,
+                sortDir,
+                "id"
+        );
     }
 
     public boolean isShopUsed(String id) {
