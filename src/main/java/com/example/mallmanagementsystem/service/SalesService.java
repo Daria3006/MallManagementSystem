@@ -40,11 +40,7 @@ public class SalesService {
         }
         return shopRepository.update(shop);
     }
-
-    public List<Shop> findAllShops() {
-        return shopRepository.findAll();
-    }
-
+    
     public Shop findShopById(String id) {
         Shop shop = shopRepository.findById(id);
         if (shop == null) {

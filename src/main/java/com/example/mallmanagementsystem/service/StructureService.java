@@ -232,7 +232,6 @@ public class StructureService {
 
 
     public void addMaintenanceTaskToFloor(MaintenanceTask task) {
-        // 1. Scrub this task ID from ALL floors first
         for (Floor f : floorRepository.findAll()) {
             if (f.getTasks() != null && f.getTasks().removeIf(t -> t.getId().equals(task.getId()))) {
                 floorRepository.update(f);
