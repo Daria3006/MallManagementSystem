@@ -98,11 +98,11 @@ public class StaffController {
     public String deleteSecurityStaff(@PathVariable String id, RedirectAttributes redirectAttributes) {
         try {
             staffService.deleteSecurityStaff(id);
+            redirectAttributes.addFlashAttribute("successMessage", "SecurityStaff has been deleted successfully");
         } catch (RuntimeException e) {
             redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
             return "redirect:/staff/SecurityStaff";
         }
-        redirectAttributes.addFlashAttribute("successMessage", "SecurityStaff has been deleted successfully");
         return "redirect:/staff/securityStaff";
     }
 
@@ -179,17 +179,22 @@ public class StaffController {
     public String deleteMaintenanceStaff(@PathVariable String id, RedirectAttributes redirectAttributes) {
         try {
             staffService.deleteMaintenanceStaff(id);
+            redirectAttributes.addFlashAttribute("successMessage", "MaintenanceStaff has been deleted successfully");
         } catch (RuntimeException e) {
             redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
         }
-        redirectAttributes.addFlashAttribute("successMessage", "MaintenanceStaff has been deleted successfully");
         return "redirect:/staff/maintenanceStaff";
     }
 
     @GetMapping("/staffAssignments")
-    public String getAllStaffAssignments(Model model) {
-        List<StaffAssignment> staffAssignments = this.staffService.findAllStaffAssignment();
-        model.addAttribute("staffAssignments", staffAssignments);
+    public String getAllStaffAssignments(@RequestParam(required = false) Integer minStaffId, @RequestParam(required = false) Integer maxStaffId, @RequestParam(required = false) StaffAssignmentShift shift, @RequestParam(defaultValue = "id") String sortBy, @RequestParam(defaultValue = "asc") String sortDir, Model model) {
+        model.addAttribute("staffAssignments", staffService.findStaffAssignment(minStaffId, maxStaffId, shift, sortBy, sortDir));
+        model.addAttribute("shifts", StaffAssignmentShift.values());
+        model.addAttribute("minStaffId", minStaffId);
+        model.addAttribute("maxStaffId", maxStaffId);
+        model.addAttribute("shift", shift);
+        model.addAttribute("sortBy", sortBy);
+        model.addAttribute("sortDir", sortDir);
         return "StaffAssignment/index";
     }
 
@@ -206,7 +211,7 @@ public class StaffController {
     }
 
     @PostMapping("/staffAssignments")
-    public String createStaffAssignment(@Valid @ModelAttribute StaffAssignment staffAssignment, BindingResult result, Model model) {
+    public String createStaffAssignment(@Valid @ModelAttribute StaffAssignment staffAssignment, BindingResult result, Model model, RedirectAttributes redirectAttributes) {
         if (result.hasErrors()) {
             model.addAttribute("isEdit", false);
             model.addAttribute("maintenanceStaffIds", staffService.getAllMaintenanceStaffIds());
@@ -220,6 +225,7 @@ public class StaffController {
             model.addAttribute("isEdit", false);
             return "StaffAssignment/form";
         }
+        redirectAttributes.addFlashAttribute("successMessage", "StaffAssignment has been created successfully");
         return "redirect:/staff/staffAssignments";
     }
 
@@ -244,7 +250,7 @@ public class StaffController {
     }
 
     @PostMapping("/staffAssignments/{id}/edit")
-    public String updateStaffAssignment(@PathVariable String id, @Valid @ModelAttribute StaffAssignment staffAssignment, BindingResult result, Model model) {
+    public String updateStaffAssignment(@PathVariable String id, @Valid @ModelAttribute StaffAssignment staffAssignment, BindingResult result, Model model, RedirectAttributes redirectAttributes) {
         staffAssignment.setId(id);
         if (result.hasErrors()) {
             model.addAttribute("isEdit", true);
@@ -258,13 +264,16 @@ public class StaffController {
             model.addAttribute("maintenanceStaffIds", staffService.getAllMaintenanceStaffIds());
             model.addAttribute("isEdit", true);
             return "StaffAssignment/form";
-        }        return "redirect:/staff/staffAssignments";
+        }
+        redirectAttributes.addFlashAttribute("successMessage", "StaffAssignment has been updated successfully");
+        return "redirect:/staff/staffAssignments";
     }
 
     @PostMapping("/staffAssignments/{id}/delete")
     public String deleteStaffAssignment(@PathVariable String id, RedirectAttributes redirectAttributes) {
         try {
             maintenanceTaskStaffAssignmentService.deleteStaffAssignment(id);
+            redirectAttributes.addFlashAttribute("successMessage", "StaffAssignment has been deleted successfully");
         } catch (RuntimeException e) {
             redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
         }

@@ -15,8 +15,7 @@ public class StaffService {
     public StaffService(
             BaseRepository<SecurityStaff> securityStaffRepository,
             BaseRepository<MaintenanceStaff> maintenanceStaffRepository,
-            BaseRepository<StaffAssignment> staffAssignmentRepository
-    ) {
+            BaseRepository<StaffAssignment> staffAssignmentRepository){
         this.securityStaffRepository = securityStaffRepository;
         this.maintenanceStaffRepository = maintenanceStaffRepository;
         this.staffAssignmentRepository = staffAssignmentRepository;
@@ -310,5 +309,23 @@ public class StaffService {
                 maintenanceStaffRepository.update(maintenanceStaff);
             }
         }
+    }
+
+    private static final Map<String, Comparator<StaffAssignment>> STAFF_ASSIGNMENT_SORT = Map.of(
+            "id", Comparator.comparing(StaffAssignment::getId, QueryHelper::compareIds),
+            "staffId", Comparator.comparing(StaffAssignment::getStaffId, QueryHelper::compareIds),
+            "shift", Comparator.comparing((StaffAssignment s) -> s.getShift() != null ? s.getShift().name() : "")
+    );
+
+    public List<StaffAssignment> findStaffAssignment(Integer minStaffId, Integer maxStaffId, StaffAssignmentShift shift, String sortBy, String sortDir) {
+        return QueryHelper.filterAndSort(
+                staffAssignmentRepository.findAll(),
+                staffAssignment -> QueryHelper.inRange(Integer.parseInt(staffAssignment.getStaffId()), minStaffId, maxStaffId)
+                        && (shift == null || staffAssignment.getShift() == shift),
+                STAFF_ASSIGNMENT_SORT,
+                sortBy,
+                sortDir,
+                "id"
+        );
     }
 }
