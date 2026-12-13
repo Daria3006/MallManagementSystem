@@ -139,8 +139,6 @@ public class SalesController {
         return "redirect:/sales/shops";
     }
 
-    // ==================== PURCHASES ====================
-
     @GetMapping("/purchases")
     public String getAllPurchases(
             @RequestParam(required = false) PaymentMethod paymentMethod,
@@ -264,8 +262,6 @@ public class SalesController {
         }
         return "redirect:/sales/purchases";
     }
-
-    // ==================== CUSTOMERS ====================
 
     @GetMapping("/customers")
     public String getAllCustomers(

@@ -78,7 +78,7 @@ public class MaintenanceController {
         return "redirect:/maintenance/maintenanceTasks";
     }
 
-    @PostMapping("/maintenanceTasks/{id}/details")
+    @GetMapping("/maintenanceTasks/{id}/details")
     public String detailsMaintenanceTask(@PathVariable String id, Model model) {
         MaintenanceTask maintenanceTask = maintenanceService.findMaintenanceTaskById(id);
         StaffAssignment staffAssignment = maintenanceTaskStaffAssignmentService.getStaffAssignmentById(maintenanceTask.getAssignmentId());
@@ -174,7 +174,7 @@ public class MaintenanceController {
         return "redirect:/maintenance/electricalAssets";
     }
 
-    @PostMapping("/electricalAssets/{id}/details")
+    @GetMapping("/electricalAssets/{id}/details")
     public String detailsElectricalAsset(@PathVariable String id, Model model) {
         ElectricalAsset electricalAsset = maintenanceService.findElectricalAssetById(id);
         model.addAttribute("electricalAsset", electricalAsset);

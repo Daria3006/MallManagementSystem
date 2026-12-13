@@ -5,7 +5,6 @@ import com.example.mallmanagementsystem.model.*;
 import com.example.mallmanagementsystem.service.MaintenanceTaskStaffAssignmentService;
 import com.example.mallmanagementsystem.service.StaffService;
 import jakarta.validation.Valid;
-import org.hibernate.validator.constraints.pl.REGON;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -62,7 +61,7 @@ public class StaffController {
         return "redirect:/staff/securityStaff";
     }
 
-    @PostMapping("/securityStaff/{id}/details")
+    @GetMapping("/securityStaff/{id}/details")
     public String detailsSecurityStaff(@PathVariable String id, Model model) {
         SecurityStaff securityStaff = this.staffService.findSecurityStaffById(id);
         model.addAttribute("securityStaff", securityStaff);
@@ -101,7 +100,7 @@ public class StaffController {
             redirectAttributes.addFlashAttribute("successMessage", "SecurityStaff has been deleted successfully");
         } catch (RuntimeException e) {
             redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
-            return "redirect:/staff/SecurityStaff";
+            return "redirect:/staff/securityStaff";
         }
         return "redirect:/staff/securityStaff";
     }
@@ -143,7 +142,7 @@ public class StaffController {
         return "redirect:/staff/maintenanceStaff";
     }
 
-    @PostMapping("/maintenanceStaff/{id}/details")
+    @GetMapping("/maintenanceStaff/{id}/details")
     public String detailsMaintenanceStaff(@PathVariable String id, Model model) {
         MaintenanceStaff maintenanceStaff = staffService.findMaintenanceStaffById(id);
         model.addAttribute("maintenanceStaff", maintenanceStaff);
@@ -229,7 +228,7 @@ public class StaffController {
         return "redirect:/staff/staffAssignments";
     }
 
-    @PostMapping("/staffAssignments/{id}/details")
+    @GetMapping("/staffAssignments/{id}/details")
     public String detailsStaffAssignments(@PathVariable String id, Model model) {
         StaffAssignment staffAssignment = staffService.findStaffAssignmentById(id);
         MaintenanceStaff maintenanceStaff = staffService.findMaintenanceStaffById(staffAssignment.getStaffId());

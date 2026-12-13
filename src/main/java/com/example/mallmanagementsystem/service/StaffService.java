@@ -76,9 +76,6 @@ public class StaffService {
         return securityStaffRepository.update(securityStaff);
     }
 
-    public List<SecurityStaff> findAllSecurityStaff() {
-        return securityStaffRepository.findAll();
-    }
 
     public SecurityStaff findSecurityStaffById(String id) {
         if (id == null || id.isBlank()) {
@@ -100,13 +97,9 @@ public class StaffService {
         return securityStaffRepository.getNewId();
     }
 
-    public List<String> getAllSecurityStaffIds() {
-        return securityStaffRepository.getAllIds();
-    }
-
     private static final Map<String, Comparator<SecurityStaff>> SECURITY_STAFF_SORT = Map.of(
             "id", Comparator.comparing(SecurityStaff::getId, QueryHelper::compareIds),
-            "name", Comparator.comparing(SecurityStaff::getName),
+            "name", Comparator.comparing((SecurityStaff s) -> Objects.toString(s.getName(), ""), String.CASE_INSENSITIVE_ORDER),
             "badgeNo", Comparator.comparing(SecurityStaff::getBadgeNo, QueryHelper::compareIds)
     );
 
@@ -114,7 +107,7 @@ public class StaffService {
         return QueryHelper.filterAndSort(
                 securityStaffRepository.findAll(),
                 securityStaff -> QueryHelper.containsIgnoreCase(securityStaff.getName(), name)
-                        && QueryHelper.inRange(Integer.parseInt(securityStaff.getBadgeNo()), minBadgeNo, maxBadgeNo),
+                        && QueryHelper.inRange(securityStaff.getBadgeNo(), minBadgeNo, maxBadgeNo),
                 SECURITY_STAFF_SORT,
                 sortBy,
                 sortDir,
@@ -127,7 +120,7 @@ public class StaffService {
         if (id == null || id.isBlank()) {
             return false;
         }
-        return securityStaffRepository.findById(id) != null;
+        return maintenanceStaffRepository.findById(id) != null;
     }
 
     public MaintenanceStaff saveMaintenanceStaff(MaintenanceStaff maintenanceStaff) {
@@ -155,10 +148,6 @@ public class StaffService {
         return maintenanceStaffRepository.update(maintenanceStaff);
     }
 
-
-    public List<MaintenanceStaff> findAllMaintenanceStaff() {
-        return maintenanceStaffRepository.findAll();
-    }
 
     public MaintenanceStaff findMaintenanceStaffById(String id) {
         if (id == null || id.isBlank()) {
@@ -201,7 +190,7 @@ public class StaffService {
 
     private static final Map<String, Comparator<MaintenanceStaff>> MAINTENANCE_STAFF_SORT = Map.of(
             "id", Comparator.comparing(MaintenanceStaff::getId, QueryHelper::compareIds),
-            "name", Comparator.comparing(MaintenanceStaff::getName),
+            "name", Comparator.comparing((MaintenanceStaff m) -> Objects.toString(m.getName(), ""), String.CASE_INSENSITIVE_ORDER),
             "type", Comparator.comparing((MaintenanceStaff m) -> m.getType() != null ? m.getType().name() : ""),
             "assignmentsCount", Comparator.comparingInt((MaintenanceStaff m) -> QueryHelper.listSize(m.getAssignments()))
     );
@@ -211,7 +200,7 @@ public class StaffService {
                 maintenanceStaffRepository.findAll(),
                 maintenanceStaff -> QueryHelper.containsIgnoreCase(maintenanceStaff.getName(), name)
                         && (type == null || maintenanceStaff.getType() == type)
-                        && QueryHelper.inRange(maintenanceStaff.getAssignments().size(), minAssignments, null),
+                        && QueryHelper.inRange(QueryHelper.listSize(maintenanceStaff.getAssignments()), minAssignments, null),
                 MAINTENANCE_STAFF_SORT,
                 sortBy,
                 sortDir,
@@ -320,7 +309,7 @@ public class StaffService {
     public List<StaffAssignment> findStaffAssignment(Integer minStaffId, Integer maxStaffId, StaffAssignmentShift shift, String sortBy, String sortDir) {
         return QueryHelper.filterAndSort(
                 staffAssignmentRepository.findAll(),
-                staffAssignment -> QueryHelper.inRange(Integer.parseInt(staffAssignment.getStaffId()), minStaffId, maxStaffId)
+                staffAssignment -> QueryHelper.inRange(staffAssignment.getStaffId(), minStaffId, maxStaffId)
                         && (shift == null || staffAssignment.getShift() == shift),
                 STAFF_ASSIGNMENT_SORT,
                 sortBy,

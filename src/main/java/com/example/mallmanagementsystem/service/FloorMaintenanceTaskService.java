@@ -44,11 +44,6 @@ public class FloorMaintenanceTaskService {
         }
     }
 
-    public Floor getFloorById(String id) {
-        validateIdNotBlank(id, "Floor ID");
-        return structureService.getFloorById(id);
-    }
-
     public void saveMaintenanceTask(MaintenanceTask maintenanceTask) {
         validateMaintenanceTaskInput(maintenanceTask);
         structureService.getFloorById(maintenanceTask.getFloorId());
@@ -92,42 +87,4 @@ public class FloorMaintenanceTaskService {
         return structureService.getFloorAllIds();
     }
 
-    public List<String> getFloorShopsIds(Floor floor) {
-        List<String> shops = new ArrayList<>();
-        if (floor == null || floor.getShops() == null) {
-            return shops;
-        }
-        for (Shop shop : floor.getShops()) {
-            if (shop != null) {
-                shops.add(shop.getId());
-            }
-        }
-        return shops;
-    }
-
-    public List<String> getFloorMaintenanceTasksAllIds(Floor floor) {
-        List<String> maintenanceTasks = new ArrayList<>();
-        if (floor == null || floor.getTasks() == null) {
-            return maintenanceTasks;
-        }
-        for (MaintenanceTask maintenanceTask : floor.getTasks()) {
-            if (maintenanceTask != null) {
-                maintenanceTasks.add(maintenanceTask.getId());
-            }
-        }
-        return maintenanceTasks;
-    }
-
-    public List<String> getFloorElectricalAssetsAllIds(Floor floor) {
-        List<String> electricalAssets = new ArrayList<>();
-        if (floor == null || floor.getElectricals() == null) {
-            return electricalAssets;
-        }
-        for (ElectricalAsset electricalAsset : floor.getElectricals()) {
-            if (electricalAsset != null) {
-                electricalAssets.add(electricalAsset.getId());
-            }
-        }
-        return electricalAssets;
-    }
 }
