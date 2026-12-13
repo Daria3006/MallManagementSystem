@@ -1,6 +1,7 @@
 package com.example.mallmanagementsystem.service;
 
 import com.example.mallmanagementsystem.model.MaintenanceTask;
+import com.example.mallmanagementsystem.model.Purchase;
 import com.example.mallmanagementsystem.model.StaffAssignment;
 import org.springframework.stereotype.Service;
 
@@ -19,14 +20,6 @@ public class MaintenanceTaskStaffAssignmentService {
 
     public StaffAssignment getStaffAssignmentById(String id) {
         return staffService.findStaffAssignmentById(id);
-    }
-
-    public void deleteStaffAssignment(String id) {
-        StaffAssignment staffAssignment = staffService.findStaffAssignmentById(id);
-        if (isStaffAssignmentUsed(staffAssignment.getId())) {
-            throw new IllegalStateException("Cannot delete: StaffAssignment with ID " + staffAssignment.getId() + " is used.");
-        }
-        staffService.deleteStaffAssignment(staffAssignment.getId());
     }
 
     public List<String> getStaffAssignmentAllIds() {
@@ -49,5 +42,13 @@ public class MaintenanceTaskStaffAssignmentService {
             }
         }
         return false;
+    }
+
+    public void deleteStaffAssignment(String id) {
+        StaffAssignment staffAssignment = staffService.findStaffAssignmentById(id);
+        if (isStaffAssignmentUsed(staffAssignment.getId())) {
+            throw new IllegalStateException("Cannot delete: StaffAssignment with ID " + staffAssignment.getId() + " is used.");
+        }
+        staffService.deleteStaffAssignment(staffAssignment.getId());
     }
 }

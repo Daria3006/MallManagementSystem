@@ -12,15 +12,18 @@ public class FloorMaintenanceTaskService {
     private final StructureService structureService;
     private final MaintenanceService maintenanceService;
     private final MaintenanceTaskStaffAssignmentService staffAssignmentService;
+    private final StaffService staffService;
 
     public FloorMaintenanceTaskService(
             StructureService structureService,
             MaintenanceService maintenanceService,
-            MaintenanceTaskStaffAssignmentService staffAssignmentService
+            MaintenanceTaskStaffAssignmentService staffAssignmentService,
+            StaffService staffService
     ) {
         this.structureService = structureService;
         this.maintenanceService = maintenanceService;
         this.staffAssignmentService = staffAssignmentService;
+        this.staffService = staffService;
     }
 
     private void validateMaintenanceTaskInput(MaintenanceTask maintenanceTask) {
@@ -73,10 +76,16 @@ public class FloorMaintenanceTaskService {
         structureService.addMaintenanceTaskToFloor(updatedTask);
     }
 
-    public void deleteMaintenanceTask(String taskId) {
-        MaintenanceTask maintenanceTask = maintenanceService.findMaintenanceTaskById(taskId);
-        structureService.deleteMaintenanceTaskFromFloor(maintenanceTask.getId(), maintenanceTask.getFloorId());
-        maintenanceService.deleteMaintenanceTask(maintenanceTask.getId());
+    public void deleteMaintenanceTask(String maintenanceTaskId) {
+        MaintenanceTask task = maintenanceService.findMaintenanceTaskById(maintenanceTaskId);
+        String assignmentId = task.getAssignmentId();
+
+        structureService.deleteMaintenanceTaskFromFloor(maintenanceTaskId, task.getFloorId());
+        maintenanceService.deleteMaintenanceTask(maintenanceTaskId);
+
+        if (assignmentId != null && !assignmentId.isBlank()) {
+            staffService.deleteStaffAssignment(assignmentId);
+        }
     }
 
     public List<String> getAllFloorIds() {

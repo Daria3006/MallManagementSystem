@@ -131,7 +131,8 @@
             <form th:action="@{'/maintenance/maintenanceTasks/' + ${maintenanceTask.id} + '/edit'}" method="get" style="margin: 0;">
                 <button type="submit">Edit</button>
             </form>
-            <form th:action="@{'/maintenance/maintenanceTasks/' + ${maintenanceTask.id} + '/delete'}" method="post" style="margin: 0;">
+            <form th:action="@{'/maintenance/maintenanceTasks/' + ${maintenanceTask.id} + '/delete'}" method="post" style="margin: 0;"
+                  onsubmit="return confirm('This MaintenanceTask has a StaffAssignment that will also be deleted. Are you sure?');">
                 <button type="submit">Delete</button>
             </form>
         </td>

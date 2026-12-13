@@ -47,7 +47,8 @@
     <a th:href="@{'/maintenance/maintenanceTasks/' + ${maintenanceTask.id} + '/edit'}">
         <button type="button">Edit</button>
     </a>
-    <form th:action="@{'/maintenance/maintenanceTasks/' + ${maintenanceTask.id} + '/delete'}" method="post" style="margin: 0;">
+    <form th:action="@{'/maintenance/maintenanceTasks/' + ${maintenanceTask.id} + '/delete'}" method="post" style="margin: 0;"
+          onsubmit="return confirm('This MaintenanceTask has a StaffAssignment that will also be deleted. Are you sure?');">
         <button type="submit">Delete</button>
     </form>
     <a th:href="@{/maintenance/maintenanceTasks}">
