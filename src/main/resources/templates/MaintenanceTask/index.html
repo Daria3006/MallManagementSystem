@@ -28,7 +28,7 @@
 
     <div class="filter-field">
         <label for="description">Description</label>
-        <input type="text" id="description" name="description" th:value="${description}" placeholder="Search name..."/>
+        <input type="text" id="description" name="description" th:value="${description}" placeholder="Search description..."/>
     </div>
     <div class="filter-field">
         <label for="minFloorId">Min Floor Id</label>
@@ -89,9 +89,9 @@
         <td th:text="${maintenanceTask.floorId}">FloorID</td>
         <td>
             <div class="actions">
-                <form th:action="@{'/maintenance/maintenanceTasks/' + ${maintenanceTask.id} + '/details'}" method="post" style="margin: 0;">
-                    <button type="submit">Details</button>
-                </form>
+                <a th:href="@{'/maintenance/maintenanceTasks/' + ${maintenanceTask.id} + '/details'}">
+                    <button type="button">Details</button>
+                </a>
                 <form th:action="@{'/maintenance/maintenanceTasks/' + ${maintenanceTask.id} + '/edit'}" method="get" style="margin: 0;">
                     <button type="submit">Edit</button>
                 </form>

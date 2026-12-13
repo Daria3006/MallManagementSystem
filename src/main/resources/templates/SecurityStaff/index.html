@@ -74,9 +74,9 @@
         <td th:text="${securityStaff.badgeNo}">BadgeNo</td>
         <td>
             <div class="actions">
-                <form th:action="@{'/staff/securityStaff/' + ${securityStaff.id} + '/details'}" method="post" style="margin: 0;">
-                    <button type="submit">Details</button>
-                </form>
+                <a th:href="@{'/staff/securityStaff/' + ${securityStaff.id} + '/details'}">
+                    <button type="button">Details</button>
+                </a>
                 <form th:action="@{'/staff/securityStaff/' + ${securityStaff.id} + '/edit'}" method="get" style="margin: 0;">
                     <button type="submit">Edit</button>
                 </form>

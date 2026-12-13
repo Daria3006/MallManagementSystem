@@ -5,55 +5,74 @@
     <title>Maintenance Task Details</title>
     <link rel="stylesheet" th:href="@{/style.css}">
     <style>
-        .card { max-width: 600px; }
-        .card h2 { font-size: 18px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
-        .card p { margin: 8px 0; }
-        table { margin-top: 10px; margin-bottom: 20px; }
-        .actions { margin-top: 20px; }
+        .card {
+            max-width: 600px;
+        }
+
+        .card h2 {
+            font-size: 18px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
+        }
+
+        .card p {
+            margin: 8px 0;
+        }
+
+        table {
+            margin-top: 10px;
+            margin-bottom: 20px;
+        }
+
+        .actions {
+            margin-top: 20px;
+        }
     </style>
 </head>
 <body>
 <div th:replace="~{fragments/layout :: navbar('tasks')}"></div>
 <div class="container">
-<h1>Maintenance Task Details</h1>
+    <h1>Maintenance Task Details</h1>
 
-<div class="card">
-    <h2>Maintenance Task Information</h2>
-    <p><strong>ID:</strong> <span th:text="${maintenanceTask.id}"></span></p>
-    <p><strong>Description:</strong> <span th:text="${maintenanceTask.description}"></span></p>
-    <p><strong>Status:</strong> <span th:text="${maintenanceTask.status}"></span></p>
-</div>
+    <div class="card">
+        <h2>Maintenance Task Information</h2>
+        <p><strong>ID:</strong> <span th:text="${maintenanceTask.id}"></span></p>
+        <p><strong>Description:</strong> <span th:text="${maintenanceTask.description}"></span></p>
+        <p><strong>Status:</strong> <span th:text="${maintenanceTask.status}"></span></p>
+        <p><strong>Floor ID:</strong> <span th:text="${maintenanceTask.floorId}"></span></p>
+    </div>
 
-<h2>Staff Assignment</h2>
-<table>
-    <thead>
-    <tr>
-        <th>ID</th>
-        <th>Staff ID</th>
-        <th>Shift</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr>
-        <td th:text="${staffAssignment.id}"></td>
-        <td th:text="${staffAssignment.staffId}"></td>
-        <td th:text="${staffAssignment.shift}"></td>
-    </tr>
-    </tbody>
-</table>
+    <h2>Staff Assignment</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Staff ID</th>
+            <th>Shift</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td th:text="${staffAssignment.id}"></td>
+            <td th:text="${staffAssignment.staffId}"></td>
+            <td th:text="${staffAssignment.shift}"></td>
+        </tr>
+        </tbody>
+    </table>
 
-<div class="actions">
-    <a th:href="@{'/maintenance/maintenanceTasks/' + ${maintenanceTask.id} + '/edit'}">
-        <button type="button">Edit</button>
-    </a>
-    <form th:action="@{'/maintenance/maintenanceTasks/' + ${maintenanceTask.id} + '/delete'}" method="post" style="margin: 0;"
-          onsubmit="return confirm('This MaintenanceTask has a StaffAssignment that will also be deleted. Are you sure?');">
-        <button type="submit">Delete</button>
-    </form>
-    <a th:href="@{/maintenance/maintenanceTasks}">
-        <button type="button">Back to List</button>
-    </a>
-</div>
+    <div class="actions">
+        <a th:href="@{'/maintenance/maintenanceTasks/' + ${maintenanceTask.id} + '/edit'}">
+            <button type="button">Edit</button>
+        </a>
+        <form th:action="@{'/maintenance/maintenanceTasks/' + ${maintenanceTask.id} + '/delete'}" method="post"
+              style="margin: 0;"
+              onsubmit="return confirm('This MaintenanceTask has a StaffAssignment that will also be deleted. Are you sure?');">
+            <button type="submit">Delete</button>
+        </form>
+        <a th:href="@{/maintenance/maintenanceTasks}">
+            <button type="button">Back to List</button>
+        </a>
+    </div>
 </div>
 </body>
 </html>

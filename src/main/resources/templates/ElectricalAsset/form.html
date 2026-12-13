@@ -7,8 +7,7 @@
 </head>
 <body>
 <div class="container">
-<h1 th:text="${isEdit} ? 'Update ElectricalAsset' : 'Create ElectricalAsset'"></h1>
-
+    <h1 th:text="${isEdit} ? 'Edit Electrical Asset' : 'Create New Electrical Asset'">Electrical Asset Form</h1>
 <div class="card" style="max-width: 460px;">
 <form th:action="${isEdit} ? @{'/maintenance/electricalAssets/' + ${electricalAsset.id} + '/edit'} : @{/maintenance/electricalAssets}" th:object="${electricalAsset}" method="post" novalidate>
 
@@ -48,7 +47,7 @@
 
     <div class="form-group">
         <label for="status">Status:</label>
-        <select type="text" id="status" th:field="*{status}" required>
+        <select id="status" th:field="*{status}" required>
             <option value="WORKING">WORKING</option>
             <option value="DOWN">DOWN</option>
         </select>
@@ -56,8 +55,8 @@
     </div>
 
     <div class="actions">
-        <button type="submit" th:disabled="${#lists.isEmpty(floorIds)}">Submit</button>
-        <a class="btn" th:href="@{/maintenance/electricalAssets}">Cancel</a>
+        <button type="submit" th:disabled="${#lists.isEmpty(floorIds)}"
+                th:text="${isEdit} ? 'Update Electrical Asset' : 'Save Electrical Asset'">Save Electrical Asset</button>        <a class="btn" th:href="@{/maintenance/electricalAssets}">Cancel</a>
     </div>
 </form>
 </div>

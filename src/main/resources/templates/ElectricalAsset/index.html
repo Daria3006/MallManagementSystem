@@ -88,9 +88,9 @@
         <td th:text="${electricalAsset.status}">Status</td>
         <td>
             <div class="actions">
-                <form th:action="@{'/maintenance/electricalAssets/' + ${electricalAsset.id} + '/details'}" method="post" style="margin: 0;">
-                    <button type="submit">Details</button>
-                </form>
+                <a th:href="@{'/maintenance/electricalAssets/' + ${electricalAsset.id} + '/details'}">
+                    <button type="button">Details</button>
+                </a>
                 <form th:action="@{'/maintenance/electricalAssets/' + ${electricalAsset.id} + '/edit'}" method="get" style="margin: 0;">
                     <button type="submit">Edit</button>
                 </form>

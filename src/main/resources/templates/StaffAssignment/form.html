@@ -7,8 +7,7 @@
 </head>
 <body>
 <div class="container">
-<h1 th:text="${isEdit} ? 'Update StaffAssignment' : 'Create StaffAssignment'"></h1>
-
+    <h1 th:text="${isEdit} ? 'Edit Staff Assignment' : 'Create New Staff Assignment'">Staff Assignment Form</h1>
 <div class="card" style="max-width: 460px;">
 <form th:action="${isEdit} ? @{'/staff/staffAssignments/' + ${staffAssignment.id} + '/edit'} : @{/staff/staffAssignments}" th:object="${staffAssignment}" method="post" novalidate>
     <div th:if="${#fields.hasGlobalErrors()}" class="error-message">
@@ -45,7 +44,8 @@
     </div>
 
     <div class="actions">
-        <button type="submit" th:disabled="${#lists.isEmpty(maintenanceStaffIds)}">Save StaffAssignment</button>
+        <button type="submit" th:disabled="${#lists.isEmpty(maintenanceStaffIds)}"
+                th:text="${isEdit} ? 'Update Staff Assignment' : 'Save Staff Assignment'">Save Staff Assignment</button>
         <a class="btn" th:href="@{/staff/staffAssignments}">Cancel</a>
     </div>
 </form>
