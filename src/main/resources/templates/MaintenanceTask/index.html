@@ -2,13 +2,29 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
     <meta charset="UTF-8">
-    <title th:text="${details} ? |MaintenanceTask ${maintenanceTask.id}| : 'MaintenanceTask List'"></title>
+    <title>MaintenanceTask List</title>
     <style>
-        body { margin: 20px; }
+        body { margin: 20px; font-family: sans-serif; }
         table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; vertical-align: top; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; vertical-align: middle; }
         th { background-color: #f2f2f2; }
-        .actions { display: flex; gap: 10px; }
+        th a { color: inherit; text-decoration: none; }
+        th a:hover { text-decoration: underline; }
+        .actions { display: flex; gap: 8px; align-items: center; }
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: flex-end;
+            margin-top: 15px;
+            padding: 12px;
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .filter-field label { display: block; font-size: 0.85em; font-weight: bold; margin-bottom: 4px; }
+        .filter-field input { padding: 6px; width: 130px; }
+        .filter-bar button { padding: 6px 12px; cursor: pointer; }
         .error-message {
             color: #D8000C;
             background-color: #FFBABA;
@@ -17,7 +33,16 @@
             margin: 15px 0;
             border-radius: 4px;
         }
+        .success-message {
+            color: #155724;
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            padding: 10px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
     </style>
+
 </head>
 <body>
 <h1>Maintenance Tasks</h1>
@@ -26,19 +51,69 @@
     <button>Create New MaintenanceTask</button>
 </a>
 
+<div th:if="${successMessage != null}" class="success-message">
+    <span th:text="${successMessage}"></span>
+</div>
+
 <div th:if="${errorMessage != null}" class="error-message">
     <span th:text="${errorMessage}"></span>
 </div>
 
+<form class="filter-bar" method="get" th:action="@{/maintenance/maintenanceTasks}">
+    <input type="hidden" name="sortBy" th:value="${sortBy}"/>
+    <input type="hidden" name="sortDir" th:value="${sortDir}"/>
+
+    <div class="filter-field">
+        <label for="description">Description</label>
+        <input type="text" id="description" name="description" th:value="${description}" placeholder="Search name..."/>
+    </div>
+    <div class="filter-field">
+        <label for="minFloorId">Min Floor Id</label>
+        <input type="number" id="minFloorId" name="minFloorId" th:value="${minFloorId}" min="0"/>
+    </div>
+    <div class="filter-field">
+        <label for="status">Status</label>
+        <select id="status" name="status">
+            <option value="">All Status</option>
+            <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}"
+                    th:selected="${s == status}"></option>
+        </select>
+    </div>
+
+    <button type="submit">Filter</button>
+    <a th:href="@{/maintenance/maintenanceTasks(sortBy=${sortBy}, sortDir=${sortDir})}">
+        <button type="button">Reset</button>
+    </a>
+</form>
 
 <table>
     <thead>
     <tr>
-        <th>ID</th>
-        <th>Description</th>
-        <th>Status</th>
-        <th>Assignment</th>
-        <th>Floor</th>
+        <th>
+            <a th:href="@{/maintenance/maintenanceTasks(description=${description}, minFloorId=${minFloorId}, status=${status}, sortBy='id', sortDir=${sortBy == 'id' and sortDir == 'asc' ? 'desc' : 'asc'})}">
+                ID <span th:if="${sortBy == 'id'}" th:text="${sortDir == 'asc' ? '▲' : '▼'}"></span>
+            </a>
+        </th>
+        <th>
+            <a th:href="@{/maintenance/maintenanceTasks(description=${description}, minFloorId=${minFloorId}, status=${status}, sortBy='description', sortDir=${sortBy == 'description' and sortDir == 'asc' ? 'desc' : 'asc'})}">
+                Description <span th:if="${sortBy == 'description'}" th:text="${sortDir == 'asc' ? '▲' : '▼'}"></span>
+            </a>
+        </th>
+        <th>
+            <a th:href="@{/maintenance/maintenanceTasks(description=${description}, minFloorId=${minFloorId}, status=${status}, sortBy='status', sortDir=${sortBy == 'status' and sortDir == 'asc' ? 'desc' : 'asc'})}">
+                Status <span th:if="${sortBy == 'status'}" th:text="${sortDir == 'asc' ? '▲' : '▼'}"></span>
+            </a>
+        </th>
+        <th>
+            <a th:href="@{/maintenance/maintenanceTasks(description=${description}, minFloorId=${minFloorId}, status=${status}, sortBy='assignmentId', sortDir=${sortBy == 'assignmentId' and sortDir == 'asc' ? 'desc' : 'asc'})}">
+                AssignmentId <span th:if="${sortBy == 'assignmentId'}" th:text="${sortDir == 'asc' ? '▲' : '▼'}"></span>
+            </a>
+        </th>
+        <th>
+            <a th:href="@{/maintenance/maintenanceTasks(description=${description}, minFloorId=${minFloorId}, status=${status}, sortBy='floorId', sortDir=${sortBy == 'floorId' and sortDir == 'asc' ? 'desc' : 'asc'})}">
+                FloorId <span th:if="${sortBy == 'floorId'}" th:text="${sortDir == 'asc' ? '▲' : '▼'}"></span>
+            </a>
+        </th>
         <th>Actions</th>
     </tr>
     </thead>

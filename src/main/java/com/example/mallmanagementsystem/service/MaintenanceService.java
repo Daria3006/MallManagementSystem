@@ -1,11 +1,12 @@
 package com.example.mallmanagementsystem.service;
 
-import com.example.mallmanagementsystem.model.ElectricalAsset;
-import com.example.mallmanagementsystem.model.MaintenanceTask;
+import com.example.mallmanagementsystem.model.*;
 import com.example.mallmanagementsystem.repository.BaseRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class MaintenanceService {
@@ -68,6 +69,27 @@ public class MaintenanceService {
 
     public List<String> getMaintenanceTaskAllIds() {
         return maintenanceTaskRepository.getAllIds();
+    }
+
+    private static final Map<String, Comparator<MaintenanceTask>> MAINTENANCE_TASK_SORT = Map.of(
+            "id", Comparator.comparing(MaintenanceTask::getId, QueryHelper::compareIds),
+            "description", Comparator.comparing(MaintenanceTask::getDescription),
+            "floorId", Comparator.comparing(MaintenanceTask::getFloorId, QueryHelper::compareIds),
+            "status", Comparator.comparing((MaintenanceTask m) -> m.getStatus() != null ? m.getStatus().name() : ""),
+            "assignmentId", Comparator.comparing(MaintenanceTask::getAssignmentId, QueryHelper::compareIds)
+    );
+
+    public List<MaintenanceTask> findMaintenanceTask(String description, Integer minFloorId, MaintenanceTaskStatus status, String sortBy, String sortDir) {
+        return QueryHelper.filterAndSort(
+                maintenanceTaskRepository.findAll(),
+                maintenanceTask -> QueryHelper.containsIgnoreCase(maintenanceTask.getDescription(), description)
+                        && QueryHelper.inRange(Integer.parseInt(maintenanceTask.getFloorId()), minFloorId, null)
+                        && (status == null || maintenanceTask.getStatus() == status),
+                MAINTENANCE_TASK_SORT,
+                sortBy,
+                sortDir,
+                "id"
+        );
     }
 
     public ElectricalAsset saveElectricalAsset(ElectricalAsset electricalAsset) {

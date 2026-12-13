@@ -7,6 +7,7 @@ import com.example.mallmanagementsystem.service.MaintenanceService;
 
 import com.example.mallmanagementsystem.service.MaintenanceTaskStaffAssignmentService;
 import jakarta.validation.Valid;
+import org.hibernate.validator.constraints.pl.REGON;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -32,9 +33,14 @@ public class MaintenanceController {
     }
 
     @GetMapping("/maintenanceTasks")
-    public String getAllMaintenanceTasks(Model model) {
-        List<MaintenanceTask> maintenanceTasks = this.maintenanceService.findAllMaintenanceTask();
-        model.addAttribute("maintenanceTasks", maintenanceTasks);
+    public String getAllMaintenanceTasks(@RequestParam(required = false) String description, @RequestParam(required = false) Integer minFloorId, @RequestParam(required = false) MaintenanceTaskStatus status, @RequestParam(defaultValue = "id") String sortBy, @RequestParam(defaultValue = "asc") String sortDir, Model model) {
+        model.addAttribute("maintenanceTasks", maintenanceService.findMaintenanceTask(description, minFloorId, status, sortBy, sortDir));
+        model.addAttribute("statuses", MaintenanceTaskStatus.values());
+        model.addAttribute("description", description);
+        model.addAttribute("minFloorId", minFloorId);
+        model.addAttribute("status", status);
+        model.addAttribute("sortBy", sortBy);
+        model.addAttribute("sortDir", sortDir);
         return "MaintenanceTask/index";
     }
 
@@ -53,7 +59,7 @@ public class MaintenanceController {
     }
 
     @PostMapping("/maintenanceTasks")
-    public String createMaintenanceTask(@Valid @ModelAttribute MaintenanceTask maintenanceTask, BindingResult result, Model model) {
+    public String createMaintenanceTask(@Valid @ModelAttribute MaintenanceTask maintenanceTask, BindingResult result, Model model, RedirectAttributes redirectAttributes) {
         if (result.hasErrors()) {
             model.addAttribute("isEdit", false);
             model.addAttribute("staffAssignmentsIds", maintenanceTaskStaffAssignmentService.getStaffAssignmentAllIds());
@@ -69,6 +75,7 @@ public class MaintenanceController {
             model.addAttribute("floorIds", electricalAssetFloorService.getAllFloorIds());
             return "MaintenanceTask/form";
         }
+        redirectAttributes.addFlashAttribute("successMessage", "Maintenance Task was successfully created");
         return "redirect:/maintenance/maintenanceTasks";
     }
 
@@ -101,7 +108,7 @@ public class MaintenanceController {
     }
 
     @PostMapping("/maintenanceTasks/{id}/edit")
-    public String updateMaintenanceTask(@PathVariable String id, @Valid @ModelAttribute MaintenanceTask maintenanceTask, BindingResult result, Model model) {
+    public String updateMaintenanceTask(@PathVariable String id, @Valid @ModelAttribute MaintenanceTask maintenanceTask, BindingResult result, Model model, RedirectAttributes redirectAttributes) {
         maintenanceTask.setId(id);
         if (result.hasErrors()) {
             model.addAttribute("isEdit", true);
@@ -118,6 +125,7 @@ public class MaintenanceController {
             model.addAttribute("floorIds", electricalAssetFloorService.getAllFloorIds());
             return "MaintenanceTask/form";
         }
+        redirectAttributes.addFlashAttribute("successMessage", "Maintenance Task was updated successfully");
         return "redirect:/maintenance/maintenanceTasks";
     }
 
@@ -125,9 +133,9 @@ public class MaintenanceController {
     public String deleteMaintenanceTask(@PathVariable String id, RedirectAttributes redirectAttributes) {
         try {
             floorMaintenanceTaskService.deleteMaintenanceTask(id);
+            redirectAttributes.addFlashAttribute("successMessage", "Maintenance Task was removed successfully");
         } catch (RuntimeException e) {
             redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
-            return "redirect:/maintenance/maintenanceTasks";
         }
         return "redirect:/maintenance/maintenanceTasks";
     }
