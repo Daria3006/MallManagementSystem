@@ -26,9 +26,14 @@ public class StaffController {
     }
 
     @GetMapping("/securityStaff")
-    public String getAllSecurityStaff(Model model) {
+    public String getAllSecurityStaff(@RequestParam(required = false) String name, @RequestParam(required = false) Integer minBadgeNo, @RequestParam(required = false) Integer maxBadgeNo, @RequestParam(defaultValue = "id")String sortBy, @RequestParam(defaultValue = "asc") String sortDir,Model model) {
         List<SecurityStaff> securityStaff = this.staffService.findAllSecurityStaff();
-        model.addAttribute("securityStaff", securityStaff);
+        model.addAttribute("securityStaff", staffService.findSecurityStaff(name, minBadgeNo, maxBadgeNo, sortBy, sortDir));
+        model.addAttribute("name", name);
+        model.addAttribute("minBadgeNo", minBadgeNo);
+        model.addAttribute("maxBadgeNo", maxBadgeNo);
+        model.addAttribute("sortBy", sortBy);
+        model.addAttribute("sortDir", sortDir);
         return "SecurityStaff/index";
     }
 
@@ -41,7 +46,7 @@ public class StaffController {
     }
 
     @PostMapping("/securityStaff")
-    public String createSecurityStaff(@Valid @ModelAttribute SecurityStaff securityStaff, BindingResult result, Model model) {
+    public String createSecurityStaff(@Valid @ModelAttribute SecurityStaff securityStaff, BindingResult result, Model model, RedirectAttributes redirectAttributes) {
         if (result.hasErrors()) {
             model.addAttribute("isEdit", false);
             return "SecurityStaff/form";
@@ -53,6 +58,7 @@ public class StaffController {
             model.addAttribute("isEdit", false);
             return "SecurityStaff/form";
         }
+        redirectAttributes.addFlashAttribute("succesMessage", "SecurityStaff has been saved successfully");
         return "redirect:/staff/securityStaff";
     }
 
@@ -71,7 +77,7 @@ public class StaffController {
     }
 
     @PostMapping("/securityStaff/{id}/edit")
-    public String updateSecurityStaff(@PathVariable String id, @Valid @ModelAttribute SecurityStaff securityStaff, BindingResult result, Model model) {
+    public String updateSecurityStaff(@PathVariable String id, @Valid @ModelAttribute SecurityStaff securityStaff, BindingResult result, Model model, RedirectAttributes redirectAttributes) {
         securityStaff.setId(id);
         if (result.hasErrors()) {
             model.addAttribute("isEdit", true);
@@ -84,6 +90,7 @@ public class StaffController {
             model.addAttribute("isEdit", true);
             return "SecurityStaff/form";
         }
+        redirectAttributes.addFlashAttribute("succesMessage", "SecurityStaff has been updated successfully");
         return "redirect:/staff/securityStaff";
     }
 
@@ -95,6 +102,7 @@ public class StaffController {
             redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
             return "redirect:/staff/SecurityStaff";
         }
+        redirectAttributes.addFlashAttribute("succesMessage", "SecurityStaff has been deleted successfully");
         return "redirect:/staff/securityStaff";
     }
 

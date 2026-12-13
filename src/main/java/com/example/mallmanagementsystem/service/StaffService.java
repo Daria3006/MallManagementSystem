@@ -4,11 +4,7 @@ import com.example.mallmanagementsystem.model.*;
 import com.example.mallmanagementsystem.repository.BaseRepository;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
 
 @Service
 public class StaffService {
@@ -58,27 +54,16 @@ public class StaffService {
         }
     }
 
-    private boolean staffIdExists(String id) {
+    private boolean securityStaffIdExists(String id) {
         if (id == null || id.isBlank()) {
             return false;
         }
-        return securityStaffRepository.findById(id) != null
-                || maintenanceStaffRepository.findById(id) != null;
-    }
-
-    private String getNewSharedStaffId() {
-        Set<String> existingIds = new HashSet<>(securityStaffRepository.getAllIds());
-        existingIds.addAll(maintenanceStaffRepository.getAllIds());
-        int newId = 1;
-        while (existingIds.contains(String.valueOf(newId))) {
-            newId++;
-        }
-        return String.valueOf(newId);
+        return securityStaffRepository.findById(id) != null;
     }
 
     public SecurityStaff saveSecurityStaff(SecurityStaff securityStaff) {
         validateBadgeNumberUnique(securityStaff);
-        if (staffIdExists(securityStaff.getId())) {
+        if (securityStaffIdExists(securityStaff.getId())) {
             throw new RuntimeException("Staff with ID " + securityStaff.getId() + " already exists.");
         }
         return securityStaffRepository.save(securityStaff);
@@ -113,18 +98,44 @@ public class StaffService {
     }
 
     public String getNewSecurityStaffId() {
-        return getNewSharedStaffId();
+        return securityStaffRepository.getNewId();
     }
 
     public List<String> getAllSecurityStaffIds() {
         return securityStaffRepository.getAllIds();
     }
 
+    private static final Map<String, Comparator<SecurityStaff>> SECURITY_STAFF_SORT = Map.of(
+            "id", Comparator.comparing(SecurityStaff::getId, QueryHelper::compareIds),
+            "name", Comparator.comparing(SecurityStaff::getName),
+            "badgeNo", Comparator.comparing(SecurityStaff::getBadgeNo, QueryHelper::compareIds)
+    );
+
+    public List<SecurityStaff> findSecurityStaff(String name, Integer minBadgeNo, Integer maxBadgeNo, String sortBy, String sortDir) {
+        return QueryHelper.filterAndSort(
+                securityStaffRepository.findAll(),
+                securityStaff -> QueryHelper.containsIgnoreCase(securityStaff.getName(), name)
+                        && QueryHelper.inRange(Integer.parseInt(securityStaff.getBadgeNo()), minBadgeNo, maxBadgeNo),
+                SECURITY_STAFF_SORT,
+                sortBy,
+                sortDir,
+                "id"
+        );
+    }
+
+
+    private boolean maintenanceStaffIdExists(String id) {
+        if (id == null || id.isBlank()) {
+            return false;
+        }
+        return securityStaffRepository.findById(id) != null;
+    }
+
     public MaintenanceStaff saveMaintenanceStaff(MaintenanceStaff maintenanceStaff) {
         if (maintenanceStaff == null) {
             throw new IllegalArgumentException("MaintenanceStaff must not be null.");
         }
-        if (staffIdExists(maintenanceStaff.getId())) {
+        if (maintenanceStaffIdExists(maintenanceStaff.getId())) {
             throw new RuntimeException("Staff with ID " + maintenanceStaff.getId() + " already exists.");
         }
         if (maintenanceStaff.getAssignments() == null) {
@@ -170,7 +181,7 @@ public class StaffService {
     }
 
     public String getNewId() {
-        return getNewSharedStaffId();
+        return maintenanceStaffRepository.getNewId();
     }
 
     public List<String> getAllMaintenanceStaffIds() {
