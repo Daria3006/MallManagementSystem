@@ -7,8 +7,6 @@ import com.example.mallmanagementsystem.service.MaintenanceService;
 
 import com.example.mallmanagementsystem.service.MaintenanceTaskStaffAssignmentService;
 import jakarta.validation.Valid;
-import org.hibernate.validator.constraints.pl.REGON;
-import org.springframework.boot.task.SimpleAsyncTaskSchedulerBuilder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -25,14 +23,12 @@ public class MaintenanceController {
     private final MaintenanceTaskStaffAssignmentService maintenanceTaskStaffAssignmentService;
     private final ElectricalAssetFloorService electricalAssetFloorService;
     private final FloorMaintenanceTaskService floorMaintenanceTaskService;
-    private final SimpleAsyncTaskSchedulerBuilder simpleAsyncTaskSchedulerBuilder;
 
-    public MaintenanceController(MaintenanceService maintenanceService, MaintenanceTaskStaffAssignmentService maintenanceTaskStaffAssignmentService, ElectricalAssetFloorService electricalAssetFloorService, FloorMaintenanceTaskService floorMaintenanceTaskService, SimpleAsyncTaskSchedulerBuilder simpleAsyncTaskSchedulerBuilder) {
+    public MaintenanceController(MaintenanceService maintenanceService, MaintenanceTaskStaffAssignmentService maintenanceTaskStaffAssignmentService, ElectricalAssetFloorService electricalAssetFloorService, FloorMaintenanceTaskService floorMaintenanceTaskService) {
         this.maintenanceService = maintenanceService;
         this.maintenanceTaskStaffAssignmentService = maintenanceTaskStaffAssignmentService;
         this.electricalAssetFloorService = electricalAssetFloorService;
         this.floorMaintenanceTaskService = floorMaintenanceTaskService;
-        this.simpleAsyncTaskSchedulerBuilder = simpleAsyncTaskSchedulerBuilder;
     }
 
     @GetMapping("/maintenanceTasks")
@@ -85,16 +81,8 @@ public class MaintenanceController {
     @PostMapping("/maintenanceTasks/{id}/details")
     public String detailsMaintenanceTask(@PathVariable String id, Model model) {
         MaintenanceTask maintenanceTask = maintenanceService.findMaintenanceTaskById(id);
-        Floor floor = floorMaintenanceTaskService.getFloorById(maintenanceTask.getFloorId());
-        List<String> shopIds = floorMaintenanceTaskService.getFloorShopsIds(floor);
-        List<String> tasksIds = floorMaintenanceTaskService.getFloorMaintenanceTasksAllIds(floor);
-        List<String> electricalsIds = floorMaintenanceTaskService.getFloorElectricalAssetsAllIds(floor);
         StaffAssignment staffAssignment = maintenanceTaskStaffAssignmentService.getStaffAssignmentById(maintenanceTask.getAssignmentId());
         model.addAttribute("maintenanceTask", maintenanceTask);
-        model.addAttribute("shopIds", shopIds);
-        model.addAttribute("tasksIds", tasksIds);
-        model.addAttribute("electricalsIds", electricalsIds);
-        model.addAttribute("floor", floor);
         model.addAttribute("staffAssignment", staffAssignment);
         return "MaintenanceTask/details";
     }
@@ -189,15 +177,7 @@ public class MaintenanceController {
     @PostMapping("/electricalAssets/{id}/details")
     public String detailsElectricalAsset(@PathVariable String id, Model model) {
         ElectricalAsset electricalAsset = maintenanceService.findElectricalAssetById(id);
-        Floor floor = floorMaintenanceTaskService.getFloorById(electricalAsset.getFloorId());
-        List<String> shopIds = floorMaintenanceTaskService.getFloorShopsIds(floor);
-        List<String> tasksIds = floorMaintenanceTaskService.getFloorMaintenanceTasksAllIds(floor);
-        List<String> electricalsIds = floorMaintenanceTaskService.getFloorElectricalAssetsAllIds(floor);
         model.addAttribute("electricalAsset", electricalAsset);
-        model.addAttribute("floor", floor);
-        model.addAttribute("shopIds", shopIds);
-        model.addAttribute("tasksIds", tasksIds);
-        model.addAttribute("electricalsIds", electricalsIds);
         return "ElectricalAsset/details";
     }
 
